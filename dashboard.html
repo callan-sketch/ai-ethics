@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — AI Ethics in Sports Medicine | Core Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .welcome{ padding:56px 0 34px; }
+  .welcome-top{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; }
+  .welcome h1{ font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:6px; }
+  .welcome p{ color:var(--ink-soft); font-size:.98rem; }
+
+  .progress-card{ background:#fff; border:1px solid var(--cream-dk); border-radius:14px; padding:20px 26px; display:flex; align-items:center; gap:22px; min-width:280px; }
+  .progress-ring-wrap{ position:relative; width:56px; height:56px; flex-shrink:0; }
+  .progress-ring-wrap svg{ transform:rotate(-90deg); }
+  .progress-ring-bg{ fill:none; stroke:var(--cream-dk); stroke-width:5; }
+  .progress-ring-fg{ fill:none; stroke:var(--terracotta); stroke-width:5; stroke-linecap:round; transition:stroke-dashoffset .4s ease; }
+  .progress-fraction{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:.85rem; color:var(--navy); }
+  .progress-label{ font-size:.86rem; color:var(--ink-soft); }
+  .progress-label strong{ display:block; color:var(--navy); font-size:.98rem; margin-bottom:2px; }
+
+  .group-title{ font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:8px 0 14px; }
+  .course-list{ display:flex; flex-direction:column; gap:16px; margin-bottom:40px; }
+  .course-row{ display:grid; grid-template-columns:52px 1fr auto; gap:20px; align-items:center; background:#fff; border:1px solid var(--cream-dk); border-radius:14px; padding:22px 26px; transition:border-color .2s ease, box-shadow .2s ease; }
+  a.course-row:hover{ border-color:var(--terracotta); box-shadow:0 14px 28px -18px rgba(27,42,58,.22); }
+  .course-row.complete{ border-color:var(--teal); }
+  .course-row .kicker{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
+  .course-row h3{ font-size:1.05rem; margin:2px 0 4px; }
+  .course-row p{ color:var(--ink-soft); font-size:.87rem; }
+  .row-action{ display:flex; align-items:center; gap:8px; font-size:.86rem; font-weight:600; white-space:nowrap; }
+  .row-action.go{ color:var(--terracotta); }
+  .row-action.done{ color:var(--teal-dk); }
+  .row-action.pending{ color:var(--terracotta-dk); }
+  .row-action .btn-secondary{ padding:9px 16px; font-size:.86rem; }
+  @media (max-width:640px){
+    .course-row{ grid-template-columns:44px 1fr; padding:18px; }
+    .course-row .course-icon{ width:44px; height:44px; }
+    .row-action{ grid-column:1/3; justify-self:start; }
+  }
+
+  .cert-banner{ background:var(--navy); border-radius:16px; padding:30px 34px; display:none; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; margin-bottom:30px; }
+  .cert-banner.show{ display:flex; }
+  .cert-banner h2{ color:#fff; font-size:1.2rem; margin-bottom:6px; }
+  .cert-banner p{ color:var(--cream); opacity:.75; font-size:.9rem; }
+
+  .primer-card{ background:#fff; border:1px dashed var(--teal); border-radius:14px; padding:18px 22px; display:none; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
+  .primer-card.show{ display:flex; }
+  .primer-card p{ font-size:.9rem; color:var(--ink-soft); }
+  .primer-card strong{ color:var(--navy); }
+  .empty-note{ background:#fff; border:1px solid var(--cream-dk); border-radius:14px; padding:22px 26px; color:var(--ink-soft); font-size:.94rem; margin-bottom:30px; display:none; }
+  .empty-note.show{ display:block; }
+  .modules-wrap{ padding-bottom:90px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+    <div class="nav-right">
+      <span class="nav-user" id="navUser"></span>
+      <a href="#" class="nav-pill" id="logoutBtn">Log out</a>
+    </div>
+  </nav>
+</header>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="spinner-lg"></div>
+  <span>Loading your dashboard…</span>
+</div>
+
+<main class="gated" id="mainContent">
+  <section class="welcome">
+    <div class="wrap">
+      <div class="welcome-top">
+        <div>
+          <h1>Welcome<span id="welcomeName"></span></h1>
+          <p>AI Ethics in Sports Medicine · short CPD courses</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-ring-wrap">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle class="progress-ring-bg" cx="28" cy="28" r="24"/>
+              <circle class="progress-ring-fg" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+            </svg>
+            <div class="progress-fraction" id="progressFraction">0/0</div>
+          </div>
+          <div class="progress-label">
+            <strong id="progressHeadline">No courses yet</strong>
+            <span>of your courses completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules-wrap">
+    <div class="wrap">
+      <div class="cert-banner" id="seriesBanner">
+        <div>
+          <h2>🎉 Series certificate unlocked</h2>
+          <p>You've completed enough courses for the AI Ethics in Sports Medicine Certificate. We'll email it to you.</p>
+        </div>
+      </div>
+
+      <div class="primer-card" id="primerCard">
+        <p><strong>Shared primer:</strong> the 15-minute introduction that opens every course. Read it once; it counts towards each course.</p>
+        <a class="btn-secondary" href="lessons/primer.html">Open the primer</a>
+      </div>
+
+      <div class="empty-note" id="emptyNote">You haven't enrolled in a course yet. Pick one below to get started. Course 4 is the most practical place to begin.</div>
+
+      <div id="myGroup" style="display:none;">
+        <div class="group-title">My courses</div>
+        <div class="course-list" id="myList"></div>
+      </div>
+
+      <div id="moreGroup">
+        <div class="group-title" id="moreTitle">Available courses</div>
+        <div class="course-list" id="moreList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; <span id="year"></span> <span class="footer-word"><span class="core">Core</span> <span class="learning">Learning</span></span> · <a href="mailto:info@corelearning.co.za">info@corelearning.co.za</a> · <a class="ig" href="https://www.instagram.com/core_learning_hub/" target="_blank" rel="noopener" aria-label="Core Learning on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i>@core_learning_hub</a>
+</footer>
+
+<script type="module">
+import { loadFirebase, loadProfile } from './assets/firebase-config.js';
+import { COURSES, ICONS, isCourseComplete } from './assets/courses.js';
+
+document.getElementById('year').textContent = new Date().getFullYear();
+let fb;
+
+const ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+try {
+  fb = await loadFirebase();
+  fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
+    if (!user){ window.location.href = 'login.html'; return; }
+    document.getElementById('navUser').textContent = user.email || '';
+    const profile = await loadProfile(fb, user.uid);
+    render(profile);
+    document.getElementById('loadingScreen').style.display = 'none';
+    document.getElementById('mainContent').classList.add('ready');
+  });
+} catch (err){
+  console.error('Firebase failed to load on dashboard:', err);
+  document.getElementById('loadingScreen').innerHTML =
+    '<span style="color:#c0432f;">Something went wrong loading your dashboard. Please refresh, or check your connection.</span>';
+}
+
+function render(profile){
+  const courses = profile.courses || {};
+  if (profile.name) document.getElementById('welcomeName').textContent = `, ${profile.name.split(' ')[0]}`;
+
+  const mine = [], more = [];
+  COURSES.forEach(c => {
+    const data = courses[c.id];
+    if (data && data.paid) mine.push({ c, state: isCourseComplete(data) ? 'complete' : 'active' });
+    else if (data) more.push({ c, state: 'pending' });   // signed up but not paid
+    else more.push({ c, state: 'available' });
+  });
+
+  const done = mine.filter(m => m.state === 'complete').length;
+  const total = mine.length;
+  document.getElementById('progressFraction').textContent = `${done}/${total}`;
+  document.getElementById('progressRing').style.strokeDashoffset = total ? 150.8 - (done / total) * 150.8 : 150.8;
+  document.getElementById('progressHeadline').textContent =
+    total === 0 ? 'No courses yet' : done === total ? 'All caught up' : `${done} of ${total} done`;
+
+  // Series certificate: any 3 courses, or all four core courses (1–4).
+  const completeIds = mine.filter(m => m.state === 'complete').map(m => m.c.n);
+  const coreDone = [1,2,3,4].every(n => completeIds.includes(n));
+  if (completeIds.length >= 3 || coreDone) document.getElementById('seriesBanner').classList.add('show');
+
+  document.getElementById('primerCard').classList.toggle('show', total > 0);
+  document.getElementById('emptyNote').classList.toggle('show', total === 0);
+
+  if (total){
+    document.getElementById('myGroup').style.display = 'block';
+    document.getElementById('myList').innerHTML = mine.map(rowHtml).join('');
+    document.getElementById('moreTitle').textContent = 'More courses in the series';
+  }
+  document.getElementById('moreList').innerHTML = more.map(rowHtml).join('');
+  document.getElementById('moreGroup').style.display = more.length ? 'block' : 'none';
+}
+
+function rowHtml({ c, state }){
+  const icon = `<div class="course-icon" style="background:${c.colour}">${ICONS[c.icon]}</div>`;
+  const body = `<div><div class="kicker">Course ${c.n}${c.n === 5 ? ' · optional' : ''}</div><h3>${c.title}</h3><p>${c.focus}</p></div>`;
+  if (state === 'complete'){
+    return `<a class="course-row complete" href="${c.slug}.html">${icon}${body}<div class="row-action done">${TICK} Completed</div></a>`;
+  }
+  if (state === 'active'){
+    return `<a class="course-row" href="${c.slug}.html">${icon}${body}<div class="row-action go">${ARROW} Open course</div></a>`;
+  }
+  if (state === 'pending'){
+    return `<div class="course-row">${icon}${body}<div class="row-action pending"><a class="btn-secondary" href="login.html?course=${c.id}">Complete payment · R${c.priceRands}</a></div></div>`;
+  }
+  return `<div class="course-row">${icon}${body}<div class="row-action"><a class="btn-secondary" href="login.html?course=${c.id}">Enrol · R${c.priceRands}</a></div></div>`;
+}
+
+document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try { await fb.authMod.signOut(fb.auth); } catch (err){ console.error(err); }
+  window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>

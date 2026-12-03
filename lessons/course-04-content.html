@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Using AI Responsibly in Clinical Practice | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="aipractice">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../course-04.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Course 4
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#s4-1" data-toc>4.1 About this course and the case</a></li>
+          <li><a href="#s4-2" data-toc>4.2 The South African framework</a></li>
+          <li><a href="#s4-3" data-toc>4.3 International frameworks that help</a></li>
+          <li><a href="#s4-4" data-toc>4.4 Is this tool worth using?</a></li>
+          <li><a href="#s4-5" data-toc>4.5 Six habits for everyday use</a></li>
+          <li><a href="#s4-6" data-toc>4.6 AI scribes</a></li>
+          <li><a href="#s4-7" data-toc>4.7 Generative AI for letters, handouts and admin</a></li>
+          <li><a href="#s4-8" data-toc>4.8 Talking to patients about AI</a></li>
+          <li><a href="#activity" data-toc>4.9 Activity: Build your AI-use policy</a></li>
+          <li><a href="#s4-10" data-toc>4.10 Required reading</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Short course 4 · written guide</span>
+        <h1>Using AI Responsibly in Clinical Practice</h1>
+        <p class="lede">The practical, legal and professional "how to": what South African law and HPCSA Booklet 20 expect, how international frameworks help, how to decide whether a tool is worth using, and six habits for everyday clinical use of AI.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~30 min read · ~30 min activity · ~30 min required reading</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="s4-1">4.1 About this course and the case</h2>
+        <p>This is the most practical course in the series. It is about Monday morning: the tools already in your practice, the ones you're being sold, and how to use them in a way you could defend to a patient, a colleague or the HPCSA. By the end you should be able to:</p>
+        <ul>
+          <li>outline the South African legal and regulatory framework that applies to AI in clinical practice, including HPCSA Booklet 20;</li>
+          <li>use key international frameworks to structure your thinking;</li>
+          <li>decide, systematically, whether an AI tool is worth using in your practice;</li>
+          <li>apply six practical habits for everyday clinical use of AI;</li>
+          <li>manage the specific risks of AI scribes and generative AI for patient materials; and</li>
+          <li>write a short AI-use policy for your own practice.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">The case: a three-clinician sports physio practice</span>
+          <p>You run a small private sports physiotherapy practice with two associate physios and a receptionist. In the past month you've noticed:</p>
+          <ul>
+            <li>the receptionist pastes patients' names and notes into a free chatbot to draft discharge letters to doctors;</li>
+            <li>a junior associate uses an exercise app that generates rehab programmes from a diagnosis and a few questions;</li>
+            <li>a vendor has offered you a 30-day free trial of an AI scribe that records consultations and writes the clinical note; and</li>
+            <li>a patient asked whether "the computer" decides her treatment.</li>
+          </ul>
+          <p>Nothing has gone wrong yet. You want to get ahead of it.</p>
+        </div>
+
+        <h2 id="s4-2">4.2 The South African framework</h2>
+        <p>South Africa does not yet have a law specifically regulating AI in healthcare. Instead, several existing laws and guidelines apply, and together they say a lot.</p>
+        <h3>Laws</h3>
+        <ul>
+          <li><strong>National Health Act 61 of 2003.</strong> Sets duties of confidentiality for health information and the framework for health research ethics, including the National Health Research Ethics Council.</li>
+          <li><strong>Protection of Personal Information Act 4 of 2013 (POPIA).</strong> Governs how personal information, including health information as special personal information, is collected, used, stored and shared, including across borders. Course 2 covers it in detail.</li>
+          <li><strong>Promotion of Access to Information Act 2 of 2000 (PAIA).</strong> Gives people rights to access records, including records held about them.</li>
+          <li><strong>Medicines and Related Substances Act 101 of 1965.</strong> Under SAHPRA's medical device regulations, software intended for diagnostic or therapeutic purposes can be regulated as a medical device.</li>
+        </ul>
+        <h3>SAHPRA guidance on AI-enabled medical devices</h3>
+        <p>In 2025 SAHPRA issued a communication to industry on the regulatory requirements for AI and machine-learning enabled medical devices (document MD08-2025/2026). It aligns its definitions with international regulators and states that AI-enabled medical devices must meet the same fundamental safety and performance requirements as conventional devices. Examples include imaging analysis, predictive algorithms, clinical decision support and wearable monitoring.</p>
+        <p class="callout-ref">Sources: SAHPRA. Regulatory requirements of artificial intelligence and machine learning (AI/ML) enabled medical devices. MD08-2025/2026; S Afr J Bioeth Law editorial note on the SAHPRA communiqué, 2025.</p>
+        <h3>HPCSA Booklet 20</h3>
+        <p>The HPCSA's Booklet 20, its ethical guidelines on the use of AI, was published in late 2025. It takes an open-minded but cautious approach. Legal commentators summarise its key points as follows:</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:30%">Theme</th><th>What Booklet 20 expects (as summarised by commentators)</th></tr>
+            <tr><td><strong>Three pillars</strong></td><td><strong>Ethical:</strong> respect autonomy, privacy and confidentiality. <strong>Legal:</strong> comply with South African law, including POPIA and PAIA. <strong>Technical:</strong> tools should have defined criteria, meet their objectives, and be safe, reliable and robust, with sound data quality, interoperability and cybersecurity.</td></tr>
+            <tr><td><strong>Patient-centred use</strong></td><td>AI should benefit the patient's health and outcomes. Uses that mainly make the practitioner's work easier have limited room.</td></tr>
+            <tr><td><strong>Clinical accountability</strong></td><td>AI must never replace the practitioner's expertise and judgement. The practitioner makes the final decision and keeps accountability and oversight.</td></tr>
+            <tr><td><strong>Equal standard of care</strong></td><td>Quality of care must not depend on whether AI is used. Patients who decline AI may not be disadvantaged or refused access to services.</td></tr>
+            <tr><td><strong>Validated tools only</strong></td><td>Use only AI validated for reliability and cultural appropriateness, and don't rely on informal or unrecognised tools.</td></tr>
+            <tr><td><strong>Known concerns</strong></td><td>Confidentiality can't always be assured and anonymisation may not be enough; AI may further marginalise under-represented groups; regulatory oversight and shared standards are still limited.</td></tr>
+          </table>
+        </div>
+        <p class="callout-ref">Sources: HPCSA. Booklet 20: Ethical Guidelines on the Use of Artificial Intelligence. 2025; Bowmans. South Africa: Updates to the Health Professions Council ethical guidelines. 24 November 2025; Medical Protection Society. AI scribing in healthcare: medicolegal risks, consent and indemnity explained.</p>
+        <div class="callout warn">
+          <span class="callout-label">Read the source</span>
+          <p>The table above summarises secondary commentary. Booklet 20 itself is your required reading for this course (section 4.10). Where the booklet and any summary differ, the booklet wins.</p>
+        </div>
+        <p>The South African Medical Association's AI Task Team has published a critical reflection on Booklet 20 in the <em>South African Medical Journal</em>. Drawing on POPIA, SAHPRA's 2025 guidance, the National AI Policy Framework and the 2024 research ethics guidelines, it identifies operational gaps that still need to be filled. Expect the guidance to keep evolving.</p>
+        <p class="callout-ref">Source: Ethical governance of artificial intelligence in healthcare: critical reflections of the AI Task Team of the South African Medical Association on the HPCSA guidelines on the ethical use of AI in healthcare. S Afr Med J. 2026;116(5):e5072.</p>
+
+        <h2 id="s4-3">4.3 International frameworks that help</h2>
+        <p>You don't need to memorise international frameworks, but they give useful checklists.</p>
+        <ul>
+          <li><strong>WHO (2021):</strong> six principles: autonomy; well-being, safety and the public interest; transparency and explainability; responsibility and accountability; inclusiveness and equity; responsive and sustainable AI. WHO's 2024 guidance on large multi-modal models adds more than 40 recommendations for governments, developers and healthcare providers.</li>
+          <li><strong>US Blueprint for an AI Bill of Rights (2022):</strong> five principles from the White House Office of Science and Technology Policy: safe and effective systems; protection from algorithmic discrimination; data privacy; notice and explanation; and human alternatives, consideration and fallback. It is not law, but "notice and explanation" and "human alternatives" map neatly onto clinical practice.</li>
+          <li><strong>IOC Trustworthy AI Framework (2026):</strong> seven principles plus a practical checklist to evaluate risk, embed trust and act on recommendations, written for sports organisations.</li>
+        </ul>
+        <p class="callout-ref">Sources: World Health Organization. Ethics and governance of artificial intelligence for health. 2021 and Guidance on large multi-modal models. 2024; White House Office of Science and Technology Policy. Blueprint for an AI Bill of Rights. 2022; International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. 2026.</p>
+
+        <h2 id="s4-4">4.4 Is this tool worth using?</h2>
+        <p>Booklet 20's emphasis on patient-centred use suggests a simple starting rule: <strong>start with the problem, not the product.</strong> What patient-relevant problem would this tool solve, and how would you know if it did? Then work through the questions below. They draw on Booklet 20, Palermi and colleagues' decision-centred approach (Course 1), and the UK Research Integrity Office's 2025 guidance on where to begin with AI.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:28%">Question</th><th>What a good answer looks like</th></tr>
+            <tr><td><strong>1. Purpose and benefit</strong></td><td>A clear patient benefit, not just convenience; a simpler non-AI option has been considered.</td></tr>
+            <tr><td><strong>2. Evidence</strong></td><td>External validation in a population like yours; known accuracy and failure modes; ideally evidence it improves outcomes, not just predictions.</td></tr>
+            <tr><td><strong>3. Regulatory status</strong></td><td>If it diagnoses, predicts or recommends treatment, ask whether it is registered or regulated as a medical device.</td></tr>
+            <tr><td><strong>4. Data</strong></td><td>You know what data it uses, where they go, whether they are stored or reused for training, and that the vendor supports your POPIA and PAIA obligations.</td></tr>
+            <tr><td><strong>5. Human oversight</strong></td><td>A human reviews outputs before they affect care; the tool informs or recommends rather than decides.</td></tr>
+            <tr><td><strong>6. Failure</strong></td><td>You know how it fails, what you'll do when it does, and who to tell.</td></tr>
+            <tr><td><strong>7. Fairness and access</strong></td><td>It has been checked for your patient groups and won't disadvantage patients who decline it.</td></tr>
+            <tr><td><strong>8. Cost and exit</strong></td><td>Total costs are understood, including subscriptions, training and time, and you can leave without losing your records.</td></tr>
+          </table>
+        </div>
+        <p class="callout-ref">Sources: Palermi S, et al. Diagnostics. 2026;16(10):1448; UK Research Integrity Office. Embracing AI with integrity: a practical guide for researchers. 2025.</p>
+
+        <h2 id="s4-5">4.5 Six habits for everyday use</h2>
+        <p>In a 2026 <em>BMJ</em> opinion piece, medical ethicist Daniel Sokol set out six rules for doctors using AI. They translate directly to physiotherapy and sports medicine, and they make a good backbone for a practice policy. Note that this is expert opinion, not research evidence; its value lies in its practicality.</p>
+        <p class="callout-ref">Source: Sokol D. Six rules for doctors using AI. BMJ. 2026;394:e100883.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:30%">Habit</th><th>In practice</th></tr>
+            <tr><td><strong>1. Use the right tool and understand it</strong></td><td>Use tools approved for clinical use in your practice, not whatever is free. Know what it's for, what it isn't for and how it tends to go wrong.</td></tr>
+            <tr><td><strong>2. Keep patient information safe</strong></td><td>Never put identifiable patient information into consumer chatbots or tools without a proper data agreement. De-identify where you can, and check where data go.</td></tr>
+            <tr><td><strong>3. Check the input before acting on the output</strong></td><td>Garbage in, garbage out: check what went in (the right patient, complete data, the right question). Then review the output critically before it affects care.</td></tr>
+            <tr><td><strong>4. Tell the patient when it matters</strong></td><td>Tell patients when AI materially affects their care or uses their data, such as a scribe recording the consultation, and offer an alternative without penalty.</td></tr>
+            <tr><td><strong>5. Leave a useful record</strong></td><td>Document what tool you used, for what, what you accepted or changed and why, and how consent was obtained.</td></tr>
+            <tr><td><strong>6. Act when something goes wrong</strong></td><td>Correct errors, inform the patient where appropriate, report to the vendor and through your practice's incident process, and review whether to keep using the tool.</td></tr>
+          </table>
+        </div>
+
+        <h2 id="s4-6">4.6 AI scribes</h2>
+        <p>AI scribes are one of the fastest-growing uses of AI in practice, and they touch almost every principle in this course. The Medical Protection Society's guidance for South African members, drawing on Booklet 20 and POPIA, highlights several practical points:</p>
+        <ul>
+          <li><strong>Consent.</strong> Obtain the patient's informed consent before using an AI tool that shares their personal data with a third party. Consent can be verbal or written, but record how it was obtained in the clinical notes. Patients who decline should not be disadvantaged.</li>
+          <li><strong>Accuracy.</strong> You remain responsible for the note. Check that it accurately reflects the consultation, leaves out nothing relevant and adds nothing unnecessary.</li>
+          <li><strong>Data protection.</strong> Before adopting a scribe, find out what personal data it uses, where the data go, and whether the provider keeps or reuses them. Remember that anonymisation alone may not protect patients, because machine learning can re-identify people.</li>
+          <li><strong>Indemnity.</strong> Medical Protection notes that assistance is generally available for claims arising from your own clinical judgement where a human keeps oversight. It is not normally available for failures of the AI software itself. Be cautious about contract terms that ask you to indemnify the AI supplier.</li>
+        </ul>
+        <p class="callout-ref">Source: Medical Protection Society. AI scribing in healthcare: medicolegal risks, consent and indemnity explained. medicalprotection.org/southafrica.</p>
+        <div class="callout case">
+          <span class="callout-label">Back to the practice</span>
+          <p>Before the free trial starts, read the vendor's data terms (storage location, retention, use for training). Check them against the eight questions in section 4.4, prepare a short consent script and a note template that records consent, and agree that every note is reviewed before it is signed. Also check with your indemnity provider. A "free trial" still processes real patient data.</p>
+        </div>
+
+        <h2 id="s4-7">4.7 Generative AI for letters, handouts and admin</h2>
+        <p>Generative AI can save real time on letters, exercise handouts and patient information. The risks are predictable, and so are the safeguards.</p>
+        <ul>
+          <li><strong>Confidentiality:</strong> the receptionist pasting names and notes into a free chatbot is the highest-risk behaviour in our case. Stop it straight away, explain why, and offer an approved alternative or a de-identified template approach.</li>
+          <li><strong>Accuracy:</strong> chatbots can state wrong information fluently and invent references. Every clinical statement must be checked by a clinician before it reaches a patient or colleague.</li>
+          <li><strong>Appropriateness:</strong> check exercise programmes generated by apps against the patient in front of you. The junior associate's app doesn't know about the patient's comorbidities, goals or fears unless someone tells it, and even then it may not account for them.</li>
+          <li><strong>Marketing and social media:</strong> the HPCSA has reminded practitioners that using AI does not exempt them from its ethical rules. Practitioners are held responsible if AI-generated content is unprofessional, misleading or deceptive, including content that breaches rules on canvassing and touting.</li>
+        </ul>
+        <p class="callout-ref">Source: HPCSA. Artificial intelligence and social media (HPCSA blog), hpcsa-blogs.co.za.</p>
+
+        <h2 id="s4-8">4.8 Talking to patients about AI</h2>
+        <p>Do you need to tell patients every time AI is involved? Not necessarily. In a 2025 <em>JAMA</em> article, Mello and colleagues argue that telling patients about every AI tool is neither practical nor desirable. Instead, they propose a framework for deciding when to ask for consent, when simply to tell, and when neither is needed. Survey data they cite suggest many patients want to know. For example, 63% said it was very true that they would want to be notified about AI use in their care.</p>
+        <p class="callout-ref">Source: Mello MM, Char D, Xu SH. Ethical obligations to inform patients about use of AI tools. JAMA. 2025.</p>
+        <p>A practical rule of thumb, consistent with Booklet 20: <strong>tell</strong> patients when AI meaningfully shapes their care or handles their data in a new way, such as a scribe recording the session or a risk score influencing a decision. <strong>Ask</strong> for consent when their data will be shared with a third-party AI provider. Always make clear that declining won't affect their care.</p>
+        <div class="callout case">
+          <span class="callout-label">"Does the computer decide my treatment?"</span>
+          <p>A good answer is short and honest: "No. Some tools help me with things like notes or tracking your progress, but I make the decisions about your treatment, with you. If you'd rather I didn't use a particular tool, just say so; it won't change your care."</p>
+        </div>
+
+        <h2 id="activity">4.9 Activity: Build your AI-use policy</h2>
+        <div class="activity" id="policyActivity">
+          <span class="activity-label">Interactive activity · ~30 min</span>
+          <h3>A one-page AI-use policy for your practice</h3>
+          <p>Answer the prompts below. Your answers are combined into a one-page policy built around the six habits, which you can print or save as a PDF. Nothing you type is stored or sent anywhere; it stays in this browser tab.</p>
+          <div class="field-row">
+            <div class="field"><label for="pPractice">Practice or team name</label><input id="pPractice" placeholder="e.g. Coastal Sports Physio"></div>
+            <div class="field"><label for="pLead">Person responsible for AI governance</label><input id="pLead" placeholder="e.g. practice owner"></div>
+          </div>
+          <div class="field"><label for="pTools">1. Approved tools and what each may be used for</label><textarea id="pTools" placeholder="e.g. Scribe X for consultation notes (review required); no consumer chatbots with identifiable patient data"></textarea></div>
+          <div class="field"><label for="pData">2. Rules for patient information</label><textarea id="pData" placeholder="e.g. Never enter names, ID numbers or contact details into non-approved tools; de-identify all text before using generative AI"></textarea></div>
+          <div class="field"><label for="pCheck">3. How outputs are checked before they affect care</label><textarea id="pCheck" placeholder="e.g. All AI-drafted notes, letters and programmes are read and edited by the treating clinician before use"></textarea></div>
+          <div class="field"><label for="pTell">4. When and how we tell patients, and how they can opt out</label><textarea id="pTell" placeholder="e.g. Verbal consent before using the scribe, recorded in the note; patients who decline receive the same care"></textarea></div>
+          <div class="field"><label for="pRecord">5. What we record</label><textarea id="pRecord" placeholder="e.g. Tool used, purpose, changes made, consent obtained"></textarea></div>
+          <div class="field"><label for="pWrong">6. What we do when something goes wrong</label><textarea id="pWrong" placeholder="e.g. Correct the record, inform the patient where appropriate, report to the vendor, log the incident, review at the next team meeting"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="pReview">Review date</label><input id="pReview" type="date"></div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+              <button class="btn" type="button" id="pBuild">Build my policy</button>
+              <button class="btn ghost" type="button" id="pPrint">Print / save as PDF</button>
+            </div>
+          </div>
+          <pre class="policy-out" id="pOut"></pre>
+          <div class="mcq" style="margin-top:20px;">
+            <p class="q">Check yourself: which policy line is most consistent with HPCSA Booklet 20?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="Booklet 20 says patients who decline AI may not be disadvantaged or refused access to services.">"Patients who decline the AI scribe will be booked into a later slot."</button>
+              <button class="opt" data-correct="true" data-feedback="Correct. The clinician keeps final responsibility and oversight, which is the core of Booklet 20's clinical accountability principle.">"The treating clinician reviews every AI output and remains responsible for all clinical decisions."</button>
+              <button class="opt" data-correct="false" data-feedback="Booklet 20 cautions against informal or unrecognised tools and stresses validation and data protection.">"Staff may use any free AI tool that saves time, as long as patient names are removed."</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+        </div>
+
+        <h2 id="s4-10">4.10 Required reading</h2>
+        <p>To complete this course, read HPCSA Booklet 20 (about 30 minutes) and compare it with the policy you built. Note anything you need to add.</p>
+        <ul>
+          <li>Health Professions Council of South Africa. Booklet 20: Ethical Guidelines on the Use of Artificial Intelligence. Available on the HPCSA website under Professional Practice, Ethics booklets.</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>South Africa regulates AI in healthcare through existing laws (the National Health Act, POPIA, PAIA and the Medicines Act via SAHPRA) and through HPCSA Booklet 20. Booklet 20 asks for patient-centred use, clinician accountability, an equal standard of care for patients who decline AI, and validated, recognised tools. International frameworks from WHO, the US Blueprint and the IOC provide useful checklists. Decide on tools by starting from the patient problem and working through evidence, regulation, data, oversight, failure, fairness and cost. Build Sokol's six habits into daily practice: use the right tool, keep information safe, check input and output, tell patients when it matters, keep a record, and act when things go wrong. Treat AI scribes and generative AI with particular care around consent, accuracy and confidentiality.</p>
+
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+            <li>Bowmans. South Africa: Updates to the Health Professions Council ethical guidelines. 24 November 2025.</li>
+            <li>Health Professions Council of South Africa. Booklet 20: Ethical Guidelines on the Use of Artificial Intelligence. Pretoria: HPCSA; 2025.</li>
+            <li>International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. Lausanne: IOC; 2026.</li>
+            <li>Medical Protection Society. AI scribing in healthcare: medicolegal risks, consent and indemnity explained. medicalprotection.org/southafrica.</li>
+            <li>Mello MM, Char D, Xu SH. Ethical obligations to inform patients about use of AI tools. JAMA. 2025.</li>
+            <li>National Health Act 61 of 2003; Protection of Personal Information Act 4 of 2013; Promotion of Access to Information Act 2 of 2000; Medicines and Related Substances Act 101 of 1965 (South Africa).</li>
+            <li>Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</li>
+            <li>SAHPRA. Regulatory requirements of artificial intelligence and machine learning (AI/ML) enabled medical devices. Communication to industry MD08-2025/2026. 2025.</li>
+            <li>SAMA AI Task Team. Ethical governance of artificial intelligence in healthcare: critical reflections on the HPCSA guidelines on the ethical use of AI in healthcare. S Afr Med J. 2026;116(5):e5072.</li>
+            <li>Sokol D. Six rules for doctors using AI. BMJ. 2026;394:e100883.</li>
+            <li>UK Research Integrity Office. Embracing AI with integrity: a practical guide for researchers. 2025.</li>
+            <li>White House Office of Science and Technology Policy. Blueprint for an AI Bill of Rights. Washington DC; 2022.</li>
+            <li>World Health Organization. Ethics and governance of artificial intelligence for health. Geneva: WHO; 2021.</li>
+            <li>World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</li>
+          </ol>
+        </div>
+
+        <div class="quiz-cta-box">
+          <div>
+            <div class="quiz-cta-title">Ready for the end-of-course quiz?</div>
+            <p class="quiz-cta-sub">80% pass mark, retries allowed. Passing completes the course and your certificate is emailed to you.</p>
+          </div>
+          <a class="btn-primary is-disabled" href="../course_4_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        </div>
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Finished reading?</div>
+            <div class="next-module-title">Head back to the Course 4 page or your dashboard</div>
+          </div>
+          <div class="next-actions">
+            <a href="../course-04.html" class="next-btn">Back to Course 4</a>
+            <a href="../dashboard.html" class="next-btn secondary">Dashboard</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>

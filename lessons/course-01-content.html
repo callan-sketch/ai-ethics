@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in Sports Medicine: Promise, Limits and Clinical Uncertainty | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="aiuncertainty">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../course-01.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Course 1
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#s1-1" data-toc>1.1 About this course and the case</a></li>
+          <li><a href="#s1-2" data-toc>1.2 Where AI is already used in sport</a></li>
+          <li><a href="#s1-3" data-toc>1.3 How mature is the evidence?</a></li>
+          <li><a href="#s1-4" data-toc>1.4 AI redistributes uncertainty</a></li>
+          <li><a href="#s1-5" data-toc>1.5 How to read a risk score</a></li>
+          <li><a href="#s1-6" data-toc>1.6 When AI gets it wrong, and when it gets it right</a></li>
+          <li><a href="#s1-7" data-toc>1.7 Explainability and the black box</a></li>
+          <li><a href="#s1-8" data-toc>1.8 Automation bias and over-reliance</a></li>
+          <li><a href="#s1-9" data-toc>1.9 Putting it together: a return-to-play framework</a></li>
+          <li><a href="#activity" data-toc>1.10 Activity: Read the risk score</a></li>
+          <li><a href="#s1-11" data-toc>1.11 Required reading</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Short course 1 · written guide</span>
+        <h1>AI in Sports Medicine: Promise, Limits and Clinical Uncertainty</h1>
+        <p class="lede">What AI can and can't do in clinical decision making: where it is already used in sport, how mature the evidence really is, how to read a risk score, and what happens when AI gets it wrong.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~30 min read · ~30 min activity · ~30 min required reading</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="s1-1">1.1 About this course and the case</h2>
+        <p>This course is about the gap between what AI tools promise and what they can actually tell you about the athlete in front of you. By the end you should be able to:</p>
+        <ul>
+          <li>describe where AI is already used in sport and sports medicine, and how mature the evidence is for each use;</li>
+          <li>explain why AI redistributes clinical uncertainty rather than removing it;</li>
+          <li>interpret an AI risk score using discrimination, calibration, base rates and external validation;</li>
+          <li>recognise common ways AI fails in practice, including automation bias; and</li>
+          <li>use a structured approach to integrate an AI output into a return-to-play decision.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">The case: Thabo</span>
+          <p>Thabo is a 23-year-old flank in a provincial rugby squad. He is six weeks into rehabilitation after a grade 2 hamstring strain, and the squad has a semi-final in nine days. He has met your return-to-run and strength criteria, feels confident and wants to play.</p>
+          <p>The union has just signed up for a commercial athlete-monitoring platform. Its dashboard now shows Thabo in red: <strong>"Re-injury risk: HIGH (31%). Recommend modified training."</strong> The head coach has seen the dashboard and asks you for a yes or no by tomorrow.</p>
+          <p>We'll come back to Thabo throughout the guide, and you'll make the call yourself in the activity.</p>
+        </div>
+
+        <h2 id="s1-2">1.2 Where AI is already used in sport</h2>
+        <p>AI in sport is not one thing. It helps to group current uses by what the tool is actually doing.</p>
+        <h3>Officiating and performance analysis</h3>
+        <p>Semi-automated offside systems, ball- and player-tracking and automated video tagging are now routine at elite level. They are mostly about the game rather than the athlete's health, but they generate huge amounts of movement data that can be repurposed for load and injury analysis. That repurposing raises its own questions about consent and ownership, which Course 2 covers.</p>
+        <h3>Athlete safety in real time</h3>
+        <p>The clearest example is <strong>instrumented mouthguards (iMGs)</strong> in rugby. World Rugby integrated in-game alerts from smart mouthguards into its Head Injury Assessment from January 2024, after debuting the technology in the WXV women's competition. The mouthguards send alerts of high head-acceleration events to the independent match-day doctor. This allows players who have had a significant impact, but show no symptoms and weren't caught on camera, to be taken off and assessed. Elite players must wear them to be eligible for the in-game HIA1 test.</p>
+        <p>The process has already been refined in practice. World Rugby made interim changes on the advice of its Concussion Working Group, after consulting doctors, players and coaches. A player who triggers an alert now gets an immediate on-field doctor's check. They leave for an HIA only if the doctor has concerns, but still complete the full HIA process afterwards. The match-day doctor also keeps the power to remove any player for assessment regardless of what the mouthguard says.</p>
+        <p class="callout-ref">Sources: World Rugby. World Rugby integrates smart mouthguard technology to the Head Injury Assessment as part of new phase of global player welfare measures; World Rugby. Instrumented Mouthguard (iMG) update.</p>
+        <div class="callout">
+          <span class="callout-label">Why iMGs are a good model</span>
+          <p>Notice the design. The sensor <strong>informs</strong> and prompts a human assessment; it does not diagnose concussion or decide who plays. The doctor's judgement is explicitly protected, and the protocol was adjusted once real-world use showed problems. That is decision support done well, and it is a useful benchmark for any tool you are asked to adopt.</p>
+        </div>
+        <p>Other real-time safety uses include monitoring athletes' physiological data to identify heat-illness risk at events held in hot conditions. The IOC consensus statement on sport events in the heat sets out recommendations for event organisers, athletes and medical teams. Biometric monitoring is one of several tools now being explored to support it.</p>
+        <p class="callout-ref">Source: Racinais S, Hosokawa Y, Akama T, et al. IOC consensus statement on recommendations and regulations for sport events in the heat. Br J Sports Med. 2023;57:8–25.</p>
+        <h3>Clean sport</h3>
+        <p>Anti-doping programmes are moving from single-test detection towards longitudinal pattern recognition. The Athlete Biological Passport already tracks blood variables over time, and machine learning is being explored to spot suspicious patterns and to help decide which athletes to test out of competition. These are high-stakes uses, because a false positive can end a career, so the questions about transparency and appeal in Course 4 apply with particular force.</p>
+        <h3>Clinical care</h3>
+        <p>Inside the clinic, AI appears in musculoskeletal imaging (automated detection and measurement), surgical navigation, injury-risk prediction, rehabilitation monitoring with wearables and computer vision, and documentation through AI scribes. Generative AI is increasingly used for patient letters, exercise handouts and literature searches.</p>
+
+        <h2 id="s1-3">1.3 How mature is the evidence?</h2>
+        <p>The honest answer is: much less mature than the marketing suggests, with a few notable exceptions.</p>
+        <p>A 2026 scoping review in <em>BMC Medical Informatics and Decision Making</em> mapped AI and machine-learning applications in sports medicine across injury risk, diagnosis, rehabilitation and clinical decision making. It found that although these applications often show strong performance within the data they were built on, most remain at an early stage of development. Few studies reported calibration, prospective integration into real clinical workflows was rare, and only one study attempted an interventional prevention strategy.</p>
+        <p class="callout-ref">Source: Lindskog J, Heder Ternell K, Yu Y, Lindman I, Samuelsson K, Hamrin Senorski E. Artificial intelligence and machine learning in sports medicine: mapping clinical tasks and assessing clinical maturity – a scoping review. BMC Med Inform Decis Mak. 2026;26:212.</p>
+        <p>Palermi and colleagues reached a similar conclusion in their 2026 narrative review. In musculoskeletal imaging, some AI algorithms now perform close to expert readers on selected tasks, but that performance is task-specific and context-dependent. Across domains, they emphasise the need for external validation before tools are trusted clinically.</p>
+        <p class="callout-ref">Source: Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:34%">Level of evidence</th><th>What it tells you</th><th style="width:30%">Typical example</th></tr>
+            <tr><td><strong>Internal validation</strong> (performance on held-back data from the same source)</td><td>The model learned something from that dataset. Says little about your athletes.</td><td>Most published injury-prediction models</td></tr>
+            <tr><td><strong>External validation</strong> (tested on a different population or setting)</td><td>Whether performance survives a change of setting. Often drops.</td><td>Uncommon in sport</td></tr>
+            <tr><td><strong>Prospective / workflow study</strong></td><td>Whether it works in real time, with real users and real data quality.</td><td>Rare in sport</td></tr>
+            <tr><td><strong>Randomised trial of outcomes</strong></td><td>Whether using the tool actually improves outcomes for patients.</td><td>Very rare: the MASAI mammography trial is a model (section 1.6)</td></tr>
+          </table>
+        </div>
+        <div class="callout warn">
+          <span class="callout-label">Clinical takeaway</span>
+          <p>When a vendor quotes impressive accuracy, ask <strong>where</strong> it was measured, <strong>on whom</strong> and <strong>against what</strong>. A model that has only been validated internally, on a different sport, sex, age group or level of competition, has not yet been shown to work for your athletes.</p>
+        </div>
+
+        <h2 id="s1-4">1.4 AI redistributes uncertainty</h2>
+        <p>Palermi and colleagues put this neatly: AI does not eliminate clinical uncertainty, it redistributes it. The uncertainty doesn't disappear when a dashboard shows a number. It moves.</p>
+        <p>Before the dashboard, your uncertainty about Thabo was clinical: is the tissue ready, is he strong enough, is he psychologically ready? After the dashboard, those questions are all still there, and you now have new ones:</p>
+        <ul>
+          <li>What exactly does "31%" mean: re-injury in the next match, the next month, the rest of the season?</li>
+          <li>Which data went into it, and were any of them missing or wrong this week?</li>
+          <li>Was the model built on rugby players like Thabo, or on footballers in another country?</li>
+          <li>Is a 31% prediction from this model actually right about 31% of the time?</li>
+          <li>Would "modified training" actually reduce his risk, or is the model only predicting, not prescribing?</li>
+        </ul>
+        <p>The same review describes algorithmic predictions as inherently probabilistic, context-dependent, and limited by data quality, model design and external validity. It identifies three key risks when AI is brought into clinical decisions: misinterpreting predictive scores, over-relying on automated outputs, and assuming results generalise across athletic populations when they may not.</p>
+        <div class="callout">
+          <span class="callout-label">Prediction is not prescription</span>
+          <p>Most injury-risk models are trained to <strong>predict</strong> who gets injured, not to show what <strong>intervention</strong> would prevent it. A model that flags high training load as risky cannot tell you that reducing load will lower risk for this athlete. Acting on a prediction as if it were a treatment recommendation is one of the most common misreadings.</p>
+        </div>
+
+        <h2 id="s1-5">1.5 How to read a risk score</h2>
+        <p>You don't need to be a data scientist to interrogate a risk score, but you do need four concepts.</p>
+        <h3>1. Discrimination: can it tell people apart?</h3>
+        <p>Discrimination is the model's ability to rank people who go on to be injured above those who don't. It is usually reported as the <strong>area under the ROC curve (AUC)</strong>, or c-statistic. An AUC of 0.5 is a coin toss; 1.0 is perfect. Many published injury models report AUCs in the 0.6–0.8 range on their own data. That can be useful for ranking a squad, but it is a long way from a confident individual prediction.</p>
+        <h3>2. Calibration: are the percentages honest?</h3>
+        <p>Calibration asks whether predicted risks match what actually happens. If a model labels 100 athletes as "30% risk", about 30 of them should get injured. A model can discriminate reasonably well and still be badly calibrated, systematically over- or under-estimating risk. The 2026 scoping review found calibration was rarely reported in sports medicine AI studies, which means many of the percentages on dashboards have never been checked.</p>
+        <h3>3. Base rates: how common is the outcome?</h3>
+        <p>How useful a "high-risk" flag is depends heavily on how common the outcome is in the group being tested. When an outcome is uncommon, even a fairly accurate model produces many false alarms. This is the same logic as screening tests, and it applies to every alert-based AI tool.</p>
+        <figure class="dg">
+          <p class="dg-title">Worked example (illustrative numbers)</p>
+          <p style="margin-bottom:10px;">Imagine a squad of 100 players returning from hamstring injury, where 15 will re-injure this season. The model flags "high risk" with 70% sensitivity (it catches 70% of those who will re-injure) and 80% specificity (it correctly clears 80% of those who won't).</p>
+          <div class="cmp">
+            <div class="cmp-card"><h4>Of the 15 who will re-injure</h4><div class="cmp-body"><p><strong>~10–11 flagged</strong> (true positives)</p><p>~4–5 missed (false negatives)</p></div></div>
+            <div class="cmp-card is-warn"><h4>Of the 85 who won't</h4><div class="cmp-body"><p><strong>17 flagged</strong> (false positives)</p><p>68 correctly cleared</p></div></div>
+          </div>
+          <p style="margin-top:12px;">So about 27–28 players are flagged, and only <strong>around 38%</strong> of them will actually re-injure. Most red flags are false alarms, and some players who will re-injure are shown as green.</p>
+        </figure>
+        <p class="dg-caption">These are invented figures to show the arithmetic, not data about any real product. You can change them yourself in the activity.</p>
+        <h3>4. External validity: was it built for athletes like yours?</h3>
+        <p>A model trained on one population can perform very differently in another. Differences in sport, sex, age, competition level, training culture, data-collection methods and even how "injury" is defined can all degrade performance. This is why external validation matters so much (section 1.3), and why Palermi and colleagues highlight generalisability as a key risk.</p>
+        <div class="callout case">
+          <span class="callout-label">Back to Thabo</span>
+          <p>The dashboard says 31%. Before acting on it you would want to know the model's time window, its AUC and calibration on an external dataset, whether it was trained on rugby players, and how common hamstring re-injury is in the population it was built on. If the vendor can't answer, the number is a prompt for a conversation, not evidence.</p>
+        </div>
+
+        <h2 id="s1-6">1.6 When AI gets it wrong, and when it gets it right</h2>
+        <h3>A cautionary tale: the Epic Sepsis Model</h3>
+        <p>The Epic Sepsis Model is a proprietary prediction tool built into an electronic health record used by hundreds of US hospitals. In 2021, Wong and colleagues published an external validation in <em>JAMA Internal Medicine</em> and found it had poor discrimination and calibration. Its AUC was around 0.63, compared with the 0.76–0.83 reported by the developer. It failed to identify 67% of patients with sepsis, while generating alerts on about 18% of all hospitalised patients, creating a heavy burden of alert fatigue.</p>
+        <p>Part of the explanation was how the model was built. The researchers explained that it had been developed to predict sepsis as it was recognised by clinicians at the time, yet clinicians miss sepsis. A model trained on what clinicians already noticed partly learned to notice what clinicians noticed.</p>
+        <p class="callout-ref">Sources: Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Intern Med. 2021;181(8):1065–1070; Michigan Medicine. Popular sepsis prediction tool less accurate than claimed. 2021.</p>
+        <div class="callout warn">
+          <span class="callout-label">Lessons for sport</span>
+          <ul>
+            <li><strong>Widely used does not mean validated.</strong> The model was in routine use at hundreds of hospitals before an independent team checked it properly.</li>
+            <li><strong>Proprietary tools are hard to check.</strong> When the model and data are closed, users depend on the vendor's own figures.</li>
+            <li><strong>What the model was trained to predict matters.</strong> Injury-risk models trained on "time-loss injuries recorded by the medical team" inherit whatever that team tended to record and miss.</li>
+            <li><strong>False alarms have a cost.</strong> In sport, they translate into unnecessary rest, lost selection and lost trust in the tool.</li>
+          </ul>
+        </div>
+        <h3>What good evidence looks like: the MASAI trial</h3>
+        <p>For contrast, the Mammography Screening with Artificial Intelligence (MASAI) trial in Sweden randomised women in a national screening programme to AI-supported screening or standard double reading by radiologists. The planned interim safety analysis, published in <em>The Lancet Oncology</em> in 2023, found AI-supported screening was safe, with a similar cancer detection rate and a 44% reduction in radiologists' screen-reading workload. Later analyses reported a 29% increase in cancer detection without more false positives, and a 12% reduction in interval cancers, the cancers diagnosed between screening rounds and a key test of whether screening works.</p>
+        <p class="callout-ref">Sources: Lång K, Josefsson V, Larsson A-M, et al. Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial (MASAI): a clinical safety analysis of a randomised, controlled, non-inferiority, single-blinded, screening accuracy study. Lancet Oncol. 2023;24(8):936–944; Screening performance and characteristics of breast cancer detected in the MASAI trial. Lancet Digit Health. 2025;7(3):e175–e183; EurekAlert! news release on the MASAI full results.</p>
+        <p>Even here, the evidence comes with limits. It is one country, one screening programme and one AI system, and race and ethnicity were not recorded. Lower-resource settings may not be able to implement the same approach. That is the standard to hold sports AI to: randomised, prospective, outcome-focused, honest about its limits, and with the AI supporting rather than replacing the clinician.</p>
+
+        <h2 id="s1-7">1.7 Explainability and the black box</h2>
+        <p>Many modern models, especially deep-learning systems, are "black boxes": even their developers cannot fully explain why a particular output was produced. Explainable AI (XAI) methods try to open the box, for example by highlighting which inputs most influenced a prediction, or which region of an image drove a classification.</p>
+        <p>A 2024 manifesto by Longo and colleagues, written by researchers from computer science, philosophy, law and other fields, set out more than two dozen open problems in explainable AI. It is a useful reminder that explanation methods are themselves imperfect: they can be unstable, can look convincing while being misleading, and are hard to evaluate.</p>
+        <p class="callout-ref">Source: Longo L, Brcic M, Cabitza F, et al. Explainable Artificial Intelligence (XAI) 2.0: a manifesto of open challenges and interdisciplinary research directions. Inf Fusion. 2024;106:102301.</p>
+        <div class="callout">
+          <span class="callout-label">What you can reasonably ask for</span>
+          <p>You don't need to understand the maths. You do need to know, in plain language: what goes into the model, what it is predicting and over what time, which inputs drove this athlete's score, and how often it has been wrong in a population like yours. If a tool can't give you that, its output is hard to defend to an athlete, a coach or the HPCSA.</p>
+        </div>
+
+        <h2 id="s1-8">1.8 Automation bias and over-reliance</h2>
+        <p><strong>Automation bias</strong> is the tendency to favour a suggestion from an automated system, even when other information points the other way. It shows up in two ways: errors of commission (following a wrong recommendation) and errors of omission (failing to notice a problem because the system didn't flag it).</p>
+        <p>Over-reliance tends to grow when people find it hard to judge how reliable a tool is, when they are busy and under pressure, and when the tool is usually right. Those are exactly the conditions of a match week. Two practical consequences follow:</p>
+        <ul>
+          <li><strong>Green is not "safe".</strong> A low-risk score can lower your guard and stop you looking for warning signs the model never measured, such as fear of re-injury or a subtle change in running mechanics.</li>
+          <li><strong>Red is not "unsafe".</strong> A high-risk flag, once visible to a coach, can carry more weight than your clinical assessment, even though the model knows far less about the athlete than you do.</li>
+        </ul>
+        <p>Course 3 explores the longer-term risk of <strong>skill erosion</strong>, where clinicians who rely heavily on AI become less able to perform without it.</p>
+        <div class="callout warn">
+          <span class="callout-label">Who sees the dashboard?</span>
+          <p>Many platforms show the same risk scores to coaches, strength staff and sometimes athletes. A number shown without context, to people who can't interpret it, can drive selection decisions and change how an athlete sees their own body. Agree as a team who sees what, and how scores are explained, before they appear on screens.</p>
+        </div>
+
+        <h2 id="s1-9">1.9 Putting it together: a return-to-play framework</h2>
+        <p>Palermi and colleagues propose a three-step approach to return-to-play decisions that keeps AI in its proper place. AI should structure and inform the decision, not automate clearance.</p>
+        <figure class="dg">
+          <p class="dg-title">AI-informed return to play</p>
+          <div class="flow">
+            <div class="flow-step"><strong>1. Data integration and probabilistic risk estimation</strong>Where AI contributes most: combining load, strength, history and wellness data into a risk estimate with its uncertainty.</div>
+            <div class="flow-step"><strong>2. Contextual interpretation</strong>The clinician interprets the estimate in the light of athlete- and sport-specific factors the model can't see.</div>
+            <div class="flow-step key"><strong>3. Shared decision making under uncertainty</strong>Clinician-led, with the athlete (and appropriately with coach and team), weighing risks against goals.</div>
+          </div>
+        </figure>
+        <p class="dg-caption">Adapted from Palermi et al., 2026.</p>
+        <div class="callout case">
+          <span class="callout-label">Thabo through the framework</span>
+          <p><strong>Step 1.</strong> The platform says 31%. You note what you know and don't know about how that number was produced, and check that his data this week are complete.</p>
+          <p><strong>Step 2.</strong> You set it against your own findings: strength symmetry, high-speed running exposure in the last two weeks, sprint mechanics, his previous injury history, the demands of a semi-final, and how he feels about returning.</p>
+          <p><strong>Step 3.</strong> You talk it through with Thabo. What matters to him, what risk he is prepared to accept, and what options lie between "play the full game" and "don't play", such as a bench role with a planned minutes limit. Then you agree a plan and document how you reached it.</p>
+          <p>The decision you reach might match the dashboard, or not. What matters is that the reasoning is yours, explainable and recorded.</p>
+        </div>
+
+        <h2 id="activity">1.10 Activity: Read the risk score</h2>
+        <div class="activity" id="riskActivity">
+          <span class="activity-label">Interactive activity · ~30 min</span>
+          <h3>Thabo's semi-final</h3>
+          <p>Work through each step. There are no marks here; the feedback explains the reasoning, and the quiz will test the same ideas.</p>
+
+          <div class="mcq">
+            <p class="q">Step 1. Before you see the dashboard: Thabo has met your return-to-run and strength criteria, has completed two full-contact sessions without symptoms and wants to play. What is your provisional plan?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="true" data-feedback="A reasonable clinical starting point. Criteria met, symptom-free contact exposure and a motivated athlete support a staged return. A minutes plan keeps options open.">Available for selection, with a planned minutes limit and a clear plan if symptoms appear</button>
+              <button class="opt" data-correct="false" data-feedback="Possible, but this ignores what your own assessment shows. Holding a criteria-met athlete back needs a specific clinical reason, not a general sense of caution.">Not available: it is too soon after a hamstring strain to risk a semi-final</button>
+              <button class="opt" data-correct="false" data-feedback="Full, unrestricted availability skips the graded exposure that most return-to-play frameworks recommend after a recent strain.">Fully available for the whole match with no restrictions</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="mcq">
+            <p class="q">Step 2. Now you see "Re-injury risk: HIGH (31%)". The vendor's information sheet says the model was developed on professional football data from Europe, reports an AUC of 0.71 on held-back data from the same league, and gives no calibration data. What is the most defensible response?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="This hands the decision to a model that hasn't been validated externally, on a different sport, and whose 31% has never been checked for calibration.">Follow the dashboard and withdraw Thabo, because the model has access to more data than you do</button>
+              <button class="opt" data-correct="true" data-feedback="Right. Treat the score as one input of uncertain reliability. Ask what drove it (for example, a recent load spike you could address), and keep the decision anchored in your assessment and a conversation with Thabo.">Treat the score as a prompt: check which inputs drove it, weigh it against your assessment, and explain its limits to the coach</button>
+              <button class="opt" data-correct="false" data-feedback="Ignoring it entirely misses useful information. The inputs behind the score, such as a recent spike in high-speed running, may be worth acting on even if the percentage itself isn't trustworthy.">Ignore the score completely because it was built on football players</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <p class="q">Step 3. Explore the base-rate problem. Adjust the numbers for a squad of 100 returning players.</p>
+          <div class="field-row">
+            <div class="field"><label for="rcBase">Players who will re-injure (out of 100)</label><input type="number" id="rcBase" min="1" max="99" value="15"></div>
+            <div class="field"><label for="rcSens">Sensitivity (% of re-injuries the model flags)</label><input type="number" id="rcSens" min="1" max="100" value="70"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="rcSpec">Specificity (% of non-re-injuries correctly cleared)</label><input type="number" id="rcSpec" min="1" max="100" value="80"></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button class="btn" type="button" id="rcRun">Calculate</button></div>
+          </div>
+          <div class="result-box" id="rcResult" aria-live="polite">
+            <div class="big" id="rcPPV">–</div>
+            <p id="rcDetail">Press calculate to see what a red flag really means in this squad.</p>
+          </div>
+          <p style="font-size:.88rem;color:var(--ink-soft);">Try lowering the number who will re-injure to 5, or raising specificity to 95%. Notice how much the meaning of a red flag depends on things the dashboard never shows you.</p>
+
+          <div class="mcq">
+            <p class="q">Step 4. With the default numbers, about how many of the players flagged "high risk" will actually re-injure?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="That's the sensitivity, which is a different thing: the share of re-injuries the model catches, not the share of flags that are correct.">About 70%</button>
+              <button class="opt" data-correct="true" data-feedback="Correct. Roughly 10.5 true positives out of about 27.5 flags is around 38%. Most red flags are false alarms when the outcome is uncommon.">About 38%</button>
+              <button class="opt" data-correct="false" data-feedback="That's close to the overall rate in the squad (15%), not the rate among flagged players.">About 15%</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="mcq">
+            <p class="q">Step 5. The coach asks, "So should he play or not?" Which reply best reflects good practice?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="This makes the dashboard the decision-maker and puts its untested number above your assessment.">"The system says high risk, so no."</button>
+              <button class="opt" data-correct="false" data-feedback="Dismissive replies damage trust in both you and the tool, and you lose the chance to use any useful signal it gives.">"Those dashboards are rubbish, so yes."</button>
+              <button class="opt" data-correct="true" data-feedback="Good. This keeps the decision clinician-led, explains the role of the score, involves the athlete and gives the coach something concrete to plan around.">"He's met our criteria. The score is one input we can't fully rely on yet. I've talked it through with Thabo and recommend he's available off the bench for up to 30 minutes, with a clear plan if anything changes."</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="field" style="margin-top:18px;">
+            <label for="rcReflect">Reflection (for your own notes, not submitted): what three questions would you now ask the vendor of any risk dashboard your team uses?</label>
+            <textarea id="rcReflect" placeholder="e.g. Was it externally validated on athletes like ours?"></textarea>
+          </div>
+        </div>
+
+        <h2 id="s1-11">1.11 Required reading</h2>
+        <p>To complete this course, read the following open-access review alongside this guide (about 30 minutes). Focus on the sections on return-to-play decisions and on limitations.</p>
+        <ul>
+          <li>Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. <em>Diagnostics</em>. 2026;16(10):1448. <a href="https://www.mdpi.com/2075-4418/16/10/1448" target="_blank" rel="noopener">mdpi.com/2075-4418/16/10/1448</a></li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>AI is already part of sport, from mouthguard alerts to injury-risk dashboards, but most sports medicine AI is still early-stage, with strong internal performance and little external validation or calibration data. AI redistributes clinical uncertainty rather than removing it. To read a risk score you need to know its discrimination, its calibration, the base rate of the outcome and whether it was built for athletes like yours. The Epic Sepsis Model shows how a widely used tool can underperform badly, while the MASAI trial shows what good evidence looks like. Keep AI as a decision-support layer: let it inform the decision, interpret it in context, and make the final call with the athlete, clinician-led and documented.</p>
+
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+                        <li>Lång K, Josefsson V, Larsson A-M, et al. Artificial intelligence-supported screen reading versus standard double reading in the MASAI trial: a clinical safety analysis. Lancet Oncol. 2023;24(8):936–944.</li>
+            <li>MASAI trial investigators. Screening performance and characteristics of breast cancer detected in the Mammography Screening with Artificial Intelligence trial (MASAI). Lancet Digit Health. 2025;7(3):e175–e183.</li>
+            <li>Lindskog J, Heder Ternell K, Yu Y, Lindman I, Samuelsson K, Hamrin Senorski E. Artificial intelligence and machine learning in sports medicine: mapping clinical tasks and assessing clinical maturity – a scoping review. BMC Med Inform Decis Mak. 2026;26:212.</li>
+            <li>Longo L, Brcic M, Cabitza F, et al. Explainable Artificial Intelligence (XAI) 2.0: a manifesto of open challenges and interdisciplinary research directions. Inf Fusion. 2024;106:102301.</li>
+            <li>Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</li>
+            <li>Racinais S, Hosokawa Y, Akama T, et al. IOC consensus statement on recommendations and regulations for sport events in the heat. Br J Sports Med. 2023;57:8–25.</li>
+            <li>Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Intern Med. 2021;181(8):1065–1070.</li>
+            <li>World Rugby. World Rugby integrates smart mouthguard technology to the Head Injury Assessment as part of new phase of global player welfare measures. world.rugby.</li>
+            <li>World Rugby. Instrumented Mouthguard (iMG) update. world.rugby.</li>
+          </ol>
+        </div>
+
+        <div class="quiz-cta-box">
+          <div>
+            <div class="quiz-cta-title">Ready for the end-of-course quiz?</div>
+            <p class="quiz-cta-sub">80% pass mark, retries allowed. Passing completes the course and your certificate is emailed to you.</p>
+          </div>
+          <a class="btn-primary is-disabled" href="../course_1_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        </div>
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Finished reading?</div>
+            <div class="next-module-title">Head back to the Course 1 page or your dashboard</div>
+          </div>
+          <div class="next-actions">
+            <a href="../course-01.html" class="next-btn">Back to Course 1</a>
+            <a href="../dashboard.html" class="next-btn secondary">Dashboard</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>

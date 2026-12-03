@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI and Research Integrity in Sports Medicine | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="airesearch">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../course-05.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Course 5
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#s5-1" data-toc>5.1 About this course and the case</a></li>
+          <li><a href="#s5-2" data-toc>5.2 Generative AI across the research process</a></li>
+          <li><a href="#s5-3" data-toc>5.3 Fabricated citations</a></li>
+          <li><a href="#s5-4" data-toc>5.4 The European Commission living guidelines</a></li>
+          <li><a href="#s5-5" data-toc>5.5 South African research ethics</a></li>
+          <li><a href="#s5-6" data-toc>5.6 Tools for reporting and evaluating AI</a></li>
+          <li><a href="#s5-7" data-toc>5.7 Generative AI in learning and supervision</a></li>
+          <li><a href="#activity" data-toc>5.8 Activity: Spot the hallucination</a></li>
+          <li><a href="#s5-9" data-toc>5.9 Required reading</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Short course 5 · written guide</span>
+        <h1>AI and Research Integrity in Sports Medicine</h1>
+        <p class="lede">For academics, postgraduate students and supervisors: the risks generative AI poses to research, from fabricated citations to compromised peer review, the guidance that now applies in Europe and South Africa, and practical tools for reporting and evaluating AI.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~30 min read · ~30 min activity · ~30 min required reading</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="s5-1">5.1 About this course and the case</h2>
+        <p>Generative AI is now part of how research is planned, written, analysed and reviewed. This course looks at what that means for research integrity in sports medicine and physiotherapy. By the end you should be able to:</p>
+        <ul>
+          <li>describe the main risks generative AI poses across the research process;</li>
+          <li>explain why fabricated citations happen and how to prevent them reaching your work;</li>
+          <li>apply the European Commission's living guidelines and South African research ethics guidance to common situations;</li>
+          <li>use the TREGAI checklist and the HAICEF framework to report and evaluate AI in health research; and</li>
+          <li>supervise students in a way that builds skills rather than over-reliance.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">The case: an MSc supervision meeting</span>
+          <p>You supervise Ayesha, an MSc sports physiotherapy student writing a dissertation on athletes' attitudes to AI injury-risk tools. Ahead of your meeting she sends you:</p>
+          <ul>
+            <li>a literature-review chapter that reads smoothly but includes several references you don't recognise;</li>
+            <li>a plan to paste her interview transcripts with provincial athletes into a free chatbot "to speed up the thematic analysis"; and</li>
+            <li>a question: a journal has invited you to review a manuscript, and she offers to "run it through AI" to help you draft the review.</li>
+          </ul>
+        </div>
+
+        <h2 id="s5-2">5.2 Generative AI across the research process</h2>
+        <p>Resnik and Hosseini argue that AI in research doesn't require new ethical norms, since honesty, accountability and transparency still apply. It does require the research community to develop new guidance on how to apply those norms to a new kind of tool. They highlight several AI-specific problems: systematic error (bias), random error, the "black box" problem and AI's lack of moral agency.</p>
+        <p class="callout-ref">Source: Resnik DB, Hosseini M. The ethics of using artificial intelligence in scientific research: new guidance needed for a new tool. AI Ethics. 2025;5(2):1499–1521.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:24%">Stage</th><th>Common uses</th><th style="width:38%">Main integrity risks</th></tr>
+            <tr><td><strong>Planning</strong></td><td>Brainstorming questions, summarising literature</td><td>Missing or invented studies; narrow, biased framing of the field</td></tr>
+            <tr><td><strong>Ethics and data</strong></td><td>Drafting protocols and consent forms; cleaning and coding data</td><td>Uploading participant data to third parties; errors hidden in automated coding</td></tr>
+            <tr><td><strong>Analysis</strong></td><td>Statistics code, qualitative coding, image analysis</td><td>Unverifiable or non-reproducible analysis; black-box results</td></tr>
+            <tr><td><strong>Writing</strong></td><td>Drafting, editing, translation, references</td><td>Fabricated citations; plagiarism; undisclosed use; loss of the author's own voice and reasoning</td></tr>
+            <tr><td><strong>Review and evaluation</strong></td><td>Peer review, grant review, examination</td><td>Breaching confidentiality of unpublished work; superficial or biased review</td></tr>
+          </table>
+        </div>
+
+        <h2 id="s5-3">5.3 Fabricated citations</h2>
+        <p>Large language models generate text that is statistically plausible. A reference is just text, so a model can produce a perfectly formatted citation, with real-sounding authors, a real journal and a plausible year, for a paper that doesn't exist. Models can also attach real references to claims those papers never made.</p>
+        <p>The best-known warning comes from law. In <em>Mata v Avianca</em> (2023), lawyers in a New York federal court filed a brief citing several court decisions that did not exist. They had been generated by ChatGPT, which, when asked, assured the lawyer they were real. The court described them as bogus decisions with bogus quotes and internal citations. It sanctioned the lawyers and their firm, noting that they kept standing by the fake opinions after their existence had been questioned.</p>
+        <p class="callout-ref">Sources: Mata v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y. June 22, 2023); American Bar Association, Litigation News. Use of ChatGPT for research leads to bogus cases, sanctions. 2023.</p>
+        <div class="callout warn">
+          <span class="callout-label">Rules for references</span>
+          <ul>
+            <li><strong>Never cite a source you haven't opened.</strong> Find every reference in a database (PubMed, Scopus, Google Scholar) or by its DOI.</li>
+            <li><strong>Check the claim, not just the citation.</strong> Confirm the paper actually says what it is cited for.</li>
+            <li><strong>Use AI to find, not to cite.</strong> AI-assisted search tools can help you discover literature, but the reading and citing must be yours.</li>
+            <li><strong>If you can't find it, delete it.</strong> And treat everything else that came from the same AI output with extra suspicion.</li>
+          </ul>
+        </div>
+        <div class="callout case">
+          <span class="callout-label">Back to Ayesha</span>
+          <p>Ask Ayesha to provide a DOI or PubMed ID for every reference and to show you where in each paper the cited claim appears. Treat any reference that can't be found as fabricated, and use it as a teaching moment rather than an accusation. Then talk about what disclosure her institution requires.</p>
+        </div>
+
+        <h2 id="s5-4">5.4 The European Commission living guidelines</h2>
+        <p>The European Commission, together with countries and stakeholders in the European Research Area, published <strong>Living guidelines on the responsible use of generative AI in research</strong> in March 2024. The guidelines are updated regularly: a second version appeared in April 2025, and a third in May 2026 added recommendations on agentic AI, peer review and research funding evaluations. They are built on existing frameworks, including the European Code of Conduct for Research Integrity, whose four principles are <strong>reliability, honesty, respect and accountability</strong>.</p>
+        <p class="callout-ref">Sources: European Commission, Directorate-General for Research and Innovation. Living guidelines on the responsible use of generative AI in research. 1st ed. 2024; 2nd ed. April 2025; 3rd ed. May 2026.</p>
+        <p>Key recommendations for researchers include:</p>
+        <ul>
+          <li><strong>Remain ultimately responsible</strong> for scientific output. AI tools cannot be authors.</li>
+          <li><strong>Use AI transparently,</strong> and disclose substantial use in line with institutional and publisher requirements.</li>
+          <li><strong>Protect privacy, confidentiality and intellectual property</strong> when sharing information with AI tools.</li>
+          <li><strong>Avoid using generative AI substantially in sensitive activities</strong> such as peer review and evaluations, which could breach confidentiality and undermine fair assessment.</li>
+          <li><strong>Keep learning</strong> how to use AI tools properly, as the tools and guidance change.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">Back to the peer review</span>
+          <p>Running an unpublished manuscript through a public chatbot would share confidential work with a third party and go against both the living guidelines and most journals' reviewer policies. Decline Ayesha's offer, check the journal's AI policy, and write the review yourself.</p>
+        </div>
+
+        <h2 id="s5-5">5.5 South African research ethics</h2>
+        <p>In South Africa, the <strong>South African Ethics in Health Research Guidelines: Principles, Processes and Structures</strong> (3rd edition, NDoH 2024, version 3.2), issued by the National Health Research Ethics Council under the National Health Act, are the national guide for health research ethics. The third edition explicitly addresses research in the era of data science and generative AI, alongside protection of personal information. Research ethics training must now reference these guidelines.</p>
+        <p class="callout-ref">Sources: National Department of Health. South African Ethics in Health Research Guidelines: Principles, Processes and Structures. 3rd ed. (v3.2). Pretoria: NDoH; 2024; Dhai A. Governance of health research updated in South Africa. S Afr J Bioeth Law. 2024;17(2):56.</p>
+        <p>Practical implications for sports medicine researchers:</p>
+        <ul>
+          <li><strong>Secondary use of data</strong>, including data science and AI projects using existing athlete or patient datasets, generally needs review or a formal exemption by a registered research ethics committee. University ethics committees have made this explicit.</li>
+          <li><strong>POPIA applies to research data.</strong> Uploading identifiable transcripts or health data to a commercial AI tool is a new disclosure of personal information to a third party. It must be covered by your ethics approval and your participants' consent.</li>
+          <li><strong>Consent forms should mention AI</strong> if AI tools will process participants' data, including transcription and analysis tools.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">Back to the transcripts</span>
+          <p>Ayesha's athletes consented to interviews analysed by the research team, not to their words being uploaded to a commercial chatbot overseas. Unless her approved protocol and consent forms covered this, she shouldn't do it. Options include an approved, institution-licensed tool with appropriate data agreements, properly de-identified extracts (remembering how easily small samples are re-identified), or an ethics amendment.</p>
+        </div>
+
+        <h2 id="s5-6">5.6 Tools for reporting and evaluating AI</h2>
+        <h3>TREGAI: reporting the ethics of generative AI research</h3>
+        <p>Ning and colleagues carried out a scoping review of ethical discussions about generative AI in healthcare, published in <em>The Lancet Digital Health</em> in 2024. They found that ethical concerns had not yet been translated into practical solutions. They grouped the issues under nine overarching ethical principles and developed the <strong>Transparent Reporting of Ethics for Generative AI (TREGAI) checklist</strong>, so that researchers can systematically discuss, disclose and, where possible, resolve ethical issues in their work. The checklist is freely available.</p>
+        <p class="callout-ref">Source: Ning Y, Teixayavong S, Shang Y, et al. Generative artificial intelligence and ethical considerations in health care: a scoping review and ethics checklist. Lancet Digit Health. 2024;6(11):e848–e856.</p>
+        <h3>HAICEF: evaluating health chatbots</h3>
+        <p>If your research involves a health chatbot, the <strong>Health Care AI Chatbot Evaluation Framework (HAICEF)</strong> gives a structured way to evaluate it. Hua and colleagues reviewed 11 existing frameworks and, with input from clinicians, patients, developers, epidemiologists and policymakers, organised 271 evaluation questions into three priority domains: safety, privacy and fairness; trustworthiness and usefulness; and design and operational effectiveness.</p>
+        <p class="callout-ref">Source: Hua Y, Xia W, Bates D, et al. Standardizing and scaffolding health care AI-chatbot evaluation: systematic review. JMIR AI. 2025;4:e69006.</p>
+        <h3>Explainability as a research problem</h3>
+        <p>For studies that use or develop predictive models, the explainable AI manifesto by Longo and colleagues (Course 1) is a reminder that explanation methods have their own limitations, and that claims about "why the model decided" need the same scrutiny as any other result.</p>
+        <p class="callout-ref">Source: Longo L, Brcic M, Cabitza F, et al. Explainable Artificial Intelligence (XAI) 2.0: a manifesto of open challenges and interdisciplinary research directions. Inf Fusion. 2024;106:102301.</p>
+
+        <h2 id="s5-7">5.7 Generative AI in learning and supervision</h2>
+        <p>Zhai and colleagues' 2024 systematic review found that students' over-reliance on AI dialogue systems can affect decision making, critical thinking and analytical reasoning, particularly when they accept AI output without checking it. For postgraduate training, where the point is to develop independent researchers, that risk is central.</p>
+        <p class="callout-ref">Source: Zhai C, Wibowo S, Li LD. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. Smart Learn Environ. 2024;11:28.</p>
+        <p>Supervision strategies that help:</p>
+        <ul>
+          <li><strong>Agree rules early.</strong> At the start, agree which uses are fine (for example grammar checking or code debugging), which need disclosure and which are off-limits (for example generating analysis or text presented as the student's own).</li>
+          <li><strong>Assess the process, not just the product.</strong> Ask students to talk you through their search strategy, coding decisions and reasoning.</li>
+          <li><strong>Make verification a habit.</strong> Spot-check references and ask for page numbers or quotes from sources.</li>
+          <li><strong>Discuss disclosure honestly.</strong> There is active debate here. Some ethicists now argue that disclosing AI used only for writing assistance should be voluntary, while most journals and institutions still require it. Follow the rules that apply, and help students understand why.</li>
+        </ul>
+        <p class="callout-ref">Source: Hosseini M, Gordijn B, Kaebnick GE, Holmes K. Disclosing generative AI use for writing assistance should be voluntary. Res Ethics. 2025.</p>
+
+        <h2 id="activity">5.8 Activity: Spot the hallucination</h2>
+        <div class="activity" id="hlActivity">
+          <span class="activity-label">Interactive activity · ~30 min</span>
+          <h3>Part A: check an AI-written summary</h3>
+          <p>Below is a paragraph "written by AI" for Ayesha's literature review. Every underlined claim can be checked against this course series. Click each one and mark it as <strong>supported</strong> or <strong>not supported</strong>, then reveal the answers.</p>
+          <div class="hl-text" id="hlText">
+            AI is increasingly used in sport. <span class="claim" data-ok="true" data-why="Supported. World Rugby integrated smart-mouthguard alerts into the HIA from January 2024 (Course 1).">World Rugby integrated alerts from instrumented mouthguards into its Head Injury Assessment from 2024</span>, and <span class="claim" data-ok="false" data-why="Not supported. iMGs flag high head-acceleration events for a doctor to assess; they do not diagnose concussion, and no such accuracy figure appears in World Rugby's material.">these mouthguards now diagnose concussion with 95% accuracy</span>. In healthcare, <span class="claim" data-ok="true" data-why="Supported. The MASAI interim safety analysis reported a 44% reduction in screen-reading workload (Lång et al., Lancet Oncol 2023).">the MASAI randomised trial found AI-supported mammography reduced radiologists' screen-reading workload by around 44%</span>. However, AI can also fail: <span class="claim" data-ok="false" data-why="Not supported. Wong et al. (2021) reported an AUC of about 0.63, far below the developer's figures, and that the model missed 67% of sepsis cases.">an external validation of the Epic Sepsis Model reported excellent discrimination (AUC 0.92)</span>, while <span class="claim" data-ok="true" data-why="Supported. Obermeyer et al. (Science 2019) found the bias arose because the algorithm predicted costs rather than illness.">a widely used US population-health algorithm showed racial bias because it predicted healthcare costs rather than illness</span>. In sports medicine specifically, <span class="claim" data-ok="false" data-why="Not supported. This reference is fabricated: plausible authors, journal and year, but it does not exist. The 2026 scoping review by Lindskog et al. found prospective interventional studies were essentially absent.">a randomised controlled trial by Mokoena et al. (Br J Sports Med, 2024) showed that AI-guided load management reduced hamstring injuries by 52%</span>. A 2026 scoping review concluded that <span class="claim" data-ok="true" data-why="Supported. Lindskog et al. (2026) found strong within-sample performance but mostly early-stage development, with calibration rarely reported.">most AI applications in sports medicine remain at an early stage of development despite strong within-sample performance</span>. In South Africa, <span class="claim" data-ok="false" data-why="Not supported. Identifiable athlete physiological data are likely to be special personal information under POPIA (Course 2).">POPIA does not apply to sports performance data because it is not medical information</span>.
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+            <button class="btn ghost" type="button" id="hlModeGood">Mark as supported</button>
+            <button class="btn ghost" type="button" id="hlModeBad">Mark as not supported</button>
+            <button class="btn" type="button" id="hlReveal">Reveal answers</button>
+          </div>
+          <p id="hlMode" style="font-size:.86rem;color:var(--ink-soft);">Choose a marking mode, then click claims in the paragraph.</p>
+          <div class="feedback" id="hlResult"></div>
+
+          <h3 style="margin-top:28px;">Part B: a TREGAI-style check of Ayesha's plan</h3>
+          <p>Tick each item Ayesha's dissertation currently addresses. Based on the case, which gaps remain?</p>
+          <div class="check-list" id="tregaiList">
+            <label class="check-item"><input type="checkbox" data-gap="false" checked> States the research question and why AI is relevant to it</label>
+            <label class="check-item"><input type="checkbox" data-gap="true"> Discloses every AI tool used, for what and at which stage</label>
+            <label class="check-item"><input type="checkbox" data-gap="true"> Explains how participants' privacy is protected if AI tools process their data, and that consent covers this</label>
+            <label class="check-item"><input type="checkbox" data-gap="true"> Describes how AI outputs, including references and coding, were verified by a human</label>
+            <label class="check-item"><input type="checkbox" data-gap="false" checked> Considers bias in who was interviewed and how findings generalise</label>
+            <label class="check-item"><input type="checkbox" data-gap="true"> Confirms ethics approval covers the AI-assisted analysis</label>
+          </div>
+          <button class="btn ghost" type="button" id="tregaiCheck">Check my answer</button>
+          <div class="feedback" id="tregaiFeedback"></div>
+        </div>
+
+        <h2 id="s5-9">5.9 Required reading</h2>
+        <p>To complete this course, read the European Commission's living guidelines (the short guidelines document is about 30 minutes). Compare its recommendations with your own institution's AI policy.</p>
+        <ul>
+          <li>European Commission, Directorate-General for Research and Innovation. Living guidelines on the responsible use of generative AI in research. Latest edition. Available from research-and-innovation.ec.europa.eu.</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>Generative AI touches every stage of research, and the established norms of honesty, reliability, respect and accountability still apply. Fabricated citations are a predictable product of how language models work. <em>Mata v Avianca</em> shows the consequences of not checking, so open every source and check every claim. The European Commission's living guidelines keep researchers responsible, require transparency, protect confidentiality and caution against using AI in peer review and evaluation. In South Africa, the 2024 NDoH research ethics guidelines and POPIA mean that AI processing of participants' data must be covered by ethics approval and consent. TREGAI helps report the ethics of generative AI research, HAICEF structures chatbot evaluation, and good supervision builds verification and independent thinking rather than over-reliance.</p>
+
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+            <li>American Bar Association, Litigation News. Use of ChatGPT for research leads to bogus cases, sanctions. 2023.</li>
+            <li>Dhai A. Governance of health research updated in South Africa. S Afr J Bioeth Law. 2024;17(2):56.</li>
+            <li>European Commission, Directorate-General for Research and Innovation. Living guidelines on the responsible use of generative AI in research. Brussels; 2024 (2nd ed. 2025; 3rd ed. 2026).</li>
+            <li>Hosseini M, Gordijn B, Kaebnick GE, Holmes K. Disclosing generative AI use for writing assistance should be voluntary. Res Ethics. 2025.</li>
+            <li>Hua Y, Xia W, Bates D, et al. Standardizing and scaffolding health care AI-chatbot evaluation: systematic review. JMIR AI. 2025;4:e69006.</li>
+            <li>Longo L, Brcic M, Cabitza F, et al. Explainable Artificial Intelligence (XAI) 2.0: a manifesto of open challenges and interdisciplinary research directions. Inf Fusion. 2024;106:102301.</li>
+            <li>Mata v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y. June 22, 2023).</li>
+            <li>National Department of Health. South African Ethics in Health Research Guidelines: Principles, Processes and Structures. 3rd ed. (v3.2). Pretoria: NDoH; 2024.</li>
+            <li>Ning Y, Teixayavong S, Shang Y, et al. Generative artificial intelligence and ethical considerations in health care: a scoping review and ethics checklist. Lancet Digit Health. 2024;6(11):e848–e856.</li>
+            <li>Resnik DB, Hosseini M. The ethics of using artificial intelligence in scientific research: new guidance needed for a new tool. AI Ethics. 2025;5(2):1499–1521.</li>
+            <li>Zhai C, Wibowo S, Li LD. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. Smart Learn Environ. 2024;11:28.</li>
+          </ol>
+        </div>
+
+        <div class="quiz-cta-box">
+          <div>
+            <div class="quiz-cta-title">Ready for the end-of-course quiz?</div>
+            <p class="quiz-cta-sub">80% pass mark, retries allowed. Passing completes the course and your certificate is emailed to you.</p>
+          </div>
+          <a class="btn-primary is-disabled" href="../course_5_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        </div>
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Finished reading?</div>
+            <div class="next-module-title">Head back to the Course 5 page or your dashboard</div>
+          </div>
+          <div class="next-actions">
+            <a href="../course-05.html" class="next-btn">Back to Course 5</a>
+            <a href="../dashboard.html" class="next-btn secondary">Dashboard</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>

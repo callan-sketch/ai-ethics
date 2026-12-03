@@ -1,0 +1,53 @@
+/* App pages (landing, login, dashboard, course hubs) — Core Learning design system */
+:root{
+  --navy:#1b2a3a; --teal:#3a8a8c; --teal-dk:#2e6e70;
+  --terracotta:#d9764a; --terracotta-dk:#bd5f37;
+  --cream:#f7f5f1; --cream-dk:#e9e4da; --ink:#2a2c2b; --ink-soft:#5a5f5c;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--cream); color:var(--ink); font-family:'Inter',sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+main{ flex:1; }
+h1,h2,h3{ font-family:'Fraunces',serif; color:var(--navy); font-weight:600; line-height:1.2; letter-spacing:-0.01em; }
+a{ color:inherit; text-decoration:none; }
+img,svg{ display:block; }
+button{ font-family:inherit; cursor:pointer; }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; border-radius:4px; }
+.wrap{ max-width:1040px; margin:0 auto; padding:0 32px; }
+.wrap-narrow{ max-width:840px; margin:0 auto; padding:0 32px; }
+
+header{ position:sticky; top:0; z-index:50; background:var(--navy); }
+nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+.logo-word{ font-family:'Fraunces',serif; font-weight:700; font-size:1.32rem; letter-spacing:-0.01em; }
+.logo-word .core{ color:#fff; } .logo-word .learning{ color:var(--terracotta); }
+.nav-right{ display:flex; align-items:center; gap:14px; font-size:.88rem; }
+.nav-user{ color:var(--cream); opacity:.75; }
+.nav-link{ color:var(--cream); opacity:.85; font-weight:600; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; transition:background .2s ease; }
+.nav-link:hover{ background:rgba(247,245,241,.1); }
+.nav-pill{ color:var(--cream); font-weight:600; background:rgba(247,245,241,.1); padding:8px 16px; border-radius:8px; transition:background .2s ease; }
+.nav-pill:hover{ background:rgba(247,245,241,.18); }
+.nav-cta{ background:var(--terracotta); color:#fff; font-weight:600; padding:9px 18px; border-radius:8px; }
+.nav-cta:hover{ background:var(--terracotta-dk); }
+@media (max-width:640px){ .nav-user{ display:none; } .wrap,.wrap-narrow{ padding:0 18px; } }
+
+.loading-screen{ min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; color:var(--ink-soft); font-size:.95rem; text-align:center; padding:0 20px; }
+.spinner-lg{ width:34px; height:34px; border-radius:50%; border:3px solid var(--cream-dk); border-top-color:var(--terracotta); animation:spin .8s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.gated{ display:none; }
+.gated.ready{ display:block; }
+
+.btn-primary{ background:var(--terracotta); color:#fff; padding:13px 24px; border:none; border-radius:9px; font-weight:600; font-size:.96rem; display:inline-flex; align-items:center; gap:9px; transition:background .2s ease, transform .2s ease; white-space:nowrap; }
+.btn-primary:hover{ background:var(--terracotta-dk); transform:translateY(-1px); }
+.btn-primary.is-disabled{ background:var(--cream-dk); color:var(--ink-soft); pointer-events:none; }
+.btn-secondary{ background:transparent; color:var(--navy); padding:12px 22px; border:1.5px solid var(--cream-dk); border-radius:9px; font-weight:600; font-size:.94rem; display:inline-flex; align-items:center; gap:9px; transition:border-color .2s ease, background .2s ease; }
+.btn-secondary:hover{ border-color:var(--teal); background:#fff; }
+
+.eyebrow{ font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); display:block; margin-bottom:14px; }
+.chip{ display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:600; padding:5px 11px; border-radius:20px; background:#fff; border:1px solid var(--cream-dk); color:var(--navy); }
+.chip.teal{ background:var(--teal); border-color:var(--teal); color:#fff; }
+
+.course-icon{ width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
+
+footer{ text-align:center; padding:28px 20px; color:var(--ink-soft); font-size:.8rem; border-top:1px solid var(--cream-dk); }
+footer a{ text-decoration:underline; }
+footer .ig{ text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+.footer-word .core{ color:var(--navy); font-weight:700; } .footer-word .learning{ color:var(--terracotta); font-weight:700; }

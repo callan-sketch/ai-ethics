@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primer: AI, Decision Support and the Core Principles | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="any">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../dashboard.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          My courses
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#p-1" data-toc>P.1 Why this matters now</a></li>
+          <li><a href="#p-2" data-toc>P.2 What we mean by "AI"</a></li>
+          <li><a href="#p-3" data-toc>P.3 Decision support, not decision-maker</a></li>
+          <li><a href="#p-4" data-toc>P.4 Four ideas that run through every course</a></li>
+          <li><a href="#p-5" data-toc>P.5 The core principles</a></li>
+          <li><a href="#p-6" data-toc>P.6 How to use this series</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Shared primer · opens every course</span>
+        <h1>Primer: AI, Decision Support and the Core Principles</h1>
+        <p class="lede">A short, shared starting point for every course in the series: what we mean by AI, where it sits in clinical decisions, and the principles every later course builds on.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~15 min read</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="p-1">P.1 Why this matters now</h2>
+        <p>Artificial intelligence is no longer something sports medicine is waiting for. Instrumented mouthguards now trigger head injury assessments in elite rugby, injury-risk dashboards sit on the laptops of team medical staff, AI scribes write clinical notes, and athletes arrive at appointments having already asked a chatbot what is wrong with them. Most of us use some form of AI every working day, whether or not we call it that.</p>
+        <p>In South Africa the professional expectations have also caught up. The HPCSA published <strong>Booklet 20</strong>, its ethical guidelines on the use of AI in healthcare, in late 2025. It applies to all practitioners who use or engage with AI-driven tools, and asks that they use them in ways that protect confidentiality, keep professional judgement intact and support fair, high-quality care.</p>
+        <p class="callout-ref">Sources: HPCSA Corporate Affairs, Updated Ethical Guidelines, 4 December 2025; Bowmans, South Africa: Updates to the Health Professions Council ethical guidelines, 24 November 2025.</p>
+        <p>The courses in this series are short and stand alone. This primer gives every course the same starting vocabulary, so that each one can get straight to its own topic.</p>
+
+        <h2 id="p-2">P.2 What we mean by "AI"</h2>
+        <p>"AI" is used loosely, which causes confusion. For this series, four terms are enough:</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:28%">Term</th><th>What it means in practice</th><th style="width:30%">Sports medicine example</th></tr>
+            <tr><td><strong>Artificial intelligence</strong></td><td>The broad field of building computer systems that perform tasks we would normally associate with human thinking, such as recognising patterns, predicting outcomes or producing language.</td><td>Any of the examples below</td></tr>
+            <tr><td><strong>Machine learning (ML)</strong></td><td>Systems that learn statistical patterns from example data rather than following hand-written rules. Most prediction tools are ML models.</td><td>An injury-risk model trained on GPS load, sleep and previous injury data</td></tr>
+            <tr><td><strong>Deep learning</strong></td><td>A type of ML using many-layered neural networks, especially good with images, video and signals, and especially hard to explain.</td><td>Computer-vision pose estimation from a phone video; automated MRI reading</td></tr>
+            <tr><td><strong>Generative AI / large language models</strong></td><td>Models that produce new text, images or other content in response to a prompt. Large multi-modal models can take in and produce more than one kind of data, such as text and images.</td><td>A chatbot drafting a home-exercise letter; an AI scribe summarising a consultation</td></tr>
+          </table>
+        </div>
+        <p>The WHO's 2024 guidance on large multi-modal models notes that these systems are sometimes called "general-purpose foundation models", but that it has not yet been shown they can reliably do the full range of tasks they are marketed for. Keep that caution in mind whenever a tool is sold as able to "do everything".</p>
+        <p class="callout-ref">Source: World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</p>
+        <div class="callout">
+          <span class="callout-label">Two families, two kinds of risk</span>
+          <p><strong>Predictive AI</strong> (most ML in sport) outputs a number or a category, such as a risk score or a classification. Its main risks are poor calibration, poor generalisation to your athletes, and scores read as more certain than they are.</p>
+          <p><strong>Generative AI</strong> outputs fluent language or images. Its main risks are confident errors ("hallucinations"), invented references, agreeing with whatever the user seems to believe, and privacy leaks when patient details are typed in.</p>
+        </div>
+
+        <h2 id="p-3">P.3 Decision support, not decision-maker</h2>
+        <p>The single most useful idea in this series comes from a 2026 review of AI in sports medicine by Palermi and colleagues. They describe AI as <strong>a decision-support layer rather than an autonomous decision-maker</strong>, with the clinician as the "human in the loop" who integrates the AI output with everything else they know about the athlete.</p>
+        <figure class="dg">
+          <p class="dg-title">Where a tool sits on the spectrum</p>
+          <div class="flow">
+            <div class="flow-step"><strong>Informs</strong>Gives you information you interpret (e.g. a load chart, a flagged image region).</div>
+            <div class="flow-step key"><strong>Recommends</strong>Suggests an action or a probability you can accept or reject (e.g. "high injury risk: reduce load").</div>
+            <div class="flow-step"><strong>Decides</strong>Acts without a human check (e.g. an automated clearance or an unreviewed chatbot reply to a patient).</div>
+          </div>
+        </figure>
+        <p class="dg-caption">The further right a tool sits, the more scrutiny, validation and governance it needs, and the more of your professional responsibility it is quietly taking over.</p>
+        <p>The same review makes a second point you will meet again in Course 1: AI does not remove clinical uncertainty, it <em>redistributes</em> it. Predictions are probabilistic and context-dependent, so the uncertainty moves from "what is going on with this athlete?" to "how far can I trust this number for this athlete?"</p>
+        <p class="callout-ref">Source: Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</p>
+
+        <h2 id="p-4">P.4 Four ideas that run through every course</h2>
+        <ol>
+          <li><strong>Outputs are probabilities, not facts.</strong> A risk score, a classification or a chatbot answer is an estimate shaped by the data and design behind it.</li>
+          <li><strong>Data shapes everything.</strong> Who was in the training data, what was measured and what the model was asked to predict determine who it works for and who it fails.</li>
+          <li><strong>Humans remain accountable.</strong> AI tools have no moral or legal responsibility. Under HPCSA guidance, the practitioner who uses the tool remains responsible for the care given.</li>
+          <li><strong>Context matters.</strong> Most tools are built and tested in well-resourced, high-income settings. South African athletes, clinics, languages and budgets may look very different.</li>
+        </ol>
+
+        <h2 id="p-5">P.5 The core principles</h2>
+        <p>Many ethical frameworks for AI now exist. Two are especially relevant to sports medicine, and they overlap a great deal.</p>
+        <h3>WHO: six guiding principles (2021)</h3>
+        <p>The WHO's first global report on AI in health set out six consensus principles: protect human autonomy; promote human well-being, human safety and the public interest; ensure transparency, explainability and intelligibility; foster responsibility and accountability; ensure inclusiveness and equity; and promote AI that is responsive and sustainable.</p>
+        <p class="callout-ref">Source: World Health Organization. Ethics and governance of artificial intelligence for health: WHO guidance. Geneva: WHO; 2021.</p>
+        <h3>IOC: seven Trustworthy AI Principles (2026)</h3>
+        <p>In September 2026 the IOC launched its first Trustworthy AI Framework for the Olympic Movement, with seven principles and a practical checklist: prioritise safe and secure AI for sport; protect personal data with respect and care; deliver robust and reliable AI; make the use of AI clear and transparent; govern AI with accountability and responsibility; ensure AI is fair and equitable for all; and support sustainable AI for the future of sport.</p>
+        <p class="callout-ref">Source: International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. Lausanne: IOC; 28 September 2026.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Shared idea</th><th>WHO (2021)</th><th>IOC (2026)</th><th>Main course</th></tr>
+            <tr><td><strong>Safety and benefit</strong></td><td>Well-being, safety, public interest</td><td>Safe and secure; robust and reliable</td><td>Course 1</td></tr>
+            <tr><td><strong>Privacy and fairness</strong></td><td>Inclusiveness and equity</td><td>Protect personal data; fair and equitable</td><td>Course 2</td></tr>
+            <tr><td><strong>Autonomy and the human role</strong></td><td>Protect human autonomy</td><td>(Safeguarding within safe and secure)</td><td>Course 3</td></tr>
+            <tr><td><strong>Transparency and accountability</strong></td><td>Transparency; responsibility and accountability</td><td>Clear and transparent; accountability and responsibility</td><td>Course 4</td></tr>
+            <tr><td><strong>Sustainability</strong></td><td>Responsive and sustainable</td><td>Sustainable AI</td><td>Course 2</td></tr>
+          </table>
+        </div>
+
+        <h2 id="p-6">P.6 How to use this series</h2>
+        <ul>
+          <li><strong>Each course stands alone.</strong> You don't need any other course first. Where a topic belongs mainly to another course, you'll see a short summary and a pointer, not a gap.</li>
+          <li><strong>Each course follows one case.</strong> A realistic sports medicine scenario runs through the guide, and the interactive activity asks you to work on it.</li>
+          <li><strong>Each course ends with a case-based quiz and a short evaluation.</strong> The quiz may draw on this primer as well as the guide.</li>
+          <li><strong>Evidence strength is flagged.</strong> We separate randomised trials from observational studies, consensus statements and opinion pieces, because a lot of what is written about AI is opinion.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-label">A note on pace</span>
+          <p>AI guidance changes quickly. Each guide records the sources it relied on and when. If a framework or law has been updated since, the newer version takes priority.</p>
+        </div>
+
+        <h2>Summary</h2>
+        <p>AI in sports medicine covers both predictive tools that output scores and generative tools that output language. In every case it is best treated as a decision-support layer, with the clinician as the accountable human in the loop. The WHO and IOC principles give a shared checklist: safety, privacy, fairness, autonomy, transparency, accountability and sustainability. Each course in this series takes one part of that checklist and makes it practical.</p>
+
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Primer complete</div>
+            <div class="next-module-title">Head back to your course and open the written guide</div>
+          </div>
+          <div class="next-actions">
+            <a href="../dashboard.html" class="next-btn">My courses
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>

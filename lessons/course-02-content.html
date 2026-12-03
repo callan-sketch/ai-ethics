@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athlete Data Ethics: Bias, Privacy and Fairness | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="aidataethics">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../course-02.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Course 2
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#s2-1" data-toc>2.1 About this course and the case</a></li>
+          <li><a href="#s2-2" data-toc>2.2 How bias gets into AI</a></li>
+          <li><a href="#s2-3" data-toc>2.3 Fairness is not only technical</a></li>
+          <li><a href="#s2-4" data-toc>2.4 POPIA in practice</a></li>
+          <li><a href="#s2-5" data-toc>2.5 Who owns athlete data?</a></li>
+          <li><a href="#s2-6" data-toc>2.6 Security and data minimisation</a></li>
+          <li><a href="#s2-7" data-toc>2.7 The hidden costs of AI tools</a></li>
+          <li><a href="#activity" data-toc>2.8 Activity: Audit a monitoring app</a></li>
+          <li><a href="#s2-9" data-toc>2.9 Required reading</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Short course 2 · written guide</span>
+        <h1>Athlete Data Ethics: Bias, Privacy and Fairness</h1>
+        <p class="lede">The data that sits underneath AI and athlete monitoring: how bias gets in, what POPIA asks of you when you handle athlete and minor data, who really owns athlete data, and the hidden costs of the tools we adopt.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~30 min read · ~30 min activity · ~30 min required reading</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="s2-1">2.1 About this course and the case</h2>
+        <p>Every AI tool in sport runs on data about athletes' bodies, movements and lives. This course is about that data: whether it fairly represents the athletes it is used on, whether it is collected and shared lawfully, and who benefits from it. By the end you should be able to:</p>
+        <ul>
+          <li>explain the main ways bias enters AI systems, including training data, sensors and outcome targets;</li>
+          <li>recognise that fairness also depends on access, cost and digital literacy, not only on algorithms;</li>
+          <li>apply the key POPIA rules on special personal information and children's information to athlete monitoring;</li>
+          <li>ask the right questions about data ownership, secondary use and security before adopting a tool; and</li>
+          <li>weigh the hidden costs of AI tools, including proprietary lock-in and environmental impact.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">The case: a junior climbing squad</span>
+          <p>A provincial federation runs a high-performance programme for youth sport climbers aged 13 to 17. A sponsor has offered the programme free access to a wearable and an app. The wearable tracks heart rate, heart-rate variability and sleep. The app connects to a fingerboard force sensor and produces a daily AI "readiness score" for each climber, plus an injury-risk flag.</p>
+          <p>The head coach is keen. Coaches would see every climber's scores on a shared dashboard. The vendor's terms say data are stored on overseas servers, that "anonymised" data may be used to improve the vendor's models and shared with research and commercial partners, and that parents agree to the terms when they create their child's account.</p>
+          <p>You are the programme's physiotherapist, and the coach asks you to "check it's all fine" before the rollout next month.</p>
+        </div>
+        <div class="callout warn">
+          <span class="callout-label">Not legal advice</span>
+          <p>This guide explains how data-protection principles apply to common situations in sport. It is not legal advice. For a specific programme, especially one involving children, check the current law and guidance and get advice from your organisation's information officer or a legal adviser.</p>
+        </div>
+
+        <h2 id="s2-2">2.2 How bias gets into AI</h2>
+        <p>"Bias" in AI is not usually about a programmer's prejudice. It is about systematic error that makes a tool work better for some people than others. There are several ways it gets in.</p>
+        <h3>Who is in the training data</h3>
+        <p>Models learn from the data they are given. If some groups are under-represented, the model learns less about them and usually performs worse for them. WHO guidance and recent reviews repeatedly flag the under-representation of women, children, older adults, people with disabilities and some ethnic groups in health data. In sport, most published athlete datasets come from adult, male, professional athletes in a handful of high-income countries.</p>
+        <div class="callout case">
+          <span class="callout-label">In our case</span>
+          <p>Was the readiness model trained on adolescent athletes? On climbers? On girls going through puberty, whose heart-rate variability, sleep and training responses differ from adult men's? If not, the scores may be systematically wrong for exactly the athletes the programme wants to protect.</p>
+        </div>
+        <h3>Where the data come from: context bias</h3>
+        <p>Tools are mostly developed and tested in well-resourced settings, with reliable connectivity, high-quality equipment and particular training cultures. A model that assumes daily wearable syncing, consistent sleep environments or access to recovery facilities may not transfer to athletes in very different circumstances.</p>
+        <h3>What the model is asked to predict: proxy bias</h3>
+        <p>One of the most important studies of algorithmic bias in healthcare looked at a widely used US commercial algorithm for identifying patients who needed extra care. Obermeyer and colleagues found that, at the same risk score, Black patients were considerably sicker than White patients. The cause was the outcome target: the algorithm predicted healthcare <em>costs</em> rather than illness. Because less money was spent on Black patients with the same level of need, the algorithm wrongly concluded they were healthier. Fixing the bias would have raised the share of Black patients identified for extra help from 17.7% to 46.5%.</p>
+        <p class="callout-ref">Source: Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. Science. 2019;366(6464):447–453.</p>
+        <p>The lesson for sport is direct. Injury-risk models are often trained to predict "time-loss injuries recorded by the medical team". That is a proxy shaped by who had access to medical staff, who reported pain and who was believed. Athletes who play through pain, or who have less access to care, can look "low risk" for all the wrong reasons.</p>
+        <h3>How things are measured: sensor and measurement bias</h3>
+        <p>Bias can also live in the hardware. In 2020, Sjoding and colleagues reported in the <em>New England Journal of Medicine</em> that pulse oximeters missed dangerously low oxygen levels (occult hypoxaemia) in Black patients nearly three times as often as in White patients. Pulse oximetry uses light passing through the skin, and the devices were originally developed and tested in populations that were not racially diverse.</p>
+        <p class="callout-ref">Source: Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. N Engl J Med. 2020;383(25):2477–2478.</p>
+        <p>Many consumer wearables also use optical (light-based) sensors for heart rate. Accuracy across skin tones, body sizes, tattoos and movement types should therefore be <strong>checked rather than assumed</strong>. The same applies to computer-vision systems that estimate joint angles from video: performance can differ with body shape, clothing, lighting, camera angle, and the presence of prostheses, braces or wheelchairs.</p>
+        <h3>Bias in generative AI</h3>
+        <p>Generative AI adds two more sources of bias. <strong>Training-data bias</strong> means a chatbot reflects the inaccuracies and gaps in the text it learned from: for example, exercise advice that assumes a young, able-bodied male athlete. <strong>Prompt bias</strong>, sometimes called sycophancy, is the tendency of models to align their answers with what the user appears to believe. Ask a leading question and you are likely to get a confirming answer.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:26%">Source of bias</th><th>What to ask</th></tr>
+            <tr><td><strong>Training data</strong></td><td>Who was in the data? What age, sex, sport, level, ethnicity and disability status? How many people like my athletes?</td></tr>
+            <tr><td><strong>Context</strong></td><td>Where was it developed and tested? Does it assume resources my athletes don't have?</td></tr>
+            <tr><td><strong>Outcome target</strong></td><td>What exactly is it predicting? Is that the thing I care about, or a convenient proxy?</td></tr>
+            <tr><td><strong>Measurement</strong></td><td>Has the sensor or video method been validated across skin tones, body types, assistive devices and environments?</td></tr>
+            <tr><td><strong>Use</strong></td><td>Who will see the output, and could it be used to exclude or disadvantage some athletes (for example in selection)?</td></tr>
+          </table>
+        </div>
+
+        <h2 id="s2-3">2.3 Fairness is not only technical</h2>
+        <p>A perfectly unbiased algorithm can still be unfair if only some athletes can benefit from it. Fairness also includes:</p>
+        <ul>
+          <li><strong>Access:</strong> who can afford the device, the subscription and the data costs needed to sync it?</li>
+          <li><strong>Digital literacy:</strong> who understands what the scores mean, and who can question them?</li>
+          <li><strong>Language and culture:</strong> are explanations and consent materials available in languages athletes and parents are comfortable in?</li>
+          <li><strong>Who carries the burden:</strong> are the athletes being monitored the same people who benefit, or is the main benefit going to a vendor or sponsor?</li>
+        </ul>
+        <p>Writing in the <em>South African Medical Journal</em>, Moodley highlights the significant digital divide between high- and low-income settings, and its potential to widen health inequities. At a global level, there is concern that low- and middle-income countries become sources of data for tools that are developed, owned and sold elsewhere, with little benefit flowing back.</p>
+        <p class="callout-ref">Source: Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. S Afr Med J. 2024;114(1):22–26.</p>
+        <div class="callout case">
+          <span class="callout-label">In our case</span>
+          <p>The tool is "free" because the sponsor pays. If the programme becomes dependent on it, what happens to climbers who join later, or to clubs in under-resourced areas that can't get the same deal? And if the readiness score influences selection, are climbers without reliable phones or connectivity disadvantaged by gaps in their data?</p>
+        </div>
+
+        <h2 id="s2-4">2.4 POPIA in practice</h2>
+        <p>The Protection of Personal Information Act 4 of 2013 (POPIA) is South Africa's main data-protection law. Four parts of it matter most for athlete monitoring.</p>
+        <h3>Health and biometric data are "special personal information"</h3>
+        <p>POPIA treats some information as especially sensitive. Special personal information includes information about a person's health, biometric information, race or ethnic origin and several other categories. Section 26 places a <strong>general prohibition</strong> on processing special personal information. Section 27 then sets out the circumstances in which it may be processed, of which consent is only one. Section 32 adds specific authorisations relating to health information.</p>
+        <p>Heart-rate data, sleep, injury history, readiness scores and force-sensor data linked to an identifiable athlete are all likely to count as health or biometric information. You should assume the stricter rules apply.</p>
+        <h3>Children's information has its own regime</h3>
+        <p>Sections 34 and 35 deal with personal information about children. Section 34 prohibits processing children's personal information unless section 35 applies. The most common basis is prior consent from a <strong>competent person</strong>, usually a parent or guardian. Consent must be obtained before processing starts. The Information Regulator has published a guidance note on processing children's personal information.</p>
+        <p class="callout-ref">Sources: Protection of Personal Information Act 4 of 2013, ss 26–27, 32, 34–35; Information Regulator. Guidance note on the processing of personal information of children. 2021; Information Regulator. Guidance note on the processing of special personal information. 2021.</p>
+        <h3>Consent must be voluntary, specific and informed</h3>
+        <p>POPIA defines consent as a voluntary, specific and informed expression of will. In sport that is harder than it looks:</p>
+        <ul>
+          <li><strong>Voluntary:</strong> can a 15-year-old in a selection squad, or their parent, really say no if refusing might affect selection? Power imbalances undermine voluntariness. Think about whether consent is the right basis at all, and offer a genuine opt-out with no penalty.</li>
+          <li><strong>Specific:</strong> agreeing to "the terms" when creating an account is not the same as agreeing to the coach seeing nightly sleep data, or to data being used to train a vendor's commercial models.</li>
+          <li><strong>Informed:</strong> parents and athletes need plain-language information about what is collected, who sees it, where it is stored, how long it is kept and how to withdraw.</li>
+        </ul>
+        <h3>De-identified is not the same as anonymous</h3>
+        <p>POPIA does not apply to information that has been de-identified to the extent that it cannot be re-identified again. That is a high bar. Detailed movement, physiological and location data are notoriously easy to re-identify, especially in small groups. In a provincial squad of 20 climbers, a "de-identified" record of a 16-year-old female boulderer's training load and injury history may point to one person.</p>
+        <h3>Health information regulations (2026)</h3>
+        <p>On 6 March 2026 the Information Regulator published regulations on the processing of health information by certain responsible parties. They help interpret section 32 and largely apply to bodies such as insurers, medical schemes, pension funds and employers. They reiterate the general prohibition on processing health information unless section 27 permits it, and give the Regulator a clearer enforcement framework. If your programme is run by an employer, such as a professional franchise, check whether they apply.</p>
+        <p class="callout-ref">Sources: Regulations relating to the Processing of Data Subjects' Health Information by Certain Responsible Parties, 2026, Government Gazette No. 54268, 6 March 2026; Bowmans. South Africa: POPIA Health Information Regulations cross the finish line. 12 March 2026.</p>
+        <h3>Sending data overseas</h3>
+        <p>Many athlete-monitoring platforms store data outside South Africa. POPIA restricts transfers of personal information to third parties in foreign countries unless certain conditions are met, such as the recipient being bound by adequate protection. Transfers of special personal information or children's information to a country without adequate protection can require prior authorisation from the Information Regulator. Ask the vendor where data are stored, under which law, and what safeguards apply.</p>
+        <div class="callout">
+          <span class="callout-label">Minimum questions before you agree</span>
+          <ul>
+            <li>What exactly is collected, and is every item needed for a stated purpose?</li>
+            <li>Who will see identifiable data (coaches, selectors, sponsors, the vendor)?</li>
+            <li>What is the lawful basis, and for children, how is prior parental consent obtained and recorded?</li>
+            <li>Where are data stored, and what protects them if they leave South Africa?</li>
+            <li>How long are data kept, and how do athletes withdraw and have data deleted?</li>
+            <li>Will data be used to train models or shared with partners, and can athletes opt out of that separately?</li>
+          </ul>
+        </div>
+
+        <h2 id="s2-5">2.5 Who owns athlete data?</h2>
+        <p>Athletes often assume their data belong to them. Clubs often assume the data belong to the club. Vendors' terms frequently give the vendor broad rights to use, combine and commercialise data, sometimes after "anonymisation". In practice "ownership" is less important than control: who can access, use, share, sell and delete the data, and on what terms.</p>
+        <p>Three patterns deserve particular scrutiny:</p>
+        <ul>
+          <li><strong>Secondary use.</strong> Data collected to manage training are reused for something else, such as selection, contract negotiation, marketing or model training. Each new purpose needs its own justification and, often, fresh consent.</li>
+          <li><strong>Function creep.</strong> A sleep tracker introduced for recovery gradually becomes a tool for monitoring behaviour away from sport.</li>
+          <li><strong>Commercialisation.</strong> Data are aggregated and sold or licensed, and the athletes whose bodies generated them see none of the benefit.</li>
+        </ul>
+        <p>The IOC's 2026 Trustworthy AI Framework includes the principle to "protect personal data with respect and care", alongside principles on transparency and fairness. Regulators are increasingly willing to act on AI services that process personal data without a clear legal basis. In April 2025, for example, the Italian data-protection authority fined Luka Inc., the company behind the Replika chatbot, €5 million for GDPR breaches, including failing to identify a legal basis for its processing and failing to be transparent with users.</p>
+        <p class="callout-ref">Sources: International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. 2026; European Data Protection Board. AI: the Italian Supervisory Authority fines company behind chatbot "Replika". 21 May 2025.</p>
+
+        <h2 id="s2-6">2.6 Security and data minimisation</h2>
+        <p>The safest data are the data you never collect. Large, linked athlete datasets are attractive targets, and a breach of health and biometric data about minors would be serious for the athletes and the organisation. Practical principles:</p>
+        <ul>
+          <li><strong>Collect only what you need</strong> for a clearly stated purpose, and stop collecting it when the purpose ends.</li>
+          <li><strong>Limit access by role.</strong> A coach may need a readiness flag; they rarely need raw sleep or heart-rate traces.</li>
+          <li><strong>Use strong authentication</strong> and avoid shared logins on shared dashboards.</li>
+          <li><strong>Keep data off personal devices and messaging apps</strong> unless the platform is designed and approved for clinical data.</li>
+          <li><strong>Have a breach plan.</strong> POPIA requires notification to the Information Regulator and affected people when there are reasonable grounds to believe personal information has been compromised.</li>
+        </ul>
+
+        <h2 id="s2-7">2.7 The hidden costs of AI tools</h2>
+        <h3>Proprietary tools and lock-in</h3>
+        <p>Many AI tools are proprietary. The model, its training data and its performance figures are closed to outside checking, as with the Epic Sepsis Model in Course 1. Fees can widen differences between well-funded and under-resourced programmes. Switching providers may mean losing years of historical data, which gives vendors leverage once a programme depends on them.</p>
+        <h3>Environmental cost</h3>
+        <p>AI runs in data centres that use large amounts of electricity and, for cooling, water. The International Energy Agency estimates data centres used around 1.5% of the world's electricity in 2024 (about 415 TWh) and projects this to more than double to around 945 TWh by 2030, with AI the most significant driver. WHO's guidance on large multi-modal models likewise notes the carbon and water costs of training and using these models.</p>
+        <p class="callout-ref">Sources: International Energy Agency. Energy and AI. Paris: IEA; 2025; World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</p>
+        <p>None of this means avoiding AI. It does mean asking whether a tool adds enough value to justify its full cost, financial, environmental and in terms of athletes' privacy, compared with simpler alternatives. A validated questionnaire and a conversation may tell you as much about a climber's readiness as a nightly data stream.</p>
+        <div class="callout case">
+          <span class="callout-label">Back to the squad</span>
+          <p>A proportionate response might be: pilot with older athletes first; collect only what the medical team will act on; give coaches a simple flag rather than raw data; get specific, prior parental consent (and the athlete's own agreement) with a real opt-out; opt out of model training and partner sharing; confirm overseas storage safeguards in writing; and review after one term whether the tool actually changed decisions.</p>
+        </div>
+
+        <h2 id="activity">2.8 Activity: Audit a monitoring app</h2>
+        <div class="activity" id="auditActivity">
+          <span class="activity-label">Interactive activity · ~30 min</span>
+          <h3>Part A: the rollout audit</h3>
+          <p>Based on the case, tick each safeguard you would need to see in place before you advise the programme to go ahead. The meter shows how close the rollout is to a defensible standard. Then read the feedback.</p>
+          <div class="check-list" id="auditList">
+            <label class="check-item"><input type="checkbox" data-weight="2"> Specific, prior written consent from a parent or guardian for each climber, plus the climber's own agreement</label>
+            <label class="check-item"><input type="checkbox" data-weight="2"> A genuine opt-out with no effect on selection or support</label>
+            <label class="check-item"><input type="checkbox" data-weight="2"> Separate opt-out from use of data for model training and sharing with partners</label>
+            <label class="check-item"><input type="checkbox" data-weight="2"> Written confirmation of where data are stored and what protects them outside South Africa</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> Role-based access: coaches see a summary flag, not raw health data</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> Evidence the readiness model was validated on adolescent athletes, ideally climbers and including girls</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> A stated retention period and a deletion process when athletes leave</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> Plain-language information for parents and athletes in their preferred language</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> A named person responsible for data protection and a breach plan</label>
+            <label class="check-item"><input type="checkbox" data-weight="1"> An agreed review after one term of whether the tool changed decisions</label>
+          </div>
+          <div class="meter"><div class="meter-fill" id="auditMeter"></div></div>
+          <p id="auditStatus" style="font-size:.9rem;color:var(--ink-soft);">0 of 14 points</p>
+          <button class="btn ghost" type="button" id="auditFeedbackBtn">Show feedback</button>
+          <div class="feedback" id="auditFeedback">
+            <strong>All ten are reasonable expectations.</strong>
+            The four double-weighted items address the biggest legal and ethical risks for minors' health data: lawful, specific consent; voluntariness; secondary commercial use; and cross-border transfer. If the vendor can't meet those, the programme should not proceed as offered. The others reduce harm and build trust, and the last one keeps the decision honest: a tool that doesn't change decisions isn't worth the privacy cost.
+          </div>
+
+          <h3 style="margin-top:28px;">Part B: POPIA quick-fire</h3>
+          <div class="mcq">
+            <p class="q">1. A club says heart-rate data aren't "health information" because the athletes are healthy. Is that right?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="Being healthy doesn't change the nature of the information. Physiological data linked to an identifiable person are very likely to be health or biometric information.">Yes: health information only covers illness and injury</button>
+              <button class="opt" data-correct="true" data-feedback="Correct. Treat identifiable physiological data as special personal information and apply the stricter rules.">No: identifiable physiological data are likely to be special personal information</button>
+              <button class="opt" data-correct="false" data-feedback="Collecting through a consumer app doesn't take information outside POPIA if the club processes it.">It depends only on whether the app is a consumer product</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+          <div class="mcq">
+            <p class="q">2. A 16-year-old climber says she's happy to use the app, but her parents haven't been asked. Can you start collecting her data?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="Her agreement matters ethically, but for a child POPIA generally requires prior consent from a competent person, such as a parent or guardian.">Yes: she is old enough to decide</button>
+              <button class="opt" data-correct="true" data-feedback="Correct. Get prior consent from a competent person, and keep seeking her own agreement too.">Not yet: you generally need prior consent from a parent or guardian first</button>
+              <button class="opt" data-correct="false" data-feedback="Consent obtained after processing has started isn't prior consent.">Yes, as long as her parents sign within a month</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+          <div class="mcq">
+            <p class="q">3. The vendor says shared data are "anonymised" because names are removed. What is the main concern in a squad of 20?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="true" data-feedback="Correct. Detailed data about a small group can often be re-identified, so they may still be personal information under POPIA.">Removing names may not prevent re-identification in a small, distinctive group</button>
+              <button class="opt" data-correct="false" data-feedback="Once data are truly de-identified so they can't be re-identified, POPIA doesn't apply to them. The real question is whether that bar has been met.">Anonymised data still always need individual consent under POPIA</button>
+              <button class="opt" data-correct="false" data-feedback="Data size is not the issue; re-identification risk is.">The data set is too small to be useful</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+          <div class="mcq">
+            <p class="q">4. Which change most reduces the privacy risk of the coach dashboard without losing its purpose?</p>
+            <div class="opt-list">
+              <button class="opt" data-correct="false" data-feedback="Encryption is good but doesn't change who sees what, which is the main risk here.">Encrypting the dashboard while leaving all data visible to all coaches</button>
+              <button class="opt" data-correct="true" data-feedback="Correct. Role-based access and data minimisation: the coach gets what they need to act, and the medical team holds the detail.">Showing coaches a simple readiness flag and keeping raw health data with the medical team</button>
+              <button class="opt" data-correct="false" data-feedback="Athletes seeing their own data is good practice, but it doesn't reduce what coaches see.">Letting athletes see their own data as well</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+        </div>
+
+        <h2 id="s2-9">2.9 Required reading</h2>
+        <p>To complete this course, read the Information Regulator's guidance note on children's personal information (about 30 minutes), and note which parts would apply to a youth sports programme you know.</p>
+        <ul>
+          <li>Information Regulator (South Africa). Guidance note on the processing of personal information of children. 2021. Available from the Information Regulator's website (inforegulator.org.za, POPIA guidance notes).</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>Bias enters AI through who is in the data, where it was developed, what it is asked to predict and how things are measured. The cost-as-proxy algorithm and pulse oximetry are two clear warnings. Fairness also depends on access, cost and digital literacy. Under POPIA, identifiable athlete physiological data are likely to be special personal information, children's data need prior consent from a competent person, consent must be voluntary, specific and informed, "anonymised" is a high bar, and overseas storage needs safeguards. Ask who controls athlete data and for what purposes, minimise what you collect, and weigh the full costs of a tool, including lock-in and environmental impact, against the decisions it actually improves.</p>
+
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+            <li>Bowmans. South Africa: POPIA Health Information Regulations cross the finish line. 12 March 2026.</li>
+            <li>European Data Protection Board. AI: the Italian Supervisory Authority fines company behind chatbot "Replika". 21 May 2025.</li>
+            <li>Information Regulator (South Africa). Guidance note on the processing of personal information of children. 2021.</li>
+            <li>Information Regulator (South Africa). Guidance note on the processing of special personal information. 2021.</li>
+            <li>International Energy Agency. Energy and AI. Paris: IEA; 2025.</li>
+            <li>International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. Lausanne: IOC; 2026.</li>
+            <li>Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. S Afr Med J. 2024;114(1):22–26.</li>
+            <li>Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. Science. 2019;366(6464):447–453.</li>
+            <li>Protection of Personal Information Act 4 of 2013 (South Africa).</li>
+            <li>Regulations relating to the Processing of Data Subjects' Health Information by Certain Responsible Parties, 2026. Government Gazette No. 54268, 6 March 2026.</li>
+            <li>Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. N Engl J Med. 2020;383(25):2477–2478.</li>
+            <li>World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</li>
+          </ol>
+        </div>
+
+        <div class="quiz-cta-box">
+          <div>
+            <div class="quiz-cta-title">Ready for the end-of-course quiz?</div>
+            <p class="quiz-cta-sub">80% pass mark, retries allowed. Passing completes the course and your certificate is emailed to you.</p>
+          </div>
+          <a class="btn-primary is-disabled" href="../course_2_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        </div>
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Finished reading?</div>
+            <div class="next-module-title">Head back to the Course 2 page or your dashboard</div>
+          </div>
+          <div class="next-actions">
+            <a href="../course-02.html" class="next-btn">Back to Course 2</a>
+            <a href="../dashboard.html" class="next-btn secondary">Dashboard</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>

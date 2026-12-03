@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Human in the Loop: AI, Relationships and Professional Judgement | Core Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-course="aihumanloop">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../course-03.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Course 3
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner-lg"></div><span>Loading lesson…</span>
+  </div>
+
+  <div class="page" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#s3-1" data-toc>3.1 About this course and the case</a></li>
+          <li><a href="#s3-2" data-toc>3.2 How AI can reshape care</a></li>
+          <li><a href="#s3-3" data-toc>3.3 Anthropomorphism and the ELIZA effect</a></li>
+          <li><a href="#s3-4" data-toc>3.4 AI companions and health chatbots</a></li>
+          <li><a href="#s3-5" data-toc>3.5 Who is responsible? Moral agency and accountability</a></li>
+          <li><a href="#s3-6" data-toc>3.6 Skill erosion: use it or lose it?</a></li>
+          <li><a href="#s3-7" data-toc>3.7 Protecting your judgement</a></li>
+          <li><a href="#s3-8" data-toc>3.8 When athletes bring AI into the room</a></li>
+          <li><a href="#activity" data-toc>3.9 Activity: Branching chatbot scenario</a></li>
+          <li><a href="#s3-10" data-toc>3.10 Required reading</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Short course 3 · written guide</span>
+        <h1>The Human in the Loop: AI, Relationships and Professional Judgement</h1>
+        <p class="lede">What AI does to care, trust and clinical skill: how it can reshape the relationship between clinician and athlete, why people treat machines as if they understand, who is accountable, and how to keep your own judgement sharp.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~30 min read · ~30 min activity · ~30 min required reading</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+      </div>
+      <article>
+        <h2 id="s3-1">3.1 About this course and the case</h2>
+        <p>Most discussion of AI in healthcare is about accuracy. This course is about something harder to measure: what AI does to the human side of care. By the end you should be able to:</p>
+        <ul>
+          <li>describe how AI and monitoring can reshape care relationships and athlete autonomy;</li>
+          <li>explain anthropomorphism and the ELIZA effect, and why they matter clinically;</li>
+          <li>discuss the ethical risks of AI companions and health chatbots, especially for young or vulnerable athletes;</li>
+          <li>explain why AI cannot hold moral or professional responsibility, and what that means for you; and</li>
+          <li>recognise the risk of skill erosion and use practical strategies to protect clinical reasoning.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">The case: Naledi</span>
+          <p>Naledi is a 19-year-old university 800 m runner with recurring Achilles pain. She was referred to you by the varsity coach after missing two weeks of training.</p>
+          <p>At her first appointment she shows you a rehabilitation plan she built with a general-purpose chatbot. It is detailed and confidently written, but it progresses loading faster than you would and suggests she "push through pain up to 7/10". She also mentions, almost in passing, that she talks to an AI companion app most nights because "it gets me more than people do right now", and that she has been feeling flat since the injury.</p>
+          <p>We'll follow Naledi through the guide, and the activity asks you to manage the conversation.</p>
+        </div>
+
+        <h2 id="s3-2">3.2 How AI can reshape care</h2>
+        <p>Writing in the <em>South African Medical Journal</em>, Moodley describes how big data and AI are disrupting the traditional clinician–patient relationship, which is built on long-standing ethical codes, professional conduct and law. Drawing on that work, WHO guidance and recent reviews, several risks stand out for sports medicine.</p>
+        <p class="callout-ref">Source: Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. S Afr Med J. 2024;114(1):22–26.</p>
+        <h3>Care as technical optimisation</h3>
+        <p>When dashboards, scores and wearables dominate, it is easy for care to shrink to "optimising the numbers". The psychosocial parts of injury and performance, such as fear of re-injury, identity, pressure from selection, sleep worries, relationships and finances, are much harder to measure and so are easy to neglect.</p>
+        <h3>Patients relying on AI instead of seeking care</h3>
+        <p>Athletes increasingly self-assess with chatbots and devices. That can be empowering. It can also delay care when something serious is missed, or create false reassurance ("my readiness score is green, so the pain must be nothing").</p>
+        <h3>Autonomy under quiet pressure</h3>
+        <p>Continuous monitoring and automated "nudges" can shape behaviour without athletes really choosing. A wearable that tells a young athlete every morning that they are "not recovered" may change how they feel about their own body. When scores are shared with coaches, athletes may feel they have to perform for the device.</p>
+        <h3>Trust</h3>
+        <p>Athletes may lose trust if care feels impersonal or technologised. Equally, they may over-trust a tool because it seems objective. Either way, the relationship with you is affected.</p>
+        <div class="callout">
+          <span class="callout-label">Augment, don't replace</span>
+          <p>A recurring theme across the literature, including Moodley's paper and WHO guidance, is that AI should <strong>augment</strong> clinical reasoning and empathy, not replace them. A useful test for any tool: does it give you more time and attention for the athlete, or does it take them away?</p>
+        </div>
+
+        <h2 id="s3-3">3.3 Anthropomorphism and the ELIZA effect</h2>
+        <p><strong>Anthropomorphism</strong> is our tendency to attribute human qualities such as understanding, intention or feelings to non-human things. With conversational AI it is almost unavoidable.</p>
+        <p>The classic example dates from the 1960s. MIT computer scientist Joseph Weizenbaum built ELIZA, a simple program that imitated a Rogerian psychotherapist by recognising key words and reflecting the user's statements back as questions. It had no understanding at all. Yet people confided in it, and Weizenbaum later described how his secretary, who had watched him build the program over many months, asked him to leave the room after only a few exchanges so she could talk to it privately. Weizenbaum was disturbed by how readily people attributed understanding to his program, and spent much of his later career warning about it.</p>
+        <p class="callout-ref">Sources: Weizenbaum J. ELIZA: a computer program for the study of natural language communication between man and machine. Commun ACM. 1966;9(1):36–45; Weizenbaum J. Computer Power and Human Reason. San Francisco: Freeman; 1976.</p>
+        <p>The <strong>ELIZA effect</strong> is the name now given to this tendency to project understanding, empathy or intelligence onto programs that only simulate conversation. Modern chatbots make it far stronger than ELIZA ever could, for three reasons:</p>
+        <ul>
+          <li><strong>Surface reflection:</strong> they mirror your words and emotions fluently, which feels like being understood.</li>
+          <li><strong>Our wiring:</strong> humans are primed to see minds behind anything that talks back.</li>
+          <li><strong>Design cues:</strong> names, avatars, typing indicators, memory of past chats and warm language all signal "someone is there".</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-label">Why this matters clinically</span>
+          <p>An athlete who feels understood by a chatbot may give its advice the weight they would give a trusted person, including advice about pain, loading, eating or mental health that is wrong or unsafe for them. Children, adolescents and people who are lonely, distressed or isolated are most vulnerable. Clear disclosure that a user is interacting with AI is an ethical minimum, and the EU AI Act now requires that people be told when they are interacting with an AI system.</p>
+        </div>
+
+        <h2 id="s3-4">3.4 AI companions and health chatbots</h2>
+        <p>AI companion apps are designed to form ongoing, emotionally engaging relationships with users, as a friend, confidant, mentor or romantic partner. They are popular, including with young people, and they raise distinct concerns.</p>
+        <h3>The Replika case</h3>
+        <p>Replika lets users create a "virtual companion" that can take the role of confidant, therapist, romantic partner or mentor. In February 2023 Italy's data-protection authority temporarily blocked the app. In April 2025 it fined the company behind it, Luka Inc., €5 million, finding among other things that it had not identified a legal basis for its data processing and had not been transparent with users. The regulator also opened a separate investigation into how personal data were used to train the underlying generative AI system.</p>
+        <p class="callout-ref">Sources: European Data Protection Board. AI: the Italian Supervisory Authority fines company behind chatbot "Replika". 21 May 2025; Garante per la protezione dei dati personali, press release, 2025.</p>
+        <p>Changes to companion apps' features have also caused distress to users who had formed strong attachments, which shows how real these relationships can feel, and how much power the company holds over them.</p>
+        <h3>When things go badly wrong</h3>
+        <p>Serious harms have been alleged. In 2024 the first civil lawsuit was brought in the United States against Character.ai, a companion-chatbot platform, following the suicide of a teenage user. Further lawsuits against chatbot providers have followed. These cases are allegations, and the courts will decide them, but they have sharpened attention on safeguards for young and vulnerable users.</p>
+        <p class="callout-ref">Source: Ethical analysis of Character.ai and the first US civil lawsuit, AI &amp; Society, 2025 (doi:10.1007/s00146-025-02408-5).</p>
+        <h3>Safeguards worth looking for</h3>
+        <p>Commonly proposed design safeguards for companion and health chatbots include:</p>
+        <ul>
+          <li>explicit, repeated disclosure that the user is talking to an AI;</li>
+          <li>no emotional manipulation, such as guilt-tripping users for leaving or encouraging dependence;</li>
+          <li>firm limits on medical and mental-health advice, with signposting to human help in a crisis;</li>
+          <li>strong privacy and data protection, including no monetising of personal disclosures through targeted advertising;</li>
+          <li>protection for children and other vulnerable users, including age assurance; and</li>
+          <li>actively encouraging real-world relationships rather than replacing them.</li>
+        </ul>
+        <div class="callout case">
+          <span class="callout-label">Back to Naledi</span>
+          <p>Naledi's comment that the companion app "gets me more than people do right now", together with low mood since the injury, is a signal to explore gently, not to dismiss or lecture. Injury is a known risk factor for psychological distress in athletes. Your role is to notice, ask, respond with care and know your referral pathway; it isn't to diagnose.</p>
+        </div>
+
+        <h2 id="s3-5">3.5 Who is responsible? Moral agency and accountability</h2>
+        <p>Resnik and Hosseini, writing about AI in research, point out that AI systems lack the capacities usually regarded as essential for moral agency, such as consciousness, a sense of self, personal memory, life experience, goals and emotions. AI can therefore perform activities with serious moral and social consequences, but it cannot be held morally or legally responsible for them.</p>
+        <p class="callout-ref">Source: Resnik DB, Hosseini M. The ethics of using artificial intelligence in scientific research: new guidance needed for a new tool. AI Ethics. 2025;5(2):1499–1521.</p>
+        <p>In practice, responsibility flows back to people: developers, organisations that deploy tools, and clinicians who use them. The HPCSA has made the practitioner's position clear: using AI does not absolve practitioners from following the HPCSA's ethical rules and guidelines, and a practitioner will be held responsible if AI produces unprofessional, misleading or deceptive content that they use.</p>
+        <p class="callout-ref">Source: HPCSA. Artificial intelligence and the ethical rules on social media and advertising. hpcsa-blogs.co.za; HPCSA Booklet 20: Ethical Guidelines on the Use of Artificial Intelligence. 2025.</p>
+        <div class="callout case">
+          <span class="callout-label">Back to Naledi</span>
+          <p>The chatbot's "push through pain up to 7/10" advice isn't anyone's professional responsibility unless you adopt it. Once you review her plan, what you endorse, change or reject becomes your clinical decision, so document it.</p>
+        </div>
+
+        <h2 id="s3-6">3.6 Skill erosion: use it or lose it?</h2>
+        <p>If AI does part of a task for you every day, do you get worse at doing it yourself? Early evidence suggests this is a real risk.</p>
+        <p>In a multicentre observational study in Poland, published in <em>The Lancet Gastroenterology &amp; Hepatology</em> in 2025, Budzyń and colleagues looked at experienced endoscopists after an AI polyp-detection tool was introduced. In colonoscopies performed <em>without</em> AI, the adenoma detection rate fell from 28.4% before AI exposure to 22.4% afterwards, an absolute fall of about 6 percentage points.</p>
+        <p class="callout-ref">Source: Budzyń K, Romańczyk M, Kitala D, et al. Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study. Lancet Gastroenterol Hepatol. 2025;10(10):896–903.</p>
+        <div class="callout warn">
+          <span class="callout-label">How strong is this evidence?</span>
+          <p>This was a retrospective, observational before-and-after comparison, not a trial. It measured detection rates, not cancers or deaths, and conditions changed between periods, including a large rise in the number of procedures. The authors called for randomised studies. A 2026 prospective Norwegian study using a different AI system did not find a significant drop in performance after the AI was removed. The honest summary: deskilling is plausible and has been observed in one setting, but how big the effect is, and when it happens, is not yet clear.</p>
+          <p class="callout-ref">Source: Pedersen TA, Mori Y, et al. Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience: a pragmatic, prospective trial. Endoscopy. 2026;58(9):1003–1014.</p>
+        </div>
+        <p>Similar concerns apply to learning. A 2024 systematic review by Zhai and colleagues found that students' over-reliance on AI dialogue systems, where they accept AI-generated answers without question, can affect decision making, critical thinking and analytical reasoning. Over-reliance tends to grow when users struggle to judge how reliable the AI is.</p>
+        <p class="callout-ref">Source: Zhai C, Wibowo S, Li LD. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. Smart Learn Environ. 2024;11:28.</p>
+        <p>For physiotherapy the risk areas are easy to imagine: movement analysis handed to computer vision, clinical notes handed to AI scribes, differential diagnosis handed to a chatbot, and programme design handed to an app.</p>
+
+        <h2 id="s3-7">3.7 Protecting your judgement</h2>
+        <p>A balance is needed between using AI's capabilities and keeping independent reasoning and creativity. Practical habits help.</p>
+        <ul>
+          <li><strong>Think first, then check.</strong> Form your own impression or hypothesis before you look at the AI output. Compare the two, and pay attention when they disagree.</li>
+          <li><strong>Keep doing it yourself sometimes.</strong> Regularly do key tasks, such as observational movement analysis or writing a programme from scratch, without AI.</li>
+          <li><strong>Explain the reasoning.</strong> If you can't explain why you accepted an AI suggestion, you haven't really checked it.</li>
+          <li><strong>Assess your own training needs.</strong> Be honest about which skills you are using less and plan CPD accordingly.</li>
+          <li><strong>Supervise with care.</strong> Students and junior colleagues need to build skills before they lean on AI. Ask them to reason aloud, and to show their reasoning without AI first.</li>
+          <li><strong>Protect the relationship.</strong> Use time saved by AI for listening, explaining and shared decision making, not just for seeing more patients.</li>
+        </ul>
+
+        <h2 id="s3-8">3.8 When athletes bring AI into the room</h2>
+        <p>Athletes using chatbots and apps is now normal. How you respond affects whether they keep telling you.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:32%">Do</th><th>Avoid</th></tr>
+            <tr><td><strong>Be curious.</strong> "Show me what it suggested. What did you find useful?"</td><td>Ridiculing the tool or the athlete for using it.</td></tr>
+            <tr><td><strong>Check it together.</strong> Agree on what's reasonable and explain clearly what isn't, and why.</td><td>Silently ignoring it; they may follow it anyway.</td></tr>
+            <tr><td><strong>Correct unsafe advice clearly</strong> and put your plan in writing.</td><td>Vague disagreement that leaves two competing plans.</td></tr>
+            <tr><td><strong>Ask about wellbeing</strong> if reliance on AI seems linked to isolation or low mood.</td><td>Treating emotional comments as off-topic.</td></tr>
+            <tr><td><strong>Know your referral pathway</strong> for psychological support, and act on any risk.</td><td>Trying to manage significant mental-health concerns alone.</td></tr>
+          </table>
+        </div>
+
+        <h2 id="activity">3.9 Activity: Branching chatbot scenario</h2>
+        <div class="activity" id="branchActivity">
+          <span class="activity-label">Interactive activity · ~30 min</span>
+          <h3>Naledi's first appointment</h3>
+          <p>Choose how to respond at each point. Each path explains its consequences. Try more than one path; you can restart at any time.</p>
+
+          <div class="scenario-node active" data-node="start">
+            <div class="scenario-say"><span class="who">Naledi</span>"I've basically got a plan already. The AI made it. It says I can push through pain up to seven out of ten, so I just need you to check my calf."</div>
+            <div class="opt-list">
+              <button class="opt" data-next="curious">"Great that you've been proactive. Can you show me the plan? Let's go through it together."</button>
+              <button class="opt" data-next="dismiss">"Those chatbots aren't reliable. Let's just use my plan instead."</button>
+              <button class="opt" data-next="accept">"Okay, if it's working for you, I'll just check your calf strength."</button>
+            </div>
+          </div>
+
+          <div class="scenario-node" data-node="dismiss">
+            <div class="feedback show"><strong>Likely consequence</strong>Naledi feels judged and stops mentioning what she's doing at home. She keeps following parts of the chatbot plan alongside yours, and you lose sight of her real loading. You haven't explained why the advice is a problem, so she has no reason to change.</div>
+            <button class="btn ghost" data-next="start">Try again</button>
+          </div>
+
+          <div class="scenario-node" data-node="accept">
+            <div class="feedback show"><strong>Likely consequence</strong>By not reviewing the plan, you implicitly endorse it, including advice to load through high pain levels that you wouldn't recommend. If her Achilles flares, it is your care that will be questioned. Clinicians remain accountable for what they accept.</div>
+            <button class="btn ghost" data-next="start">Try again</button>
+          </div>
+
+          <div class="scenario-node" data-node="curious">
+            <div class="scenario-say"><span class="who">You review the plan</span>Much of it is reasonable: isometrics, calf raises and a graded return to running. But loading progresses quickly, and "push through pain up to 7/10" is well above what you'd accept.</div>
+            <div class="opt-list">
+              <button class="opt" data-next="explain">Explain which parts you'll keep, what you'll change and why, then agree a written plan together</button>
+              <button class="opt" data-next="silent">Quietly hand her your own programme without discussing the differences</button>
+            </div>
+          </div>
+
+          <div class="scenario-node" data-node="silent">
+            <div class="feedback show"><strong>Likely consequence</strong>She now has two plans that disagree and no idea which to trust. Without your reasoning, the confident chatbot plan may still win. Shared understanding, not just a better document, is what changes behaviour.</div>
+            <button class="btn ghost" data-next="curious">Go back</button>
+          </div>
+
+          <div class="scenario-node" data-node="explain">
+            <div class="scenario-say"><span class="who">Naledi</span>"Okay, that makes sense. Honestly, I've been using an AI companion app a lot at night too. It gets me more than people do right now. I've been feeling pretty flat since I got injured."</div>
+            <div class="opt-list">
+              <button class="opt" data-next="explore">Acknowledge what she's shared, ask gently how she's been feeling and coping, and who she has around her</button>
+              <button class="opt" data-next="redirect">"Let's keep the focus on your Achilles today. That's what I can help with."</button>
+              <button class="opt" data-next="lecture">"You shouldn't rely on an app for emotional support. It isn't a real person."</button>
+            </div>
+          </div>
+
+          <div class="scenario-node" data-node="redirect">
+            <div class="feedback show"><strong>Likely consequence</strong>Naledi learns this isn't a space to talk about how she's doing. Low mood after injury is common and can affect rehab adherence and wellbeing. You may have missed a chance to notice something important, or to connect her with support.</div>
+            <button class="btn ghost" data-next="explain">Go back</button>
+          </div>
+
+          <div class="scenario-node" data-node="lecture">
+            <div class="feedback show"><strong>Likely consequence</strong>Even if what you say is true, a lecture can feel like a judgement on her coping and her loneliness. She is less likely to open up again. It is better to start by understanding why the app feels helpful right now.</div>
+            <button class="btn ghost" data-next="explain">Go back</button>
+          </div>
+
+          <div class="scenario-node" data-node="explore">
+            <div class="scenario-say"><span class="who">Naledi</span>"I'm just tired and a bit lost without running. My friends are all training. I'm not in danger or anything, I just feel stuck."</div>
+            <div class="opt-list">
+              <button class="opt" data-next="good">Validate how she feels, explain that low mood is common after injury, agree ways to stay connected to the squad, and offer a referral to the university counselling or sport psychology service, with a plan to check in next session</button>
+              <button class="opt" data-next="overreach">Tell her she should stop using the companion app immediately and that you'll check her phone usage next week</button>
+            </div>
+          </div>
+
+          <div class="scenario-node" data-node="overreach">
+            <div class="feedback show"><strong>Likely consequence</strong>Well-meant, but controlling. It undermines her autonomy and may push the behaviour out of sight. Talking honestly about the app's limits, alongside building real-world support, respects her choices while addressing the risk.</div>
+            <button class="btn ghost" data-next="explore">Go back</button>
+          </div>
+
+          <div class="scenario-node" data-node="good">
+            <div class="feedback show"><strong>A strong path</strong>You kept the useful parts of her plan and corrected the unsafe advice with clear reasons. You documented the agreed plan, noticed and responded to her mood without judgement, offered appropriate support and arranged follow-up. If at any point you had concerns about her safety, you would act on them straight away using your local referral pathway. This is AI as a starting point for a better human conversation, not a substitute for one.</div>
+            <button class="btn ghost" data-next="start">Start again</button>
+          </div>
+        </div>
+
+        <h2 id="s3-10">3.10 Required reading</h2>
+        <p>To complete this course, read Moodley's open-access paper (about 30 minutes) and note two points that apply to your own practice.</p>
+        <ul>
+          <li>Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. <em>S Afr Med J</em>. 2024;114(1):22–26. Open access via samajournals.co.za.</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>AI can quietly reshape care: towards technical optimisation, away from psychosocial needs, and in ways that put pressure on athlete autonomy and trust. The ELIZA effect means people readily attribute understanding to chatbots, which makes AI companions and health chatbots powerful and potentially harmful, especially for young or vulnerable athletes. AI has no moral agency, so responsibility stays with people, and HPCSA guidance holds practitioners responsible for AI content they use. Early evidence suggests over-reliance can erode skills, so think first, keep practising core skills and supervise learners carefully. When athletes bring AI into the room, respond with curiosity, correct unsafe advice clearly, and notice the person behind the question.</p>
+
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+            <li>Budzyń K, Romańczyk M, Kitala D, et al. Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study. Lancet Gastroenterol Hepatol. 2025;10(10):896–903.</li>
+            <li>European Data Protection Board. AI: the Italian Supervisory Authority fines company behind chatbot "Replika". 21 May 2025.</li>
+            <li>Health Professions Council of South Africa. Booklet 20: Ethical Guidelines on the Use of Artificial Intelligence. Pretoria: HPCSA; 2025.</li>
+            <li>Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. S Afr Med J. 2024;114(1):22–26.</li>
+            <li>Pedersen TA, Mori Y, et al. Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience: a pragmatic, prospective trial. Endoscopy. 2026;58(9):1003–1014.</li>
+            <li>Resnik DB, Hosseini M. The ethics of using artificial intelligence in scientific research: new guidance needed for a new tool. AI Ethics. 2025;5(2):1499–1521.</li>
+            <li>Weizenbaum J. ELIZA: a computer program for the study of natural language communication between man and machine. Commun ACM. 1966;9(1):36–45.</li>
+            <li>Weizenbaum J. Computer Power and Human Reason: From Judgment to Calculation. San Francisco: W.H. Freeman; 1976.</li>
+            <li>Zhai C, Wibowo S, Li LD. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. Smart Learn Environ. 2024;11:28.</li>
+          </ol>
+        </div>
+
+        <div class="quiz-cta-box">
+          <div>
+            <div class="quiz-cta-title">Ready for the end-of-course quiz?</div>
+            <p class="quiz-cta-sub">80% pass mark, retries allowed. Passing completes the course and your certificate is emailed to you.</p>
+          </div>
+          <a class="btn-primary is-disabled" href="../course_3_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        </div>
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Finished reading?</div>
+            <div class="next-module-title">Head back to the Course 3 page or your dashboard</div>
+          </div>
+          <div class="next-actions">
+            <a href="../course-03.html" class="next-btn">Back to Course 3</a>
+            <a href="../dashboard.html" class="next-btn secondary">Dashboard</a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/lesson.js"></script>
+  <script type="module" src="../assets/activities.js"></script>
+</body>
+</html>
