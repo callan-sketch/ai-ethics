@@ -149,6 +149,7 @@
 <script type="module">
 import { loadFirebase, loadProfile } from './assets/firebase-config.js';
 import { courseByNumber, ICONS, isCourseComplete } from './assets/courses.js';
+import { DEV_MODE, showDevBanner } from './assets/devmode.js';
 
 const THIS_COURSE = courseByNumber(3);
 const COURSE_ID = THIS_COURSE.id;
@@ -156,27 +157,37 @@ document.getElementById('courseIcon').innerHTML = ICONS[THIS_COURSE.icon];
 document.getElementById('year').textContent = new Date().getFullYear();
 let fb;
 
-try {
-  fb = await loadFirebase();
-  fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
-    if (!user){ window.location.href = 'login.html?course=' + COURSE_ID; return; }
-    const profile = await loadProfile(fb, user.uid);
-    const data = (profile.courses || {})[COURSE_ID];
-    if (!data || !data.paid){ window.location.href = 'dashboard.html'; return; }
-    if (isCourseComplete(data)) document.getElementById('doneFlag').classList.add('show');
-    document.getElementById('loadingScreen').style.display = 'none';
-    document.getElementById('mainContent').classList.add('ready');
-  });
-} catch (err){
-  console.error('Firebase failed to load on course page:', err);
-  document.getElementById('loadingScreen').innerHTML =
-    '<span style="color:#c0432f;">Something went wrong loading this course. Please refresh, or check your connection.</span>';
+function reveal(){
+  document.getElementById('loadingScreen').style.display = 'none';
+  document.getElementById('mainContent').classList.add('ready');
+}
+
+if (DEV_MODE){
+  // Development mode: skip login and payment checks.
+  showDevBanner();
+  reveal();
+} else {
+  try {
+    fb = await loadFirebase();
+    fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
+      if (!user){ window.location.href = 'login.html?course=' + COURSE_ID; return; }
+      const profile = await loadProfile(fb, user.uid);
+      const data = (profile.courses || {})[COURSE_ID];
+      if (!data || !data.paid){ window.location.href = 'dashboard.html'; return; }
+      if (isCourseComplete(data)) document.getElementById('doneFlag').classList.add('show');
+      reveal();
+    });
+  } catch (err){
+    console.error('Firebase failed to load on course page:', err);
+    document.getElementById('loadingScreen').innerHTML =
+      '<span style="color:#c0432f;">Something went wrong loading this course. Please refresh, or check your connection.</span>';
+  }
 }
 
 document.getElementById('logoutBtn').addEventListener('click', async (e) => {
   e.preventDefault();
-  try { await fb.authMod.signOut(fb.auth); } catch (err){ console.error(err); }
-  window.location.href = 'index.html';
+  if (fb){ try { await fb.authMod.signOut(fb.auth); } catch (err){ console.error(err); } }
+  window.location.href = DEV_MODE ? 'index.html?dev=0' : 'index.html';
 });
 </script>
 </body>

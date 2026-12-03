@@ -4,9 +4,17 @@
 // has paid for at least one course in the series.
 import { loadFirebase, loadProfile } from './firebase-config.js';
 import { COURSES } from './courses.js';
+import { DEV_MODE, showDevBanner } from './devmode.js';
 
 const required = document.body.dataset.course;
 const loadingEl = document.getElementById('loadingScreen');
+
+function reveal(){
+  loadingEl.style.display = 'none';
+  document.getElementById('pageContent').classList.add('ready');
+  initPageBehaviour();
+  document.dispatchEvent(new CustomEvent('lesson-ready'));
+}
 
 function fail(msg){
   loadingEl.innerHTML = `<span style="color:#c0432f;">${msg}</span>`;
@@ -20,20 +28,23 @@ function hasAccess(profile){
   return !!(courses[required] && courses[required].paid);
 }
 
-try {
-  const fb = await loadFirebase();
-  fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
-    if (!user){ window.location.href = '../login.html'; return; }
-    const profile = await loadProfile(fb, user.uid);
-    if (!hasAccess(profile)){ window.location.href = '../dashboard.html'; return; }
-    loadingEl.style.display = 'none';
-    document.getElementById('pageContent').classList.add('ready');
-    initPageBehaviour();
-    document.dispatchEvent(new CustomEvent('lesson-ready'));
-  });
-} catch (err){
-  console.error('Firebase failed to load:', err);
-  fail('Something went wrong loading this lesson. Please refresh, or check your connection.');
+if (DEV_MODE){
+  // Development mode: skip login and payment checks entirely.
+  showDevBanner();
+  reveal();
+} else {
+  try {
+    const fb = await loadFirebase();
+    fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
+      if (!user){ window.location.href = '../login.html'; return; }
+      const profile = await loadProfile(fb, user.uid);
+      if (!hasAccess(profile)){ window.location.href = '../dashboard.html'; return; }
+      reveal();
+    });
+  } catch (err){
+    console.error('Firebase failed to load:', err);
+    fail('Something went wrong loading this lesson. Please refresh, or check your connection.');
+  }
 }
 
 function initPageBehaviour(){

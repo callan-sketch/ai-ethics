@@ -135,6 +135,7 @@
 <script type="module">
 import { loadFirebase, loadProfile } from './assets/firebase-config.js';
 import { COURSES, ICONS, isCourseComplete } from './assets/courses.js';
+import { DEV_MODE, showDevBanner, devProfile } from './assets/devmode.js';
 
 document.getElementById('year').textContent = new Date().getFullYear();
 let fb;
@@ -142,20 +143,29 @@ let fb;
 const ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TICK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-try {
-  fb = await loadFirebase();
-  fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
-    if (!user){ window.location.href = 'login.html'; return; }
-    document.getElementById('navUser').textContent = user.email || '';
-    const profile = await loadProfile(fb, user.uid);
-    render(profile);
-    document.getElementById('loadingScreen').style.display = 'none';
-    document.getElementById('mainContent').classList.add('ready');
-  });
-} catch (err){
-  console.error('Firebase failed to load on dashboard:', err);
-  document.getElementById('loadingScreen').innerHTML =
-    '<span style="color:#c0432f;">Something went wrong loading your dashboard. Please refresh, or check your connection.</span>';
+if (DEV_MODE){
+  // Development mode: show every course as enrolled, no login needed.
+  showDevBanner();
+  document.getElementById('navUser').textContent = 'Dev preview';
+  render(devProfile(COURSES));
+  document.getElementById('loadingScreen').style.display = 'none';
+  document.getElementById('mainContent').classList.add('ready');
+} else {
+  try {
+    fb = await loadFirebase();
+    fb.authMod.onAuthStateChanged(fb.auth, async (user) => {
+      if (!user){ window.location.href = 'login.html'; return; }
+      document.getElementById('navUser').textContent = user.email || '';
+      const profile = await loadProfile(fb, user.uid);
+      render(profile);
+      document.getElementById('loadingScreen').style.display = 'none';
+      document.getElementById('mainContent').classList.add('ready');
+    });
+  } catch (err){
+    console.error('Firebase failed to load on dashboard:', err);
+    document.getElementById('loadingScreen').innerHTML =
+      '<span style="color:#c0432f;">Something went wrong loading your dashboard. Please refresh, or check your connection.</span>';
+  }
 }
 
 function render(profile){
@@ -211,8 +221,8 @@ function rowHtml({ c, state }){
 
 document.getElementById('logoutBtn').addEventListener('click', async (e) => {
   e.preventDefault();
-  try { await fb.authMod.signOut(fb.auth); } catch (err){ console.error(err); }
-  window.location.href = 'index.html';
+  if (fb){ try { await fb.authMod.signOut(fb.auth); } catch (err){ console.error(err); } }
+  window.location.href = DEV_MODE ? 'index.html?dev=0' : 'index.html';
 });
 </script>
 </body>

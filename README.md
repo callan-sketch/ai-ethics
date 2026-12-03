@@ -32,6 +32,15 @@ assets/site.css, assets/lesson.css   Core Learning design system
 terms.html, privacy.html          Adapted from running_gait
 ```
 
+## Development mode (preview without login or payment)
+
+Add `?dev=1` to any page URL, e.g. `dashboard.html?dev=1`. It is remembered in that browser,
+every course shows as enrolled, and a "Development mode" banner appears on each page.
+Turn it off with `?dev=0` or the banner's "Exit dev mode" link.
+
+It only skips the front-end checks in your own browser; Firebase, payments and other users
+are untouched. **Before go-live, set `DEV_ALLOWED = false` in `assets/devmode.js`.**
+
 ## How it fits the shared back end
 
 Each short course is its **own courseId**, so nothing in the shared infrastructure needs
@@ -60,7 +69,8 @@ to change shape. Internally each course is a **one-module course**:
    certificate itself and any bundle pricing still need building.
 7. **PDFs + podcasts:** build PDFs from the lesson HTML; add Spotify links. Buttons are disabled for now.
 8. **Hub card** on hub.corelearning.co.za; DNS for the subdomain at GoDaddy.
-9. **CEU hours:** current content is roughly 30 min reading + 30 min activity + 30 min required reading
+9. **Switch off development mode:** `DEV_ALLOWED = false` in `assets/devmode.js`.
+10. **CEU hours:** current content is roughly 30 min reading + 30 min activity + 30 min required reading
    + primer + quiz per course (about 2 hours). Adding a podcast and/or extra case material is likely
    needed to justify 3 CEUs.
 
