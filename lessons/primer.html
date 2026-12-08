@@ -37,7 +37,7 @@
         <div class="toc-label">On this page</div>
         <ul>
           <li><a href="#p-1" data-toc>P.1 Why this matters now</a></li>
-          <li><a href="#p-2" data-toc>P.2 What we mean by "AI"</a></li>
+          <li><a href="#p-2" data-toc>P.2 Understanding the different types of AI</a></li>
           <li><a href="#p-3" data-toc>P.3 Decision support, not decision-maker</a></li>
           <li><a href="#p-4" data-toc>P.4 Four ideas that run through every course</a></li>
           <li><a href="#p-5" data-toc>P.5 The core principles</a></li>
@@ -62,17 +62,48 @@
         <p class="callout-ref">Sources: HPCSA Corporate Affairs, Updated Ethical Guidelines, 4 December 2025; Bowmans, South Africa: Updates to the Health Professions Council ethical guidelines, 24 November 2025.</p>
         <p>The courses in this series are short and stand alone. This primer gives every course the same starting vocabulary, so that each one can get straight to its own topic.</p>
 
-        <h2 id="p-2">P.2 What we mean by "AI"</h2>
-        <p>"AI" is used loosely, which causes confusion. For this series, four terms are enough:</p>
+        <h2 id="p-2">P.2 Understanding the different types of AI</h2>
+        <p>Artificial intelligence (AI) is a broad term for computer systems designed to perform tasks that would normally require human intelligence. These tasks include recognising patterns, interpreting information, making predictions, solving problems and generating new content. AI is not a single technology but an umbrella term covering several different approaches. Machine learning, deep learning and generative AI are some of the most commonly used forms. Although these terms are often used interchangeably, they describe different technologies and capabilities.</p>
         <div class="table-wrap">
           <table>
-            <tr><th style="width:28%">Term</th><th>What it means in practice</th><th style="width:30%">Sports medicine example</th></tr>
-            <tr><td><strong>Artificial intelligence</strong></td><td>The broad field of building computer systems that perform tasks we would normally associate with human thinking, such as recognising patterns, predicting outcomes or producing language.</td><td>Any of the examples below</td></tr>
-            <tr><td><strong>Machine learning (ML)</strong></td><td>Systems that learn statistical patterns from example data rather than following hand-written rules. Most prediction tools are ML models.</td><td>An injury-risk model trained on GPS load, sleep and previous injury data</td></tr>
-            <tr><td><strong>Deep learning</strong></td><td>A type of ML using many-layered neural networks, especially good with images, video and signals, and especially hard to explain.</td><td>Computer-vision pose estimation from a phone video; automated MRI reading</td></tr>
-            <tr><td><strong>Generative AI / large language models</strong></td><td>Models that produce new text, images or other content in response to a prompt. Large multi-modal models can take in and produce more than one kind of data, such as text and images.</td><td>A chatbot drafting a home-exercise letter; an AI scribe summarising a consultation</td></tr>
+            <tr><th style="width:20%">Technology</th><th>Description</th><th style="width:32%">Example in physiotherapy and sports science</th></tr>
+            <tr><td><strong>Artificial intelligence (AI)</strong></td><td>The overall field of developing computer systems that can perform tasks normally associated with human intelligence, such as interpreting information, recognising patterns and making decisions.</td><td>A system that analyses a rugby player's performance data to identify potential areas of concern.</td></tr>
+            <tr><td><strong>Machine learning (ML)</strong></td><td>A branch of AI in which computers learn patterns and relationships from data rather than relying entirely on rules programmed by a human. The system is trained on examples and uses what it has learned to make predictions or classifications when it is given new information.</td><td>An injury-risk prediction model trained on rugby players' training loads, match exposure, sleep patterns, recovery data and previous injury history.</td></tr>
+            <tr><td><strong>Deep learning</strong></td><td>A specialised form of machine learning that uses artificial neural networks with many layers to identify complex patterns in large amounts of data. It is particularly useful for analysing images, video and movement patterns.</td><td>Analysing video footage of a rugby player to identify joint positions, running mechanics, tackling technique or movement patterns.</td></tr>
+            <tr><td><strong>Generative AI</strong></td><td>AI designed to generate new content rather than simply analyse or classify existing information. It can produce text, images, audio, video and other content in response to instructions or prompts.</td><td>Generating a rehabilitation programme, drafting a clinical report or creating an educational illustration explaining an injury.</td></tr>
+            <tr><td><strong>Large language models (LLMs)</strong></td><td>A type of generative AI designed specifically to understand and generate human language. They are trained on large amounts of text and learn relationships between words, concepts and sentences, which allows them to answer questions and write content.</td><td>A chatbot helping a physiotherapist with patient education, summarising research papers or drafting a return-to-play report for a rugby player.</td></tr>
           </table>
         </div>
+
+        <h3>How these technologies relate to one another</h3>
+        <p>Artificial intelligence is the overarching field, and machine learning is one of its main branches. Deep learning is a more advanced form of machine learning that uses multi-layered neural networks to process complex information. Generative AI is a category of AI focused on creating new content, and many modern generative AI systems are built using deep learning. Large language models, such as ChatGPT, are one example of generative AI, designed specifically to work with language.</p>
+        <figure class="dg">
+          <p class="dg-title">How the terms fit together</p>
+          <div style="border:2px solid var(--navy);border-radius:12px;padding:12px 14px 14px;">
+            <strong style="color:var(--navy);font-size:.9rem;">Artificial intelligence</strong>
+            <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">The whole field</span>
+            <div style="border:2px solid var(--teal);border-radius:10px;padding:10px 12px 12px;background:#fbfaf7;">
+              <strong style="color:var(--teal-dk);font-size:.88rem;">Machine learning</strong>
+              <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Learns patterns from data</span>
+              <div style="border:2px solid var(--teal-dk);border-radius:10px;padding:10px 12px 12px;background:#fff;">
+                <strong style="color:var(--teal-dk);font-size:.86rem;">Deep learning</strong>
+                <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Multi-layered neural networks; images, video, movement</span>
+                <div style="border:2px solid var(--terracotta);border-radius:10px;padding:10px 12px 12px;background:#fdf6f2;">
+                  <strong style="color:var(--terracotta-dk);font-size:.86rem;">Generative AI</strong>
+                  <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Creates new content</span>
+                  <div style="border:2px dashed var(--terracotta-dk);border-radius:10px;padding:8px 12px;background:#fff;">
+                    <strong style="color:var(--terracotta-dk);font-size:.84rem;">Large language models</strong>
+                    <span style="display:block;font-size:.8rem;color:var(--ink-soft);">Work with language, e.g. chatbots</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <p class="dg-caption">A simplified picture. Generative AI is a category of AI in its own right; it is drawn inside deep learning here because most modern generative AI systems are built with deep learning.</p>
+
+        <h3>Working together in one application</h3>
+        <p>These technologies can also work together within a single application. For example, a video analysis system could use deep learning to identify a rugby player's joint positions and movement patterns. Machine learning could then help identify patterns associated with particular movement characteristics or injury risk. Generative AI could then help produce a written summary of the findings. While these systems can provide valuable information and support clinical decision making, their outputs still need to be interpreted and verified by a suitably qualified professional.</p>
         <p>The WHO's 2024 guidance on large multi-modal models notes that these systems are sometimes called "general-purpose foundation models", but that it has not yet been shown they can reliably do the full range of tasks they are marketed for. Keep that caution in mind whenever a tool is sold as able to "do everything".</p>
         <p class="callout-ref">Source: World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</p>
         <div class="callout">
