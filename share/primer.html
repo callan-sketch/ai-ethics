@@ -101,17 +101,48 @@
         </div>
 
         <h2 id="p-3">P.3 Decision support, not decision-maker</h2>
-        <p>The single most useful idea in this series comes from a 2026 review of AI in sports medicine by Palermi and colleagues. They describe AI as <strong>a decision-support layer rather than an autonomous decision-maker</strong>, with the clinician as the "human in the loop" who integrates the AI output with everything else they know about the athlete.</p>
+        <p>One of the most important principles when introducing AI into sports medicine is that it should support clinical decision making rather than replace it. In a 2026 review of AI in sports medicine, Palermi and colleagues describe AI as <strong>a decision-support layer rather than an autonomous decision-maker</strong>. AI can help clinicians by processing information, identifying patterns, highlighting potential problems and suggesting possible courses of action. The responsibility for interpreting that information and making the final clinical decision stays with the qualified healthcare professional.</p>
+        <p>This is often called keeping the <strong>human in the loop</strong>. The clinician weighs the AI-generated information alongside their own clinical assessment, experience, knowledge of the athlete and understanding of the demands of the sport. AI may pick up something that would otherwise have been missed, but it rarely has the full clinical picture. The athlete's individual circumstances, preferences, symptoms, sporting goals and response to previous treatment all still need to be considered.</p>
+
+        <h3>Where a tool sits on the decision-making spectrum</h3>
+        <p>AI tools play different roles in decision making. Some simply provide information, some make recommendations, and in more advanced applications some take action without direct human involvement. It helps to distinguish three levels.</p>
         <figure class="dg">
-          <p class="dg-title">Where a tool sits on the spectrum</p>
-          <div class="flow">
-            <div class="flow-step"><strong>Informs</strong>Gives you information you interpret (e.g. a load chart, a flagged image region).</div>
-            <div class="flow-step key"><strong>Recommends</strong>Suggests an action or a probability you can accept or reject (e.g. "high injury risk: reduce load").</div>
-            <div class="flow-step"><strong>Decides</strong>Acts without a human check (e.g. an automated clearance or an unreviewed chatbot reply to a patient).</div>
+          <p class="dg-title">Three levels of AI involvement</p>
+          <div class="flow" style="grid-template-columns:1fr;">
+            <div class="flow-step">
+              <strong>1. Informs: provides information for the clinician to interpret</strong>
+              The AI analyses information and presents findings that help the clinician understand a situation. It doesn't recommend what to do. The clinician stays fully responsible for interpreting the results and deciding the next step.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> a system turns a rugby player's training data into a workload chart that highlights a sudden spike in load, or an imaging tool highlights an area on an MRI scan that needs a closer look.</span>
+            </div>
+            <div class="flow-step key">
+              <strong>2. Recommends: suggests a possible course of action</strong>
+              The AI goes beyond presenting information and suggests what might be appropriate, usually based on patterns in the data or a model's predictions. The clinician decides whether the recommendation fits this athlete, and accepts, modifies or rejects it.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> a system flags a rugby player as being at elevated injury risk and recommends reducing training load. The physiotherapist weighs this against the player's clinical presentation, recent training history and upcoming fixtures before deciding what to do.</span>
+            </div>
+            <div class="flow-step" style="border-color:var(--terracotta);">
+              <strong>3. Decides: takes action without direct human approval</strong>
+              The system makes or carries out a decision without a clinician reviewing or approving it first. That may be more efficient, but it carries more risk, especially when the decision affects an athlete's health, treatment or ability to play.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> an automated system clears a player to return to competition from performance and rehabilitation data, with no final assessment or sign-off from the treating clinician.</span>
+            </div>
           </div>
         </figure>
-        <p class="dg-caption">The further right a tool sits, the more scrutiny, validation and governance it needs, and the more of your professional responsibility it is quietly taking over.</p>
-        <p>The same review makes a second point you will meet again in Course 1: AI does not remove clinical uncertainty, it <em>redistributes</em> it. Predictions are probabilistic and context-dependent, so the uncertainty moves from "what is going on with this athlete?" to "how far can I trust this number for this athlete?"</p>
+        <p class="dg-caption">The further down this list a tool sits, the more validation, monitoring and safeguards it needs.</p>
+        <p>As a tool moves from providing information towards making decisions on its own, the consequences of a wrong output also grow. In sports medicine, decisions about diagnosis, treatment, training modification and return to play can have serious implications for an athlete's health and career. They should not be handed to an AI system without appropriate professional oversight.</p>
+
+        <h3>AI and clinical uncertainty</h3>
+        <p>Palermi and colleagues make a second important point: AI does not eliminate clinical uncertainty, it <strong>redistributes</strong> it.</p>
+        <p>Uncertainty is an unavoidable part of sports medicine. A physiotherapist or sports physician rarely has all the information needed for an immediate, definitive diagnosis, or to predict exactly how an injury will progress. Clinical findings, imaging, injury history, training demands and the athlete's response to treatment all feed into the decision. AI can help by analysing large amounts of information and producing patterns and predictions that may not be obvious.</p>
+        <p>But AI predictions are <strong>probabilistic, not definitive</strong>. They estimate how likely something is; they don't confirm that it will happen.</p>
+        <div class="callout case">
+          <span class="callout-label">Example</span>
+          <p>An AI system analyses a rugby player's training data, injury history and recovery measures and flags him as being at elevated risk of hamstring injury. That doesn't mean he will be injured. Equally, a low-risk prediction doesn't guarantee he will stay injury-free.</p>
+          <p>How far you can trust the prediction also depends on the data the model was built on. A model developed with professional rugby players may be much less reliable for adolescent players, amateurs or players in a different environment, and factors the model never included may still affect the outcome.</p>
+        </div>
+        <p>So the clinician has to consider not only what the AI is predicting, but also <strong>how reliable that prediction is for this particular athlete</strong>. The question shifts from "what is going on with this athlete?" to "how much confidence can I place in what the AI is telling me about this athlete?"</p>
+        <div class="callout">
+          <span class="callout-label">Key principle</span>
+          <p>AI is one more source of information to support clinical reasoning. It doesn't replace professional judgement, critical thinking or an understanding of the individual athlete. The final decision should always rest on the broader clinical picture, never on an AI-generated score or recommendation alone.</p>
+        </div>
         <p class="callout-ref">Source: Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</p>
 
         <h2 id="p-4">P.4 Four ideas that run through every course</h2>
