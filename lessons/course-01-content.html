@@ -145,7 +145,17 @@
         <h2 id="s1-5">1.5 How to read a risk score</h2>
         <p>You don't need to be a data scientist to interrogate a risk score, but you do need four concepts.</p>
         <h3>1. Discrimination: can it tell people apart?</h3>
-        <p>Discrimination is the model's ability to rank people who go on to be injured above those who don't. It is usually reported as the <strong>area under the ROC curve (AUC)</strong>, or c-statistic. An AUC of 0.5 is a coin toss; 1.0 is perfect. Many published injury models report AUCs in the 0.6–0.8 range on their own data. That can be useful for ranking a squad, but it is a long way from a confident individual prediction.</p>
+        <p>Discrimination is the model's ability to rank people who go on to be injured above those who don't. It is usually reported as the <strong>area under the ROC curve (AUC)</strong>, also called the <strong>c-statistic</strong>.</p>
+        <div class="callout">
+          <span class="callout-label">Three terms, one idea</span>
+          <ul>
+            <li><strong>ROC curve</strong> (receiver operating characteristic curve). A risk model gives a score, and someone has to choose the cut-off above which an athlete counts as "high risk". A low cut-off catches more of the athletes who will be injured (higher <em>sensitivity</em>) but also flags more who won't (more false alarms, lower <em>specificity</em>). The ROC curve plots this trade-off for every possible cut-off. A useful model's curve bends up towards the top-left corner, catching many injuries for few false alarms.</li>
+            <li><strong>AUC</strong> (area under the curve). The area under the ROC curve, summarised as one number between 0.5 and 1. The bigger the area, the better the model separates athletes who get injured from those who don't, across all cut-offs.</li>
+            <li><strong>C-statistic</strong> (concordance statistic). For a yes/no outcome like injury, this is the same number as the AUC, with a practical meaning: pick one athlete who was injured and one who wasn't. The c-statistic is the chance that the model gave the injured athlete the higher risk score.</li>
+          </ul>
+          <p>So an AUC of 0.5 is a coin toss, and 1.0 means the model always ranks the injured athlete higher. An AUC of 0.7 means it ranks such a pair correctly 70% of the time, and gets 30% of pairs the wrong way round.</p>
+        </div>
+        <p>Many published injury models report AUCs in the 0.6–0.8 range on their own data. That can be useful for ranking a squad, but it is a long way from a confident individual prediction. AUC also says nothing about whether the percentages themselves are right. That is calibration, below.</p>
         <h3>2. Calibration: are the percentages honest?</h3>
         <p>Calibration asks whether predicted risks match what actually happens. If a model labels 100 athletes as "30% risk", about 30 of them should get injured. A model can discriminate reasonably well and still be badly calibrated, systematically over- or under-estimating risk. The 2026 scoping review found calibration was rarely reported in sports medicine AI studies, which means many of the percentages on dashboards have never been checked.</p>
         <figure class="dg img-fig">
