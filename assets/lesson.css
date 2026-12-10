@@ -100,6 +100,17 @@ p.callout-ref{ margin:-8px 0 28px; }
 .refs ol{ padding-left:22px; }
 .refs li{ margin-bottom:8px; max-width:none; }
 
+/* ---------- image placeholders (replace with a real <figure><img> when the image is ready) ---------- */
+.img-todo{ margin:28px 0; border:2px dashed var(--terracotta); border-radius:12px; background:#fdf6f2; padding:18px 20px; display:grid; grid-template-columns:56px 1fr; gap:16px; align-items:start; }
+.img-todo .ph{ width:56px; height:56px; border-radius:10px; background:#fff; border:1px solid var(--cream-dk); display:flex; align-items:center; justify-content:center; color:var(--terracotta-dk); }
+.img-todo .lbl{ font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--terracotta-dk); display:block; margin-bottom:4px; }
+.img-todo .ttl{ font-family:'Fraunces',serif; font-weight:600; color:var(--navy); font-size:1rem; margin-bottom:6px; }
+.img-todo p{ font-size:.88rem; margin:0 0 6px; max-width:none; }
+.img-todo .meta{ font-size:.8rem; color:var(--ink-soft); }
+.img-todo code{ font-size:.8rem; background:#fff; border:1px solid var(--cream-dk); border-radius:4px; padding:1px 5px; }
+@media (max-width:520px){ .img-todo{ grid-template-columns:1fr; } }
+@media print{ .img-todo{ display:none; } }
+
 /* ---------- interactive activity ---------- */
 .activity{ background:#fff; border:2px solid var(--teal); border-radius:14px; padding:26px 28px; margin:32px 0; }
 .activity-label{ display:inline-flex; align-items:center; gap:8px; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--teal); padding:5px 10px; border-radius:6px; margin-bottom:14px; }

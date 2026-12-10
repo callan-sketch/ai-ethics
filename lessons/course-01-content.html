@@ -76,6 +76,16 @@
           <p>The union has just signed up for a commercial athlete-monitoring platform. Its dashboard now shows Thabo in red: <strong>"Re-injury risk: HIGH (31%). Recommend modified training."</strong> The head coach has seen the dashboard and asks you for a yes or no by tomorrow.</p>
           <p>We'll come back to Thabo throughout the guide, and you'll make the call yourself in the activity.</p>
         </div>
+        <figure class="img-todo">
+          <div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4 17L9.5 12.5L13 15.5L16 13L20 16.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div>
+            <span class="lbl">Image to add</span>
+            <div class="ttl">Thabo's dashboard (mock-up)</div>
+            <p>A made-up athlete-monitoring dashboard showing Thabo in red with "Re-injury risk: HIGH (31%)". Build it as an original mock-up with no real vendor branding.</p>
+            <p class="meta">Suggested file: <code>Assets/Images/c1-risk-dashboard-mockup.png</code> · Source: create our own mock-up (I can build this)</p>
+          </div>
+        </figure>
+
 
         <h2 id="s1-2">1.2 Where AI is already used in sport</h2>
         <p>AI is already used in sport in many different ways. The easiest way to make sense of them is to group them by the job the tool does. Below we look at four groups: tools that help officials and analysts, tools that keep athletes safe in real time, tools that protect clean sport, and tools that support clinical care.</p>
@@ -83,6 +93,16 @@
         <p>Semi-automated offside systems, ball- and player-tracking and automated video tagging are now routine at elite level. They are mostly about the game rather than the athlete's health, but they generate huge amounts of movement data that can be repurposed for load and injury analysis. That repurposing raises its own questions about consent and ownership, which Course 2 covers.</p>
         <h3>Athlete safety in real time</h3>
         <p>The clearest example is <strong>instrumented mouthguards (iMGs)</strong> in rugby. World Rugby integrated in-game alerts from smart mouthguards into its Head Injury Assessment from January 2024, after debuting the technology in the WXV women's competition. The mouthguards send alerts of high head-acceleration events to the independent match-day doctor. This allows players who have had a significant impact, but show no symptoms and weren't caught on camera, to be taken off and assessed. Elite players must wear them to be eligible for the in-game HIA1 test.</p>
+        <figure class="img-todo">
+          <div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4 17L9.5 12.5L13 15.5L16 13L20 16.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div>
+            <span class="lbl">Image to add</span>
+            <div class="ttl">An instrumented mouthguard</div>
+            <p>Close-up of a rugby instrumented mouthguard (iMG), ideally next to a match-day screen showing a head-acceleration alert. Shows learners that the sensor informs a doctor rather than diagnosing.</p>
+            <p class="meta">Suggested file: <code>Assets/Images/c1-instrumented-mouthguard.jpg</code> · Source: manufacturer or World Rugby media library (ask permission), or your own photo of a mouthguard</p>
+          </div>
+        </figure>
+
         <p>The process has already been refined in practice. World Rugby made interim changes on the advice of its Concussion Working Group, after consulting doctors, players and coaches. A player who triggers an alert now gets an immediate on-field doctor's check. They leave for an HIA only if the doctor has concerns, but still complete the full HIA process afterwards. The match-day doctor also keeps the power to remove any player for assessment regardless of what the mouthguard says.</p>
         <p class="callout-ref">Sources: World Rugby. World Rugby integrates smart mouthguard technology to the Head Injury Assessment as part of new phase of global player welfare measures; World Rugby. Instrumented Mouthguard (iMG) update.</p>
         <div class="callout">
@@ -138,6 +158,16 @@
         <p>Discrimination is the model's ability to rank people who go on to be injured above those who don't. It is usually reported as the <strong>area under the ROC curve (AUC)</strong>, or c-statistic. An AUC of 0.5 is a coin toss; 1.0 is perfect. Many published injury models report AUCs in the 0.6–0.8 range on their own data. That can be useful for ranking a squad, but it is a long way from a confident individual prediction.</p>
         <h3>2. Calibration: are the percentages honest?</h3>
         <p>Calibration asks whether predicted risks match what actually happens. If a model labels 100 athletes as "30% risk", about 30 of them should get injured. A model can discriminate reasonably well and still be badly calibrated, systematically over- or under-estimating risk. The 2026 scoping review found calibration was rarely reported in sports medicine AI studies, which means many of the percentages on dashboards have never been checked.</p>
+        <figure class="img-todo">
+          <div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M4 17L9.5 12.5L13 15.5L16 13L20 16.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div>
+            <span class="lbl">Image to add</span>
+            <div class="ttl">Good versus poor calibration</div>
+            <p>A simple calibration plot: predicted risk on one axis, observed injury rate on the other. One line close to the diagonal (well calibrated) and one that over-predicts.</p>
+            <p class="meta">Suggested file: <code>Assets/Images/c1-calibration-plot.svg</code> · Source: original diagram with illustrative numbers (I can build this)</p>
+          </div>
+        </figure>
+
         <h3>3. Base rates: how common is the outcome?</h3>
         <p>How useful a "high-risk" flag is depends heavily on how common the outcome is in the group being tested. When an outcome is uncommon, even a fairly accurate model produces many false alarms. This is the same logic as screening tests, and it applies to every alert-based AI tool.</p>
         <figure class="dg">
