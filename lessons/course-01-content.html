@@ -155,6 +155,10 @@
           </ul>
           <p>So an AUC of 0.5 is a coin toss, and 1.0 means the model always ranks the injured athlete higher. An AUC of 0.7 means it ranks such a pair correctly 70% of the time, and gets 30% of pairs the wrong way round.</p>
         </div>
+        <figure class="dg img-fig">
+          <a href="../Assets/Images/c1-roc-curve.svg" target="_blank" rel="noopener" title="Open full size"><img src="../Assets/Images/c1-roc-curve.svg" alt="ROC curve chart: sensitivity against false-alarm rate for a stronger model (AUC about 0.83) and a weaker model (AUC about 0.65), with the coin-toss diagonal, the area under the stronger curve shaded, and one cut-off marked at 70 percent of injuries caught with 20 percent false alarms" width="740" height="530" loading="lazy"></a>
+        </figure>
+        <p class="dg-caption">Reading an ROC curve. The marked point is the cut-off used in the worked example below: 70% of injuries caught, with 20% of uninjured athletes flagged. Model B's AUC of 0.65 is typical of many published injury models.</p>
         <p>Many published injury models report AUCs in the 0.6–0.8 range on their own data. That can be useful for ranking a squad, but it is a long way from a confident individual prediction. AUC also says nothing about whether the percentages themselves are right. That is calibration, below.</p>
         <h3>2. Calibration: are the percentages honest?</h3>
         <p>Calibration asks whether predicted risks match what actually happens. If a model labels 100 athletes as "30% risk", about 30 of them should get injured. A model can discriminate reasonably well and still be badly calibrated, systematically over- or under-estimating risk. The 2026 scoping review found calibration was rarely reported in sports medicine AI studies, which means many of the percentages on dashboards have never been checked.</p>
