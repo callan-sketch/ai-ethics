@@ -100,6 +100,10 @@ p.callout-ref{ margin:-8px 0 28px; }
 .refs ol{ padding-left:22px; }
 .refs li{ margin-bottom:8px; max-width:none; }
 
+/* ---------- images ---------- */
+.img-fig{ padding:12px; }
+.img-fig img{ display:block; width:100%; height:auto; border-radius:8px; }
+
 /* ---------- image placeholders (replace with a real <figure><img> when the image is ready) ---------- */
 .img-todo{ margin:28px 0; border:2px dashed var(--terracotta); border-radius:12px; background:#fdf6f2; padding:18px 20px; display:grid; grid-template-columns:56px 1fr; gap:16px; align-items:start; }
 .img-todo .ph{ width:56px; height:56px; border-radius:10px; background:#fff; border:1px solid var(--cream-dk); display:flex; align-items:center; justify-content:center; color:var(--terracotta-dk); }
@@ -182,4 +186,10 @@ p.callout-ref{ margin:-8px 0 28px; }
 @media print{
   header, .progress-track, .toc-col, .quiz-cta-box, .next-module, .loading-screen{ display:none !important; }
   .page{ display:block !important; } body{ background:#fff; }
+}
+
+/* tap-to-enlarge hint for images on small screens */
+.img-fig a{ display:block; text-decoration:none; }
+@media (max-width:700px){
+  .img-fig a::after{ content:"Tap to enlarge"; display:block; text-align:center; font-size:.75rem; font-weight:600; color:var(--teal-dk); margin-top:8px; }
 }
