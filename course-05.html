@@ -30,6 +30,8 @@
   .extras{ display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 20px; }
   .extra{ display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--cream-dk); border-radius:12px; padding:14px 18px; flex:1; min-width:220px; }
   .extra.disabled{ opacity:.55; }
+  a.extra{ text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease; }
+  a.extra:hover{ border-color:var(--teal); transform:translateY(-1px); }
   .extra .icon{ width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(27,42,58,.08); color:var(--navy); flex-shrink:0; }
   .extra .icon.teal{ background:rgba(58,138,140,.14); color:var(--teal-dk); }
   .extra strong{ display:block; color:var(--navy); font-size:.92rem; }

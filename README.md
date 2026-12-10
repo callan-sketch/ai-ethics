@@ -20,7 +20,8 @@ is bought, completed and certified separately, with no prerequisites.
 index.html            Series landing page (course cards built from assets/courses.js)
 login.html            Sign up / log in / pay. ?course=<courseId> pre-selects the course;
                       the student can switch course on the payment step.
-dashboard.html        "My courses" + "More courses in the series"; series-certificate banner
+dashboard.html        "My courses" + "More courses in the series"
+course_N_quiz.html    End-of-course quiz + evaluation (built for Course 1 so far)
 course-0N.html        Course hub: primer → guide → activity → quiz (one per course)
 lessons/primer.html   Shared 15-min primer (opens for anyone who has paid for any course)
 lessons/course-0N-content.html   Written guide + interactive activity for course N
@@ -60,14 +61,24 @@ to change shape. Internally each course is a **one-module course**:
    `firebase deploy --only functions`. Checkout already uses the corelearning.co.za/pay.html hand-off.
 3. **Signups web app:** add the five courseIds to `COURSES` + `welcomeEmail_` branches; redeploy as a
    new version of the same deployment.
-4. **Quizzes:** write 25 questions per course once the guides are signed off (review file first), build
-   `course_N_quiz.html` from the running_gait final-module quiz, one Quiz Responses sheet + Apps Script.
-   Then switch the "Quiz opens soon" buttons on (hub pages and the end of each guide).
+4. **Quizzes:** one stand-alone quiz per course (25 questions: 3–5 from the primer, the rest from the
+   guide; each course uses different primer questions). No series certificate: each course certifies on its own.
+   - **Course 1 built:** `course_1_quiz.html`, linked from `course-01.html` and the end of the guide.
+     Responses sheet "AI Ethics – Course 1 – Quiz Responses" (tab "Course 1 Quiz", answer-key row 2,
+     right/wrong formatting). Grading script: copy the running gait Quiz Responses script into it, change
+     the settings (COURSE_ID `aiuncertainty`, TOTAL_MODULES_IN_COURSE 1, QUIZ_CONFIGS tab "Course 1 Quiz"),
+     switch the certificate step off until certificates exist, deploy, then paste the /exec URL into
+     `QUIZ_ENDPOINT_URL` in `course_1_quiz.html`. Until then the page shows "Quiz opening soon".
+   - The answer key and review file are kept out of this public repo.
+   - Primer topics used so far: Course 1 = P.2 deep learning, P.2 risks of predictive AI, P.3 the "decides"
+     level, P.5 humans remain accountable. Courses 2–5 should use other primer topics.
 5. **Student Tracker:** SIGNUP_TABS, QUIZ_SOURCES, EXCLUDE_TABS (Course Evaluation), COURSE_COLOURS,
    CEU_COURSES for each courseId.
-6. **Series certificate:** the dashboard shows a banner after any 3 courses or all of courses 1–4; the
-   certificate itself and any bundle pricing still need building.
-7. **PDFs + podcasts:** build PDFs from the lesson HTML; add Spotify links. Buttons are disabled for now.
+6. **Certificates:** one per course, issued by that course's quiz script on a pass. Not built yet.
+7. **PDFs + podcasts:** Course 1 PDF built (`lessons/Course_1_Promise_Limits_and_Clinical_Uncertainty.pdf`,
+   15 pages) with the workspace script build_pdf.py (Playwright print, Fraunces + Inter bundled, activity replaced
+   by a note). Rebuild it whenever the guide changes and update the page count on the course page.
+   Courses 2–5 PDFs and all podcasts still to do.
 8. **Hub card** on hub.corelearning.co.za; DNS for the subdomain at GoDaddy.
 9. **Switch off development mode:** `DEV_ALLOWED = false` in `assets/devmode.js`.
 10. **CEU hours:** current content is roughly 30 min reading + 30 min activity + 30 min required reading

@@ -30,6 +30,8 @@
   .extras{ display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 20px; }
   .extra{ display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--cream-dk); border-radius:12px; padding:14px 18px; flex:1; min-width:220px; }
   .extra.disabled{ opacity:.55; }
+  a.extra{ text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease; }
+  a.extra:hover{ border-color:var(--teal); transform:translateY(-1px); }
   .extra .icon{ width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(27,42,58,.08); color:var(--navy); flex-shrink:0; }
   .extra .icon.teal{ background:rgba(58,138,140,.14); color:var(--teal-dk); }
   .extra strong{ display:block; color:var(--navy); font-size:.92rem; }
@@ -120,10 +122,10 @@
       </div>
 
       <div class="extras">
-        <div class="extra disabled">
+        <a class="extra" href="lessons/Course_1_Promise_Limits_and_Clinical_Uncertainty.pdf" target="_blank" rel="noopener">
           <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><strong>Download PDF</strong><span>Coming soon</span></div>
-        </div>
+          <div><strong>Download PDF</strong><span>15 pages · A4</span></div>
+        </a>
         <div class="extra disabled">
           <span class="icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5V14.5L14.5 12L10 9.5Z" fill="currentColor"/></svg></span>
           <div><strong>Listen to the podcast</strong><span>Coming soon</span></div>
@@ -135,8 +137,7 @@
           <div class="t">End-of-course quiz &amp; evaluation</div>
           <div class="s">Case-based questions · 80% pass mark · retries allowed · certificate emailed on passing</div>
         </div>
-        <!-- Quiz page course_1_quiz.html is built once the guide is signed off (core-learning-quiz-system). -->
-        <a class="btn-primary is-disabled" href="course_1_quiz.html" aria-disabled="true">Quiz opens soon</a>
+        <a class="btn-primary" href="course_1_quiz.html">Start the quiz</a>
       </div>
     </div>
   </section>

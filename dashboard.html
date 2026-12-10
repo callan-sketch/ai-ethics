@@ -43,10 +43,6 @@
     .row-action{ grid-column:1/3; justify-self:start; }
   }
 
-  .cert-banner{ background:var(--navy); border-radius:16px; padding:30px 34px; display:none; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; margin-bottom:30px; }
-  .cert-banner.show{ display:flex; }
-  .cert-banner h2{ color:#fff; font-size:1.2rem; margin-bottom:6px; }
-  .cert-banner p{ color:var(--cream); opacity:.75; font-size:.9rem; }
 
   .primer-card{ background:#fff; border:1px dashed var(--teal); border-radius:14px; padding:18px 22px; display:none; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
   .primer-card.show{ display:flex; }
@@ -101,13 +97,6 @@
 
   <section class="modules-wrap">
     <div class="wrap">
-      <div class="cert-banner" id="seriesBanner">
-        <div>
-          <h2>🎉 Series certificate unlocked</h2>
-          <p>You've completed enough courses for the AI Ethics in Sports Medicine Certificate. We'll email it to you.</p>
-        </div>
-      </div>
-
       <div class="primer-card" id="primerCard">
         <p><strong>Shared primer:</strong> the 15-minute introduction that opens every course. Read it once; it counts towards each course.</p>
         <a class="btn-secondary" href="lessons/primer.html">Open the primer</a>
@@ -186,11 +175,6 @@ function render(profile){
   document.getElementById('progressRing').style.strokeDashoffset = total ? 150.8 - (done / total) * 150.8 : 150.8;
   document.getElementById('progressHeadline').textContent =
     total === 0 ? 'No courses yet' : done === total ? 'All caught up' : `${done} of ${total} done`;
-
-  // Series certificate: any 3 courses, or all four core courses (1–4).
-  const completeIds = mine.filter(m => m.state === 'complete').map(m => m.c.n);
-  const coreDone = [1,2,3,4].every(n => completeIds.includes(n));
-  if (completeIds.length >= 3 || coreDone) document.getElementById('seriesBanner').classList.add('show');
 
   document.getElementById('primerCard').classList.toggle('show', total > 0);
   document.getElementById('emptyNote').classList.toggle('show', total === 0);
