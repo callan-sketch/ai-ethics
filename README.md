@@ -63,12 +63,13 @@ to change shape. Internally each course is a **one-module course**:
    new version of the same deployment.
 4. **Quizzes:** one stand-alone quiz per course (25 questions: 3–5 from the primer, the rest from the
    guide; each course uses different primer questions). No series certificate: each course certifies on its own.
-   - **Course 1 built:** `course_1_quiz.html`, linked from `course-01.html` and the end of the guide.
+   - **Course 1 live:** `course_1_quiz.html`, linked from `course-01.html` and the end of the guide.
      Responses sheet "AI Ethics – Course 1 – Quiz Responses" (tab "Course 1 Quiz", answer-key row 2,
-     right/wrong formatting). Grading script: copy the running gait Quiz Responses script into it, change
-     the settings (COURSE_ID `aiuncertainty`, TOTAL_MODULES_IN_COURSE 1, QUIZ_CONFIGS tab "Course 1 Quiz"),
-     switch the certificate step off until certificates exist, deploy, then paste the /exec URL into
-     `QUIZ_ENDPOINT_URL` in `course_1_quiz.html`. Until then the page shows "Quiz opening soon".
+     right/wrong formatting). Bound Apps Script "AI Ethics Course 1 – Quiz grading" (a copy of the running
+     gait script set up for `aiuncertainty`, 1 module) is deployed as a web app; its /exec URL is in
+     `QUIZ_ENDPOINT_URL`. Certificates use "Certificate Template - Ai in Sports Med 1" and save to
+     "Certificates – AI Ethics Course 1". When the answer key changes, update the quiz page, the script's
+     QUIZ_CONFIGS (then Deploy → Manage deployments → Edit → New version) and row 2 of the sheet together.
    - The answer key and review file are kept out of this public repo.
    - Primer topics used so far: Course 1 = P.2 deep learning, P.2 risks of predictive AI, P.3 the "decides"
      level, P.5 humans remain accountable. Courses 2–5 should use other primer topics.
