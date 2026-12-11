@@ -70,10 +70,12 @@
           <li>recognise common ways AI fails in practice, including automation bias; and</li>
           <li>use a structured approach to integrate an AI output into a return-to-play decision.</li>
         </ul>
+        <p>If terms like machine learning, deep learning or generative AI are new to you, primer section P.2 explains how they fit together.</p>
         <div class="callout case">
           <span class="callout-label">The case: Thabo</span>
           <p>Thabo is a 23-year-old flank in a provincial rugby squad. He is six weeks into rehabilitation after a grade 2 hamstring strain, and the squad has a semi-final in nine days. He has met your return-to-run and strength criteria, feels confident and wants to play.</p>
           <p>The union has just signed up for a commercial athlete-monitoring platform. Its dashboard now shows Thabo in red: <strong>"Re-injury risk: HIGH (31%). Recommend modified training."</strong> The head coach has seen the dashboard and asks you for a yes or no by tomorrow.</p>
+          <p>What do you do? Trust the score and hold him back, set it aside because your assessment says he's ready, or first find out what the number actually means?</p>
           <p>We'll come back to Thabo throughout the guide, and you'll make the call yourself in the activity.</p>
         </div>
         <figure class="dg img-fig">
@@ -84,6 +86,7 @@
 
         <h2 id="s1-2">1.2 Where AI is already used in sport</h2>
         <p>AI is already used in sport in many different ways. The easiest way to make sense of them is to group them by the job the tool does. Below we look at four groups: tools that help officials and analysts, tools that keep athletes safe in real time, tools that protect clean sport, and tools that support clinical care.</p>
+        <p>Not every device that collects data or sends an alert is AI. GPS units, heart-rate monitors and many sensors work on fixed rules and thresholds. Some of them appear below because they feed the same kind of clinical decision as AI tools do, and the same lessons apply.</p>
         <h3>Officiating and performance analysis</h3>
         <p>Semi-automated offside systems, ball- and player-tracking and automated video tagging are now routine at elite level. They are mostly about the game rather than the athlete's health, but they generate huge amounts of movement data that can be repurposed for load and injury analysis. That repurposing raises its own questions about consent and ownership, which Course 2 covers.</p>
         <h3>Athlete safety in real time</h3>
@@ -91,20 +94,23 @@
         <figure class="dg img-fig">
           <a href="../Assets/Images/c1-world-rugby-imouthguard.jpg" target="_blank" rel="noopener" title="Open full size"><img src="../Assets/Images/c1-world-rugby-imouthguard.jpg" alt="A clear instrumented mouthguard branded Prevent and OPRO, with a small sensor circuit board built into the side of the guard" width="1000" height="628" loading="lazy"></a>
         </figure>
-        <p class="dg-caption">The Intelligent Mouthguard system World Rugby adopted for professional players from January 2024. Sensors in the guard record each head impact and send the data by Bluetooth, and clinicians use it to identify players who may need a concussion assessment. Image: Cleveland Clinic Newsroom, 30 October 2023.</p>
+        <p class="dg-caption">The Intelligent Mouthguard system World Rugby adopted for professional players from January 2024. Sensors in the guard detect head-acceleration events above a set threshold and send the data by Bluetooth. An alert tells the doctor a player may need assessing; it does not diagnose concussion. Image: Cleveland Clinic Newsroom, 30 October 2023.</p>
 
         <p>The process has already been refined in practice. World Rugby made interim changes on the advice of its Concussion Working Group, after consulting doctors, players and coaches. A player who triggers an alert now gets an immediate on-field doctor's check. They leave for an HIA only if the doctor has concerns, but still complete the full HIA process afterwards. The match-day doctor also keeps the power to remove any player for assessment regardless of what the mouthguard says.</p>
         <p class="callout-ref">Sources: World Rugby. World Rugby integrates smart mouthguard technology to the Head Injury Assessment as part of new phase of global player welfare measures; World Rugby. Instrumented Mouthguard (iMG) update.</p>
         <div class="callout">
           <span class="callout-label">Why iMGs are a good model</span>
           <p>Notice the design. The sensor <strong>informs</strong> and prompts a human assessment; it does not diagnose concussion or decide who plays. The doctor's judgement is explicitly protected, and the protocol was adjusted once real-world use showed problems. That is decision support done well, and it is a useful benchmark for any tool you are asked to adopt.</p>
+          <p>Strictly, the mouthguard is mainly a sensor system that alerts when head acceleration crosses a threshold, rather than AI interpreting the data. It is here because it is the clearest example in sport of an automated alert feeding a clinical decision.</p>
         </div>
         <p>Other real-time safety uses include monitoring athletes' physiological data to identify heat-illness risk at events held in hot conditions. The IOC consensus statement on sport events in the heat sets out recommendations for event organisers, athletes and medical teams. Biometric monitoring is one of several tools now being explored to support it.</p>
         <p class="callout-ref">Source: Racinais S, Hosokawa Y, Akama T, et al. IOC consensus statement on recommendations and regulations for sport events in the heat. Br J Sports Med. 2023;57:8–25.</p>
         <h3>Clean sport</h3>
-        <p>Anti-doping programmes are moving from single-test detection towards longitudinal pattern recognition. The Athlete Biological Passport already tracks blood variables over time, and machine learning is being explored to spot suspicious patterns and to help decide which athletes to test out of competition. These are high-stakes uses, because a false positive can end a career, so the questions about transparency and appeal in Course 4 apply with particular force.</p>
+        <p>Anti-doping programmes are moving from single-test detection towards longitudinal pattern recognition. The Athlete Biological Passport already tracks blood variables over time, and machine learning is being explored to spot suspicious patterns and to help decide which athletes to test out of competition. These are high-stakes uses, because a false positive can end a career, so the questions about bias, fairness and the cost of a wrong flag in Course 2 apply with particular force.</p>
         <h3>Clinical care</h3>
         <p>Inside the clinic, AI appears in musculoskeletal imaging (automated detection and measurement), surgical navigation, injury-risk prediction, rehabilitation monitoring with wearables and computer vision, and documentation through AI scribes. Generative AI is increasingly used for patient letters, exercise handouts and literature searches.</p>
+        <p>In everyday private practice, the AI you are most likely to meet is an AI scribe drafting your clinical notes, or a generative AI tool drafting a home-exercise handout. Both can save time, but you still check every note and every instruction, because generative tools can produce confident, plausible errors (primer P.2). Course 4 covers both in detail.</p>
+        <p>These uses are at very different stages. Some are in routine use; others are still research. Being on the market is not the same as being validated, or shown to improve outcomes.</p>
 
         <h2 id="s1-3">1.3 How mature is the evidence?</h2>
         <p>The honest answer is: much less mature than the marketing suggests, with a few notable exceptions.</p>
@@ -112,9 +118,10 @@
         <p class="callout-ref">Source: Lindskog J, Heder Ternell K, Yu Y, Lindman I, Samuelsson K, Hamrin Senorski E. Artificial intelligence and machine learning in sports medicine: mapping clinical tasks and assessing clinical maturity – a scoping review. BMC Med Inform Decis Mak. 2026;26:212.</p>
         <p>Palermi and colleagues reached a similar conclusion in their 2026 narrative review. In musculoskeletal imaging, some AI algorithms now perform close to expert readers on selected tasks, but that performance is task-specific and context-dependent. Across domains, they emphasise the need for external validation before tools are trusted clinically.</p>
         <p class="callout-ref">Source: Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</p>
+        <p>It helps to know what stages of testing a tool has been through. These are steps along a path rather than a rigid hierarchy, and each one tells you more about whether the tool will work outside the place it was built.</p>
         <div class="table-wrap">
           <table>
-            <tr><th style="width:34%">Level of evidence</th><th>What it tells you</th><th style="width:30%">Typical example</th></tr>
+            <tr><th style="width:34%">Stage of testing</th><th>What it tells you</th><th style="width:30%">Typical example</th></tr>
             <tr><td><strong>Internal validation</strong> (performance on held-back data from the same source)</td><td>The model learned something from that dataset. Says little about your athletes.</td><td>Most published injury-prediction models</td></tr>
             <tr><td><strong>External validation</strong> (tested on a different population or setting)</td><td>Whether performance survives a change of setting. Often drops.</td><td>Uncommon in sport</td></tr>
             <tr><td><strong>Prospective / workflow study</strong></td><td>Whether it works in real time, with real users and real data quality.</td><td>Rare in sport</td></tr>
@@ -123,7 +130,7 @@
         </div>
         <div class="callout warn">
           <span class="callout-label">Clinical takeaway</span>
-          <p>When a vendor quotes impressive accuracy, ask <strong>where</strong> it was measured, <strong>on whom</strong> and <strong>against what</strong>. A model that has only been validated internally, on a different sport, sex, age group or level of competition, has not yet been shown to work for your athletes.</p>
+          <p>When a vendor quotes impressive accuracy, ask <strong>where</strong> it was measured, <strong>on whom</strong>, <strong>against what</strong>, and whether using it has been shown to <strong>improve outcomes</strong> rather than just predict well. A model that has only been validated internally, on a different sport, sex, age group or level of competition, has not yet been shown to work for your athletes.</p>
         </div>
 
         <h2 id="s1-4">1.4 AI redistributes uncertainty</h2>
@@ -153,7 +160,7 @@
             <li><strong>AUC</strong> (area under the curve). The area under the ROC curve, summarised as one number between 0.5 and 1. The bigger the area, the better the model separates athletes who get injured from those who don't, across all cut-offs.</li>
             <li><strong>C-statistic</strong> (concordance statistic). For a yes/no outcome like injury, this is the same number as the AUC, with a practical meaning: pick one athlete who was injured and one who wasn't. The c-statistic is the chance that the model gave the injured athlete the higher risk score.</li>
           </ul>
-          <p>So an AUC of 0.5 is a coin toss, and 1.0 means the model always ranks the injured athlete higher. An AUC of 0.7 means it ranks such a pair correctly 70% of the time, and gets 30% of pairs the wrong way round.</p>
+          <p>So an AUC of 0.5 is a coin toss, and 1.0 means the model always ranks the injured athlete higher. An AUC of 0.7 means it ranks such a pair correctly 70% of the time, and gets 30% of pairs the wrong way round. It does <strong>not</strong> mean the model is 70% accurate, or that any athlete has a 70% chance of injury.</p>
         </div>
         <figure class="dg img-fig">
           <a href="../Assets/Images/c1-roc-curve.svg" target="_blank" rel="noopener" title="Open full size"><img src="../Assets/Images/c1-roc-curve.svg" alt="ROC curve chart: sensitivity against false-alarm rate for a stronger model (AUC about 0.83) and a weaker model (AUC about 0.65), with the coin-toss diagonal, the area under the stronger curve shaded, and one cut-off marked at 70 percent of injuries caught with 20 percent false alarms" width="740" height="530" loading="lazy"></a>
@@ -177,18 +184,19 @@
             <div class="cmp-card is-warn"><h4>Of the 85 who won't</h4><div class="cmp-body"><p><strong>17 flagged</strong> (false positives)</p><p>68 correctly cleared</p></div></div>
           </div>
           <p style="margin-top:12px;">So about 27–28 players are flagged, and only <strong>around 38%</strong> of them will actually re-injure. Most red flags are false alarms, and some players who will re-injure are shown as green.</p>
+          <p style="margin-top:8px;">That 38% is the <strong>positive predictive value (PPV)</strong>: the share of flagged athletes who actually go on to have the outcome. It depends on the base rate. If re-injury were rarer in this group, the PPV would fall further, even with the same sensitivity and specificity.</p>
         </figure>
         <p class="dg-caption">These are invented figures to show the arithmetic, not data about any real product. You can change them yourself in the activity.</p>
         <h3>4. External validity: was it built for athletes like yours?</h3>
         <p>A model trained on one population can perform very differently in another. Differences in sport, sex, age, competition level, training culture, data-collection methods and even how "injury" is defined can all degrade performance. This is why external validation matters so much (section 1.3), and why Palermi and colleagues highlight generalisability as a key risk.</p>
         <div class="callout case">
           <span class="callout-label">Back to Thabo</span>
-          <p>The dashboard says 31%. Before acting on it you would want to know the model's time window, its AUC and calibration on an external dataset, whether it was trained on rugby players, and how common hamstring re-injury is in the population it was built on. If the vendor can't answer, the number is a prompt for a conversation, not evidence.</p>
+          <p>The dashboard says 31%. Before acting on it you would want to know the model's time window, its AUC and calibration on an external dataset, whether it was trained on rugby players, how common hamstring re-injury is in the population it was built on, and whether Thabo's own data this week are complete. If the vendor can't answer, the number is a prompt for a conversation, not evidence.</p>
         </div>
 
         <h2 id="s1-6">1.6 When AI gets it wrong, and when it gets it right</h2>
         <h3>A cautionary tale: the Epic Sepsis Model</h3>
-        <p>The Epic Sepsis Model is a proprietary prediction tool built into an electronic health record used by hundreds of US hospitals. In 2021, Wong and colleagues published an external validation in <em>JAMA Internal Medicine</em> and found it had poor discrimination and calibration. Its AUC was around 0.63, compared with the 0.76–0.83 reported by the developer. It failed to identify 67% of patients with sepsis, while generating alerts on about 18% of all hospitalised patients, creating a heavy burden of alert fatigue.</p>
+        <p>The Epic Sepsis Model is a proprietary prediction tool built into an electronic health record used by hundreds of US hospitals. In 2021, Wong and colleagues published an external validation in <em>JAMA Internal Medicine</em>, using records from Michigan Medicine, and found it had poor discrimination and calibration there. Its AUC was around 0.63, compared with the 0.76–0.83 reported by the developer. It failed to identify 67% of patients with sepsis, while generating alerts on about 18% of all hospitalised patients, creating a heavy burden of alert fatigue. These figures come from one health system, not every hospital using the tool, but they were far from what the developer reported.</p>
         <p>Part of the explanation was how the model was built. The researchers explained that it had been developed to predict sepsis as it was recognised by clinicians at the time, yet clinicians miss sepsis. A model trained on what clinicians already noticed partly learned to notice what clinicians noticed.</p>
         <p class="callout-ref">Sources: Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Intern Med. 2021;181(8):1065–1070; Michigan Medicine. Popular sepsis prediction tool less accurate than claimed. 2021.</p>
         <div class="callout warn">
@@ -201,8 +209,8 @@
           </ul>
         </div>
         <h3>What good evidence looks like: the MASAI trial</h3>
-        <p>For contrast, the Mammography Screening with Artificial Intelligence (MASAI) trial in Sweden randomised women in a national screening programme to AI-supported screening or standard double reading by radiologists. The planned interim safety analysis, published in <em>The Lancet Oncology</em> in 2023, found AI-supported screening was safe, with a similar cancer detection rate and a 44% reduction in radiologists' screen-reading workload. Later analyses reported a 29% increase in cancer detection without more false positives, and a 12% reduction in interval cancers, the cancers diagnosed between screening rounds and a key test of whether screening works.</p>
-        <p class="callout-ref">Sources: Lång K, Josefsson V, Larsson A-M, et al. Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial (MASAI): a clinical safety analysis of a randomised, controlled, non-inferiority, single-blinded, screening accuracy study. Lancet Oncol. 2023;24(8):936–944; Screening performance and characteristics of breast cancer detected in the MASAI trial. Lancet Digit Health. 2025;7(3):e175–e183; EurekAlert! news release on the MASAI full results.</p>
+        <p>For contrast, the Mammography Screening with Artificial Intelligence (MASAI) trial in Sweden randomised women in a national screening programme to AI-supported screening or standard double reading by radiologists. The planned interim safety analysis, published in <em>The Lancet Oncology</em> in 2023, found AI-supported screening was safe, with a similar cancer detection rate and a 44% reduction in radiologists' screen-reading workload. A later analysis of more than 105,000 women, in <em>The Lancet Digital Health</em> (2025), reported a 29% increase in cancer detection without more false positives. The final analysis, in <em>The Lancet</em> (2026), looked at interval cancers: cancers diagnosed between screening rounds, a key test of whether screening works. There were 12% fewer with AI support (82 compared with 93). That met the trial's test of being no worse than standard double reading (non-inferiority), but the difference was too small to prove that AI reduces interval cancers.</p>
+        <p class="callout-ref">Sources: Lång K, Josefsson V, Larsson A-M, et al. Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial (MASAI): a clinical safety analysis of a randomised, controlled, non-inferiority, single-blinded, screening accuracy study. Lancet Oncol. 2023;24(8):936–944; Hernström V, Josefsson V, Sartor H, et al. Screening performance and characteristics of breast cancer detected in the Mammography Screening with Artificial Intelligence trial (MASAI). Lancet Digit Health. 2025;7(3):e175–e183; Gommers J, Hernström V, Josefsson V, et al. Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study. Lancet. 2026;407(10527):505–514.</p>
         <p>Even here, the evidence comes with limits. It is one country, one screening programme and one AI system, and race and ethnicity were not recorded. Lower-resource settings may not be able to implement the same approach. That is the standard to hold sports AI to: randomised, prospective, outcome-focused, honest about its limits, and with the AI supporting rather than replacing the clinician.</p>
 
         <h2 id="s1-7">1.7 Explainability and the black box</h2>
@@ -326,8 +334,9 @@
           <h3>References</h3>
           <ol>
             <li>Cleveland Clinic Newsroom. High-tech "Intelligent Mouthguard" system selected for global adoption by World Rugby. 30 October 2023. newsroom.clevelandclinic.org.</li>
+            <li>Gommers J, Hernström V, Josefsson V, et al. Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study. Lancet. 2026;407(10527):505–514.</li>
+            <li>Hernström V, Josefsson V, Sartor H, et al. Screening performance and characteristics of breast cancer detected in the Mammography Screening with Artificial Intelligence trial (MASAI). Lancet Digit Health. 2025;7(3):e175–e183.</li>
             <li>Lång K, Josefsson V, Larsson A-M, et al. Artificial intelligence-supported screen reading versus standard double reading in the MASAI trial: a clinical safety analysis. Lancet Oncol. 2023;24(8):936–944.</li>
-            <li>MASAI trial investigators. Screening performance and characteristics of breast cancer detected in the Mammography Screening with Artificial Intelligence trial (MASAI). Lancet Digit Health. 2025;7(3):e175–e183.</li>
             <li>Lindskog J, Heder Ternell K, Yu Y, Lindman I, Samuelsson K, Hamrin Senorski E. Artificial intelligence and machine learning in sports medicine: mapping clinical tasks and assessing clinical maturity – a scoping review. BMC Med Inform Decis Mak. 2026;26:212.</li>
             <li>Longo L, Brcic M, Cabitza F, et al. Explainable Artificial Intelligence (XAI) 2.0: a manifesto of open challenges and interdisciplinary research directions. Inf Fusion. 2024;106:102301.</li>
             <li>Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</li>

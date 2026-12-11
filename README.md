@@ -76,7 +76,7 @@ to change shape. Internally each course is a **one-module course**:
    CEU_COURSES for each courseId.
 6. **Certificates:** one per course, issued by that course's quiz script on a pass. Not built yet.
 7. **PDFs + podcasts:** Course 1 PDF built (`lessons/Course_1_Promise_Limits_and_Clinical_Uncertainty.pdf`,
-   15 pages) with the workspace script build_pdf.py (Playwright print, Fraunces + Inter bundled, activity replaced
+   16 pages) with the workspace script build_pdf.py (Playwright print, Fraunces + Inter bundled, activity replaced
    by a note). Rebuild it whenever the guide changes and update the page count on the course page.
    Courses 2–5 PDFs and all podcasts still to do.
 8. **Hub card** on hub.corelearning.co.za; DNS for the subdomain at GoDaddy.
