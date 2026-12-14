@@ -100,7 +100,10 @@ Most sources were checked online while writing (Dec 2026). Please confirm these 
 
 ## Opening courses one at a time (decided Dec 2026)
 
-- Courses open to students one at a time as each is finished. Only open courses are in
+- Courses open to students one at a time as each is finished. Courses 2–4 are shown
+  with an "In development" tag and a "Coming soon" button (`status: "development"` in
+  `assets/courses.js`); delete that line to put a course on sale. The enrolment form only
+  offers open courses. Only open courses are in
   `COURSES` in `assets/courses.js`; finished-but-closed ones sit in `PARKED_COURSES`
   and their pages in `_parked/` (not published).
 - **Course 5 (Research Integrity) is parked.** No live page mentions it.

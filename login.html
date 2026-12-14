@@ -468,7 +468,8 @@ const FUNCTIONS_BASE_URL = "https://us-central1-core-coaching-login.cloudfunctio
 const PAY_HANDOFF_URL = "https://corelearning.co.za/pay.html";
 /* Each short course is its own product with its own courseId — see assets/courses.js.
    ?course=<courseId> pre-selects the course; the student can change it on step 3. */
-import { COURSES, courseById } from './assets/courses.js';
+import { OPEN_COURSES as COURSES } from './assets/courses.js';
+const courseById = id => COURSES.find(c => c.id === id) || null;  // only open courses can be bought
 const params = new URLSearchParams(window.location.search);
 let selectedCourse = courseById(params.get('course')) || COURSES[0];
 let COURSE_ID = selectedCourse.id;

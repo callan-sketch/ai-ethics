@@ -51,6 +51,7 @@ export const COURSES = [
     activity: "Audit a monitoring app",
     colour: "#d9764a",
     icon: "shield",
+    status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
   },
   {
@@ -64,6 +65,7 @@ export const COURSES = [
     activity: "Branching chatbot scenario",
     colour: "#1b2a3a",
     icon: "people",
+    status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
   },
   {
@@ -77,6 +79,7 @@ export const COURSES = [
     activity: "Build your AI-use policy",
     colour: "#2e6e70",
     icon: "check",
+    status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
   }
 ];
@@ -105,6 +108,12 @@ export const PARKED_COURSES = [
 export function courseIconHtml(c){
   return c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : ICONS[c.icon];
 }
+
+/* Open = on sale. Courses with status "development" are shown with an
+   "In development" tag and can't be bought yet. Remove the status line
+   from a course when it is finished and ready to sell. */
+export function isOpen(c){ return c.status !== "development"; }
+export const OPEN_COURSES = COURSES.filter(isOpen);
 
 export function courseById(id){
   return COURSES.find(c => c.id === id) || null;

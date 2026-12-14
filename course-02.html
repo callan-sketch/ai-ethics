@@ -74,7 +74,7 @@
           <span class="eyebrow">Short course 2 · AI Ethics in Sports Medicine</span>
           <h1>Athlete Data Ethics: Bias, Privacy and Fairness</h1>
           <p>How bias gets into data, sensors and outcome targets; POPIA in practice for athlete and minor data; who owns athlete data; and the hidden costs of AI tools.</p>
-          <div class="head-chips">
+          <div class="head-chips" id="headChips">
             <span class="chip teal">~3 CEUs (accreditation pending)</span>
             <span class="chip">Self-paced</span>
             <span class="chip">Stand-alone course</span>
@@ -157,6 +157,7 @@ const THIS_COURSE = courseByNumber(2);
 const COURSE_ID = THIS_COURSE.id;
 document.getElementById('courseIcon').innerHTML = courseIconHtml(THIS_COURSE);
 if (THIS_COURSE.thumb) document.getElementById('courseIcon').classList.add('has-img');
+if (THIS_COURSE.status === 'development') document.getElementById('headChips').insertAdjacentHTML('afterbegin', '<span class="dev-badge" style="align-self:center">In development</span>');
 document.getElementById('year').textContent = new Date().getFullYear();
 let fb;
 

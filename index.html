@@ -51,6 +51,10 @@
   .course-card:hover{ border-color:var(--terracotta); box-shadow:0 18px 32px -22px rgba(27,42,58,.3); }
   .course-top{ display:flex; gap:16px; align-items:flex-start; }
   .course-kicker{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
+  .course-card{ position:relative; }
+  .course-card .card-badge{ position:absolute; top:16px; right:16px; }
+  .course-card.in-dev .course-top{ padding-right:110px; }
+  @media (max-width:600px){ .course-card .card-badge{ position:static; align-self:flex-start; } .course-card.in-dev .course-top{ padding-right:0; } }
   .course-card h3{ font-size:1.18rem; margin-top:4px; }
   .course-card p{ font-size:.9rem; color:var(--ink-soft); }
   .course-card .focus{ color:var(--navy); font-weight:600; font-size:.9rem; }
@@ -161,11 +165,11 @@
 </footer>
 
 <script type="module">
-import { COURSES, SERIES, courseIconHtml } from './assets/courses.js';
+import { COURSES, SERIES, courseIconHtml, isOpen } from './assets/courses.js';
 document.getElementById('year').textContent = new Date().getFullYear();
 
 document.getElementById('courseGrid').innerHTML = COURSES.map(c => `
-  <div class="course-card">
+  <div class="course-card${isOpen(c) ? '' : ' in-dev'}">${isOpen(c) ? '' : '<span class="dev-badge card-badge">In development</span>'}
     <div class="course-top">
       <div class="course-icon${c.thumb ? ' has-img' : ''}" style="background:${c.colour}">${courseIconHtml(c)}</div>
       <div>
@@ -181,7 +185,7 @@ document.getElementById('courseGrid').innerHTML = COURSES.map(c => `
     </div>
     <div class="course-foot">
       <div class="price">R${c.priceRands.toLocaleString('en-ZA')}<small>once-off, lifetime access</small></div>
-      <a class="btn-primary" href="login.html?course=${c.id}">Enrol</a>
+      ${isOpen(c) ? `<a class="btn-primary" href="login.html?course=${c.id}">Enrol</a>` : '<span class="btn-soon">Coming soon</span>'}
     </div>
   </div>
 `).join('');
