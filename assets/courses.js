@@ -76,9 +76,14 @@ export const COURSES = [
     activity: "Build your AI-use policy",
     colour: "#2e6e70",
     icon: "check",
-    priceRands: 450,
-    featured: true
-  },
+    priceRands: 450
+  }
+];
+
+/* PARKED: courses that are written but not yet open to students.
+   Not shown on any page. To open one, move it back into COURSES above
+   and move its pages back from _parked/ (see README, "Opening a course"). */
+export const PARKED_COURSES = [
   {
     n: 5,
     id: "airesearch",

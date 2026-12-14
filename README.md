@@ -97,3 +97,14 @@ Most sources were checked online while writing (Dec 2026). Please confirm these 
 - Pedersen TA, Mori Y, et al. Endoscopy 2026;58(9):1003–1014 (Norwegian deskilling trial) — confirm citation.
 - Mello MM, Char D, Xu SH. JAMA 2025 — add volume/pages.
 - MASAI Lancet Digit Health 2025;7(3):e175–e183 — add first author.
+
+## Opening courses one at a time (decided Dec 2026)
+
+- Courses open to students one at a time as each is finished. Only open courses are in
+  `COURSES` in `assets/courses.js`; finished-but-closed ones sit in `PARKED_COURSES`
+  and their pages in `_parked/` (not published).
+- **Course 5 (Research Integrity) is parked.** No live page mentions it.
+- **Don't tell students to start with Course 4** (no "Start here" badge, button or
+  wording) until Course 4 is finished. Add it back then if wanted.
+- Keep series wording count-free ("Short courses, one series", "Stand-alone courses")
+  so nothing needs editing as courses open.
