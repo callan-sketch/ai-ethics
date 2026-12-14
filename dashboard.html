@@ -44,10 +44,6 @@
   }
 
 
-  .primer-card{ background:#fff; border:1px dashed var(--teal); border-radius:14px; padding:18px 22px; display:none; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
-  .primer-card.show{ display:flex; }
-  .primer-card p{ font-size:.9rem; color:var(--ink-soft); }
-  .primer-card strong{ color:var(--navy); }
   .empty-note{ background:#fff; border:1px solid var(--cream-dk); border-radius:14px; padding:22px 26px; color:var(--ink-soft); font-size:.94rem; margin-bottom:30px; display:none; }
   .empty-note.show{ display:block; }
   .modules-wrap{ padding-bottom:90px; }
@@ -97,11 +93,6 @@
 
   <section class="modules-wrap">
     <div class="wrap">
-      <div class="primer-card" id="primerCard">
-        <p><strong>Shared primer:</strong> the 15-minute introduction that opens every course. Read it once; it counts towards each course.</p>
-        <a class="btn-secondary" href="lessons/primer.html">Open the primer</a>
-      </div>
-
       <div class="empty-note" id="emptyNote">You haven't enrolled in a course yet. Pick one below to get started. Course 4 is the most practical place to begin.</div>
 
       <div id="myGroup" style="display:none;">
@@ -176,7 +167,6 @@ function render(profile){
   document.getElementById('progressHeadline').textContent =
     total === 0 ? 'No courses yet' : done === total ? 'All caught up' : `${done} of ${total} done`;
 
-  document.getElementById('primerCard').classList.toggle('show', total > 0);
   document.getElementById('emptyNote').classList.toggle('show', total === 0);
 
   if (total){

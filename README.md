@@ -20,7 +20,7 @@ is bought, completed and certified separately, with no prerequisites.
 index.html            Series landing page (course cards built from assets/courses.js)
 login.html            Sign up / log in / pay. ?course=<courseId> pre-selects the course;
                       the student can switch course on the payment step.
-dashboard.html        "My courses" + "More courses in the series"
+dashboard.html        "My courses" + "More courses in the series" (primer is reached from each course page)
 course_N_quiz.html    End-of-course quiz + evaluation (built for Course 1 so far)
 course-0N.html        Course hub: primer → guide → activity → quiz (one per course)
 lessons/primer.html   Shared 15-min primer (opens for anyone who has paid for any course)
