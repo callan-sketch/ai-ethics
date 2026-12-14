@@ -114,7 +114,7 @@
 
 <script type="module">
 import { loadFirebase, loadProfile } from './assets/firebase-config.js';
-import { COURSES, ICONS, isCourseComplete } from './assets/courses.js';
+import { COURSES, ICONS, isCourseComplete, courseIconHtml } from './assets/courses.js';
 import { DEV_MODE, showDevBanner, devProfile } from './assets/devmode.js';
 
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -179,8 +179,8 @@ function render(profile){
 }
 
 function rowHtml({ c, state }){
-  const icon = `<div class="course-icon" style="background:${c.colour}">${ICONS[c.icon]}</div>`;
-  const body = `<div><div class="kicker">Course ${c.n}${c.n === 5 ? ' · optional' : ''}</div><h3>${c.title}</h3><p>${c.focus}</p></div>`;
+  const icon = `<div class="course-icon${c.thumb ? ' has-img' : ''}" style="background:${c.colour}">${courseIconHtml(c)}</div>`;
+  const body = `<div><div class="kicker">Course ${c.n}</div><h3>${c.title}</h3><p>${c.focus}</p></div>`;
   if (state === 'complete'){
     return `<a class="course-row complete" href="${c.slug}.html">${icon}${body}<div class="row-action done">${TICK} Completed</div></a>`;
   }

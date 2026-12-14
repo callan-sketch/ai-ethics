@@ -37,6 +37,7 @@ export const COURSES = [
     activity: "Read the risk score",
     colour: "#3a8a8c",
     icon: "chart",
+    thumb: "Assets/Images/c1-thumb.jpg",   // photo shown instead of the icon
     priceRands: 450
   },
   {
@@ -98,6 +99,12 @@ export const PARKED_COURSES = [
     priceRands: 450
   }
 ];
+
+/* Icon box content: the course's photo if it has one, otherwise its SVG icon.
+   Pages add the class "has-img" to the box when c.thumb is set. */
+export function courseIconHtml(c){
+  return c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : ICONS[c.icon];
+}
 
 export function courseById(id){
   return COURSES.find(c => c.id === id) || null;

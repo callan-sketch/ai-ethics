@@ -161,13 +161,13 @@
 </footer>
 
 <script type="module">
-import { COURSES, ICONS, SERIES } from './assets/courses.js';
+import { COURSES, SERIES, courseIconHtml } from './assets/courses.js';
 document.getElementById('year').textContent = new Date().getFullYear();
 
 document.getElementById('courseGrid').innerHTML = COURSES.map(c => `
   <div class="course-card">
     <div class="course-top">
-      <div class="course-icon" style="background:${c.colour}">${ICONS[c.icon]}</div>
+      <div class="course-icon${c.thumb ? ' has-img' : ''}" style="background:${c.colour}">${courseIconHtml(c)}</div>
       <div>
         <div class="course-kicker">Course ${c.n}</div>
         <h3>${c.title}</h3>

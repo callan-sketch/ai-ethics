@@ -150,12 +150,13 @@
 
 <script type="module">
 import { loadFirebase, loadProfile } from './assets/firebase-config.js';
-import { courseByNumber, ICONS, isCourseComplete } from './assets/courses.js';
+import { courseByNumber, isCourseComplete, courseIconHtml } from './assets/courses.js';
 import { DEV_MODE, showDevBanner } from './assets/devmode.js';
 
 const THIS_COURSE = courseByNumber(3);
 const COURSE_ID = THIS_COURSE.id;
-document.getElementById('courseIcon').innerHTML = ICONS[THIS_COURSE.icon];
+document.getElementById('courseIcon').innerHTML = courseIconHtml(THIS_COURSE);
+if (THIS_COURSE.thumb) document.getElementById('courseIcon').classList.add('has-img');
 document.getElementById('year').textContent = new Date().getFullYear();
 let fb;
 
