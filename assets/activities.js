@@ -92,6 +92,7 @@ ${section(3, 'Checking outputs (check the input before acting on the output)', '
 ${section(4, 'Telling patients and opting out (tell the patient when it matters)', '#pTell')}
 ${section(5, 'Records (leave a useful record)', '#pRecord')}
 ${section(6, 'When something goes wrong (act on it)', '#pWrong')}
+${section(7, 'New tools (checked and approved before anyone uses them)', '#pNew')}
 This policy is reviewed at least annually, and whenever a new AI tool is introduced.`;
     $('#pOut').classList.add('show');
   };
