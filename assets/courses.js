@@ -65,6 +65,7 @@ export const COURSES = [
     desc: "Dehumanisation and autonomy, anthropomorphism and the ELIZA effect, AI companions and chatbots, accountability, and protecting clinical reasoning from skill erosion.",
     activity: "Branching chatbot scenario",
     colour: "#1b2a3a",
+    thumb: "Assets/Images/c3-thumb.jpg",   // photo shown instead of the icon
     icon: "people",
     status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
