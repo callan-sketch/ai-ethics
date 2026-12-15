@@ -50,6 +50,7 @@ export const COURSES = [
     desc: "How bias gets into data, sensors and outcome targets; POPIA in practice for athlete and minor data; who owns athlete data; and the hidden costs of AI tools.",
     activity: "Audit a monitoring app",
     colour: "#d9764a",
+    thumb: "Assets/Images/c2-thumb.jpg",   // photo shown instead of the icon
     icon: "shield",
     status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
