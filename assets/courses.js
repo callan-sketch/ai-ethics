@@ -80,7 +80,6 @@ export const COURSES = [
     colour: "#2e6e70",
     thumb: "Assets/Images/c4-thumb.jpg",   // photo shown instead of the icon
     icon: "check",
-    status: "development",   // shown with an "In development" tag; not yet on sale
     priceRands: 450
   }
 ];
