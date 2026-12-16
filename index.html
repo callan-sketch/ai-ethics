@@ -214,7 +214,7 @@ import { COURSES, SERIES, courseIconHtml, isOpen } from './assets/courses.js';
 document.getElementById('year').textContent = new Date().getFullYear();
 
 document.getElementById('courseGrid').innerHTML = COURSES.map(c => `
-  <div class="course-card${isOpen(c) ? '' : ' in-dev'}">${isOpen(c) ? '' : '<span class="dev-badge card-badge">In development</span>'}
+  <div class="course-card">
     <div class="course-top">
       <div class="course-icon${c.thumb ? ' has-img' : ''}" style="background:${c.colour}">${courseIconHtml(c)}</div>
       <div>
@@ -230,7 +230,7 @@ document.getElementById('courseGrid').innerHTML = COURSES.map(c => `
     </div>
     <div class="course-foot">
       <div class="price">R${c.priceRands.toLocaleString('en-ZA')}<small>once-off, lifetime access</small></div>
-      ${isOpen(c) ? `<a class="btn-primary" href="login.html?course=${c.id}">Enrol</a>` : '<span class="btn-soon">Coming soon</span>'}
+      ${isOpen(c) ? `<a class="btn-primary" href="login.html?course=${c.id}">Enrol</a>` : '<span class="btn-soon">Enrolment opens soon</span>'}
     </div>
   </div>
 `).join('');

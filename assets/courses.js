@@ -52,7 +52,7 @@ export const COURSES = [
     colour: "#d9764a",
     thumb: "Assets/Images/c2-thumb.jpg",   // photo shown instead of the icon
     icon: "shield",
-    status: "development",   // shown with an "In development" tag; not yet on sale
+    status: "development",   // not yet on sale: shows "Enrolment opens soon" instead of Enrol
     priceRands: 450
   },
   {
@@ -67,7 +67,7 @@ export const COURSES = [
     colour: "#1b2a3a",
     thumb: "Assets/Images/c3-thumb.jpg",   // photo shown instead of the icon
     icon: "people",
-    status: "development",   // shown with an "In development" tag; not yet on sale
+    status: "development",   // not yet on sale: shows "Enrolment opens soon" instead of Enrol
     priceRands: 450
   },
   {
@@ -111,8 +111,8 @@ export function courseIconHtml(c){
   return c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : ICONS[c.icon];
 }
 
-/* Open = on sale. Courses with status "development" are shown with an
-   "In development" tag and can't be bought yet. Remove the status line
+/* Open = on sale. Courses with status "development" show
+   "Enrolment opens soon" instead of an Enrol button and can't be bought yet. Remove the status line
    from a course when it is finished and ready to sell. */
 export function isOpen(c){ return c.status !== "development"; }
 export const OPEN_COURSES = COURSES.filter(isOpen);

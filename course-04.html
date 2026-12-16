@@ -156,7 +156,6 @@ const THIS_COURSE = courseByNumber(4);
 const COURSE_ID = THIS_COURSE.id;
 document.getElementById('courseIcon').innerHTML = courseIconHtml(THIS_COURSE);
 if (THIS_COURSE.thumb) document.getElementById('courseIcon').classList.add('has-img');
-if (THIS_COURSE.status === 'development') document.getElementById('headChips').insertAdjacentHTML('afterbegin', '<span class="dev-badge" style="align-self:center">In development</span>');
 document.getElementById('year').textContent = new Date().getFullYear();
 let fb;
 
