@@ -61,7 +61,9 @@
       <article>
         <h2 id="s2-1">2.1 About this course and the case</h2>
         <p>Every AI tool used in sport runs on data about athletes: their bodies, movements, training, recovery and sometimes their lives away from sport. That data can help coaches and clinicians make better decisions. It also raises questions. Does the data fairly represent the athlete? Does the technology work equally well for everyone? Who can see it, what else might it be used for, and who makes money from it?</p>
-        <p>These questions matter most with young athletes, whose data can reveal a lot about their health, development and behaviour. This course builds on the shared primer and looks closely at one issue: handling athlete data ethically and lawfully. By the end you should be able to:</p>
+        <p>These aren't fringe worries. A 2025 systematic scoping review of the ethics of AI in sport found that privacy and data ethics was the concern raised most often, in 22 of the 25 studies it included, followed by fairness and bias (15 studies), transparency (13) and accountability (8). The authors called for more attention to amateur and under-represented sports and for more diverse training data. This course focuses on the first two of those concerns.</p>
+        <p class="callout-ref">Source: Kim J-H, Kim J, Kang H, Youn B-Y. Ethical implications of artificial intelligence in sport: a systematic scoping review. J Sport Health Sci. 2025;14:101047.</p>
+        <p>They matter most with young athletes, whose data can reveal a lot about their health, development and behaviour. This course builds on the shared primer and looks closely at one issue: handling athlete data ethically and lawfully. By the end you should be able to:</p>
         <ul>
           <li>explain the main ways bias gets into AI systems: training data, the setting a tool was built in, sensors and measurement, and the outcome a model is built to predict;</li>
           <li>recognise that fairness also depends on access, cost and digital literacy, not only on the algorithm;</li>
@@ -101,6 +103,8 @@
         <h3>1. Who is in the training data</h3>
         <p>Models learn patterns from the data they are given. If a group is under-represented, the model learns less about them and usually performs worse for them. This is called <strong>representation bias</strong>. WHO guidance and recent reviews repeatedly flag the under-representation of women, children, older adults, people with disabilities and some ethnic groups in health data. In sport, most published athlete datasets come from adult, male, professional athletes in a handful of high-income countries.</p>
         <p>Imagine a readiness model built mostly on adult male professionals. It learns which combinations of HRV, resting heart rate and sleep go with good recovery in that group. Those patterns may not hold for adolescents, whose physiology also depends on growth and maturation (two 14-year-olds can be years apart biologically), or for female athletes, or for a different sport.</p>
+        <p>Li and colleagues make the same point about AI coaching systems that plan and adjust training automatically. A programme built mainly on male athletes may not suit female athletes, and one built mainly on European and American athletes may fit others poorly. They argue that the cost of a poor fit isn't just a less accurate number: unsuitable training can raise injury risk.</p>
+        <p class="callout-ref">Source: Li W, Bian L, Wu W. Ethical examination of AI coaches: privacy, bias, and responsibility. Front Digit Health. 2026;8:1781352.</p>
         <div class="callout case">
           <span class="callout-label">In our case</span>
           <p>Was the readiness model trained on adolescent athletes? On climbers? On girls going through puberty, whose HRV, sleep and training responses differ from adult men's? If not, the scores may be systematically less reliable for exactly the athletes the programme wants to protect. The algorithm may not be badly designed; it may just be used on people it was never tested on.</p>
@@ -229,12 +233,13 @@
         </div>
 
         <h2 id="s2-5">2.5 Who owns athlete data?</h2>
-        <p>Athletes often assume their data belong to them. Clubs assume the data belong to the club, because the club paid for the devices. Vendors' terms often give the vendor broad rights to use, combine and commercialise data. In practice "ownership" matters less than <strong>control</strong>: who can access, use, share, sell and delete the data, and on what terms. POPIA's roles help here:</p>
+        <p>Athletes often assume their data belong to them. Clubs assume the data belong to the club, because the club paid for the devices. Vendors' terms often give the vendor broad rights to use, combine and commercialise data. The law hasn't settled the question either. In the United States, where sports governing bodies have had to write new rules for wearables, a 2024 law review article argues that athletes, not teams or leagues, should own the biometric data their bodies produce. In practice, and under POPIA, "ownership" matters less than <strong>control</strong>: who can access, use, share, sell and delete the data, and on what terms. POPIA's roles help here:</p>
         <ul>
           <li><strong>Data subject:</strong> the person the information is about. Here, the climber.</li>
           <li><strong>Responsible party:</strong> whoever decides why and how the information is processed. Here, probably the federation running the programme.</li>
           <li><strong>Operator:</strong> whoever processes the information on the responsible party's behalf, under a contract. Here, probably the app provider.</li>
         </ul>
+        <p class="callout-ref">Source: Vande Berg J. The game-changer: legal issues surrounding wearable technology in sports. SMU Sci Technol Law Rev. 2024;27(1):151.</p>
         <p>Roles depend on who decides what happens to the data. A vendor that uses the data for its own commercial purposes is no longer just acting on the federation's behalf for that activity. And the responsible party stays accountable for POPIA compliance; it can't hand all responsibility to a vendor through a contract clause.</p>
         <p>Three patterns deserve particular scrutiny:</p>
         <ul>
@@ -281,7 +286,9 @@
         <h3>Environmental cost</h3>
         <p>AI runs in data centres that use large amounts of electricity and, for cooling, water; making the hardware also uses energy and raw materials. The International Energy Agency estimates data centres as a whole used around 1.5% of the world's electricity in 2024 (about 415 TWh) and projects this to more than double to around 945 TWh by 2030, with AI the most significant driver of that growth. WHO's guidance on large multi-modal models likewise notes the carbon and water costs of training and using these models.</p>
         <p class="callout-ref">Sources: International Energy Agency. Energy and AI. Paris: IEA; 2025; World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</p>
-        <p>None of this means avoiding AI. It means asking whether a tool adds enough value to justify its full cost (financial, environmental and in athletes' privacy) compared with simpler options. A validated questionnaire and a conversation with the climber and coach may tell you as much about readiness as a 24-hour data stream. The question isn't whether AI can collect more information, but whether that information improves your decisions.</p>
+        <p>None of this means avoiding AI. In a 2026 analysis of the ethics of wearable AI devices, Deckers and Tachibana conclude that wearables have already shown great potential to improve people's health and that the benefits are likely to grow, provided the ethical costs are managed so they don't outweigh them, and they warn that regulation is lagging behind. A 2025 scoping review of health-monitoring wearables was more cautious, finding that the risks are clear but the benefits are still uncertain.</p>
+        <p class="callout-ref">Sources: Deckers J, Tachibana K. A critical analysis of the ethical benefits and challenges related to the development and use of wearable AI devices. AI Ethics. 2026;6:189.; Capulli E, Druda Y, Palmese F, et al. Ethical and legal implications of health monitoring wearable devices: a scoping review. Soc Sci Med. 2025;370:117685.</p>
+        <p>So the practical question is whether a tool adds enough value to justify its full cost (financial, environmental and in athletes' privacy) compared with simpler options. A validated questionnaire and a conversation with the climber and coach may tell you as much about readiness as a 24-hour data stream. The question isn't whether AI can collect more information, but whether that information improves your decisions.</p>
         <div class="callout case">
           <span class="callout-label">Back to the squad</span>
           <p>You advise against rolling out as offered, and suggest a proportionate path:</p>
@@ -391,17 +398,22 @@
           <h3>References</h3>
           <ol>
             <li>Bowmans. South Africa: POPIA Health Information Regulations cross the finish line. 12 March 2026.</li>
+            <li>Capulli E, Druda Y, Palmese F, et al. Ethical and legal implications of health monitoring wearable devices: a scoping review. Soc Sci Med. 2025;370:117685.</li>
+            <li>Deckers J, Tachibana K. A critical analysis of the ethical benefits and challenges related to the development and use of wearable AI devices. AI Ethics. 2026;6:189.</li>
             <li>European Data Protection Board. AI: the Italian Supervisory Authority fines company behind chatbot "Replika". 21 May 2025.</li>
             <li>Information Regulator (South Africa). Guidance note on the processing of personal information of children. 2021.</li>
             <li>Information Regulator (South Africa). Guidance note on the processing of special personal information. 2021.</li>
             <li>International Energy Agency. Energy and AI. Paris: IEA; 2025.</li>
             <li>International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. Lausanne: IOC; 2026.</li>
+            <li>Kim J-H, Kim J, Kang H, Youn B-Y. Ethical implications of artificial intelligence in sport: a systematic scoping review. J Sport Health Sci. 2025;14:101047.</li>
             <li>Koerber D, Khan S, Shamsheri T, Kirubarajan A, Mehta S. Accuracy of heart rate measurement with wrist-worn wearable devices in various skin tones: a systematic review. J Racial Ethn Health Disparities. 2023;10(6):2676–2684.</li>
+            <li>Li W, Bian L, Wu W. Ethical examination of AI coaches: privacy, bias, and responsibility. Front Digit Health. 2026;8:1781352.</li>
             <li>Moodley K. Artificial intelligence (AI) or augmented intelligence? How big data and AI are transforming healthcare: challenges and opportunities. S Afr Med J. 2024;114(1):22–26.</li>
             <li>Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. Science. 2019;366(6464):447–453.</li>
             <li>Protection of Personal Information Act 4 of 2013 (South Africa), particularly ss 10, 15, 19–22, 26–35, 57, 71 and 72.</li>
             <li>Regulations relating to the Processing of Data Subjects' Health Information by Certain Responsible Parties, 2026. Government Notice 7198, Government Gazette No. 54268, 6 March 2026.</li>
             <li>Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. N Engl J Med. 2020;383(25):2477–2478.</li>
+            <li>Vande Berg J. The game-changer: legal issues surrounding wearable technology in sports. SMU Sci Technol Law Rev. 2024;27(1):151.</li>
             <li>World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</li>
           </ol>
         </div>
