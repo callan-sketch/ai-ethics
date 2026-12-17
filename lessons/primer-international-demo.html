@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primer (international demo) | Core Learning</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <style>
+    .demo-banner{ background:var(--terracotta); color:#fff; text-align:center; font-size:.85rem; font-weight:600; padding:8px 16px; }
+    .region-bar{ background:#fff; border:1px solid var(--cream-dk); border-radius:12px; padding:16px 18px; margin:0 0 32px; }
+    .region-bar p{ margin:0 0 10px; font-size:.88rem; color:var(--ink-soft); }
+    .region-pills{ display:flex; flex-wrap:wrap; gap:8px; }
+    .region-pills button{ font:inherit; font-size:.85rem; font-weight:600; border:1.5px solid var(--cream-dk); background:var(--cream); color:var(--navy); padding:7px 14px; border-radius:999px; cursor:pointer; }
+    .region-pills button[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+    .callout.region-box{ border-left-color:var(--navy); background:#fbfaf7; }
+    .region-tag{ background:var(--navy); color:#fff; border-radius:999px; padding:2px 9px; margin-left:6px; font-size:.68rem; letter-spacing:.06em; }
+    [data-r]{ display:none; }
+    body[data-region="za"] [data-r="za"], body[data-region="uk"] [data-r="uk"], body[data-region="au"] [data-r="au"],
+    body[data-region="eu"] [data-r="eu"], body[data-region="intl"] [data-r="intl"]{ display:inline; }
+    body[data-region] div[data-r]{ display:none; }
+    body[data-region="za"] div[data-r="za"], body[data-region="uk"] div[data-r="uk"], body[data-region="au"] div[data-r="au"],
+    body[data-region="eu"] div[data-r="eu"], body[data-region="intl"] div[data-r="intl"]{ display:block; }
+    .rules-form label{ display:block; font-weight:600; color:var(--navy); font-size:.9rem; margin:16px 0 4px; }
+    .rules-form .hint{ display:block; font-weight:400; color:var(--ink-soft); font-size:.82rem; }
+    .rules-form input, .rules-form textarea{ width:100%; font:inherit; font-size:.92rem; border:1px solid var(--cream-dk); border-radius:8px; padding:9px 11px; background:#fff; }
+    .rules-form textarea{ min-height:70px; resize:vertical; }
+    .rules-actions{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+    .rules-actions button{ font:inherit; font-weight:600; font-size:.88rem; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; background:var(--teal); color:#fff; }
+    .rules-actions button.secondary{ background:var(--cream-dk); color:var(--navy); }
+    .saved-note{ font-size:.82rem; color:var(--ink-soft); align-self:center; }
+    @media print{ header,.progress-track,.demo-banner,.region-bar,.toc-col,.rules-actions{ display:none !important; } }
+  </style>
+</head>
+<body data-course="any" data-region="za">
+  <div class="demo-banner">Demo only: international version of the primer. Not linked from the course and not part of the live content.</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <header>
+    <nav class="wrap">
+      <a href="../index.html" class="logo-word"><span class="core">Core</span> <span class="learning">Learning</span></a>
+      <div class="nav-right">
+        <a href="../dashboard.html" class="nav-back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          My courses
+        </a>
+        <a href="../dashboard.html" class="nav-back" aria-label="Back to dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dashboard
+        </a>
+      </div>
+    </nav>
+  </header>
+
+
+  <div class="page ready" id="pageContent">
+    <div class="toc-col">
+      <nav class="toc" id="toc">
+        <div class="toc-label">On this page</div>
+        <ul>
+          <li><a href="#p-1" data-toc>P.1 Why this matters now</a></li>
+          <li><a href="#p-2" data-toc>P.2 Understanding the different types of AI</a></li>
+          <li><a href="#p-3" data-toc>P.3 Decision support, not decision-maker</a></li>
+          <li><a href="#p-4" data-toc>P.4 The core principles</a></li>
+          <li><a href="#p-5" data-toc>P.5 Four ideas that run through every course</a></li>
+          <li><a href="#p-6" data-toc>P.6 How to use this series</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div class="article-head">
+        <span class="kicker">Shared primer · international demo</span>
+        <h1>Primer: AI, Decision Support and the Core Principles</h1>
+        <p class="lede">A short, shared starting point for every course in the series: what we mean by AI, where it sits in clinical decisions, and the principles every later course builds on.</p>
+        <div class="article-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> ~15 min read</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Ethics in Sports Medicine</span>
+        </div>
+        <div class="region-bar">
+          <p><strong>Where do you practise?</strong> The principles in this series apply everywhere. Where the law or your professional regulator matters, the boxes marked with your region change to match. You can switch at any time.</p>
+          <div class="region-pills" role="group" aria-label="Choose your region"><button type="button" data-set-region="za" aria-pressed="false">South Africa</button><button type="button" data-set-region="uk" aria-pressed="false">United Kingdom</button><button type="button" data-set-region="au" aria-pressed="false">Australia</button><button type="button" data-set-region="eu" aria-pressed="false">European Union</button><button type="button" data-set-region="intl" aria-pressed="false">Other / International</button></div>
+        </div>
+      </div>
+      <article>
+        <h2 id="p-1">P.1 Why this matters now</h2>
+        <p>Artificial intelligence is no longer something sports medicine is waiting for. Instrumented mouthguards now trigger head injury assessments in elite rugby, injury-risk dashboards sit on the laptops of team medical staff, AI scribes write clinical notes, and athletes arrive at appointments having already asked a chatbot what is wrong with them. Most of us use some form of AI every working day, whether or not we call it that.</p>
+        <p>Professional expectations have also caught up. Regulators and professional bodies in many countries now say how existing duties of confidentiality, competence and accountability apply when practitioners use AI tools. The details differ from country to country, but the message is the same everywhere: the tool supports your judgement, and you stay responsible for the care.</p>
+        <div class="callout region-box">
+          <span class="callout-label">Your professional rules <span class="region-tag" data-region-name></span></span>
+          <div data-r="za"><p>The HPCSA published <strong>Booklet 20</strong>, its ethical guidelines on the use of AI in healthcare, in late 2025. It applies to all practitioners who use or engage with AI-driven tools, and asks that they use them in ways that protect confidentiality, keep professional judgement intact and support fair, high-quality care.</p><p class="callout-ref">Sources: HPCSA Corporate Affairs, Updated Ethical Guidelines, 4 December 2025; Bowmans, South Africa: Updates to the Health Professions Council ethical guidelines, 24 November 2025.</p></div>
+          <div data-r="uk"><p>Physiotherapists are regulated by the <strong>Health and Care Professions Council (HCPC)</strong>. The HCPC has not issued an AI-specific standard; its standards of conduct, performance and ethics (revised September 2024) apply to any tool you use, and in 2026 it commissioned research into how registrants are using AI. The <strong>Chartered Society of Physiotherapy</strong> has published AI principles for members, covering openness about AI use, consent, data protection, bias and staying clinically accountable.</p><p class="callout-ref">Sources: HCPC. New research into the use of artificial intelligence within health and care professions. 23 July 2026; Chartered Society of Physiotherapy. Artificial Intelligence (AI) principles in action. csp.org.uk.</p></div>
+          <div data-r="au"><p><strong>Ahpra and the National Boards</strong>, including the Physiotherapy Board of Australia, published <strong>Meeting your professional obligations when using AI in healthcare</strong> in August 2024. It applies the existing codes of conduct to AI: practitioners must apply human oversight and judgement, remain responsible for any AI they use, check AI-generated records such as scribe notes, be transparent and obtain informed consent. Some AI tools are also regulated as medical devices by the TGA.</p><p class="callout-ref">Sources: Ahpra. Meeting your professional obligations when using Artificial Intelligence in healthcare. 2024; MinterEllison. Ahpra introduces AI guidance for health practitioners. 11 October 2024.</p></div>
+          <div data-r="eu"><p>Professional rules for physiotherapists and doctors are set nationally, by each country's regulator or professional body, so check your own. Across the EU the <strong>AI Act</strong> (Regulation (EU) 2024/1689) adds rules for the tools themselves. Many clinical AI tools will count as high-risk; after the 2026 Digital Omnibus agreement, those obligations apply from 2 December 2027 for stand-alone systems and 2 August 2028 for AI built into regulated products such as medical devices.</p><p class="callout-ref">Source: Orrick. EU AI Act update: Digital Omnibus finalizes 8 compliance changes. 29 July 2026.</p></div>
+          <div data-r="intl"><p>Many regulators have not yet published AI-specific guidance. Where they haven't, your existing code of conduct still applies: confidentiality, competence, consent and accountability don't change because a tool is involved. The WHO and IOC principles in P.4 apply everywhere. Use the <strong>Find your rules</strong> activity at the end of this primer to look up what applies where you practise.</p></div>
+        </div>
+        <p>The courses in this series are short and stand alone. This primer gives every course the same starting vocabulary, so that each one can get straight to its own topic.</p>
+        <figure class="dg img-fig">
+          <a href="../Assets/Images/primer-ai-on-the-field.jpg" target="_blank" rel="noopener" title="Open full size"><img src="../Assets/Images/primer-ai-on-the-field.jpg" alt="A football player in a GPS vest sprints past cones at training while a staff member watches total distance, high-speed running, maximum speed and training load on a tablet" width="1400" height="788" loading="lazy"></a>
+        </figure>
+        <p class="dg-caption">AI-generated illustration: a player training in a GPS vest while a staff member reviews distance, speed and load on a tablet. Data like these feed many of the AI tools covered in this series.</p>
+
+
+        <h2 id="p-2">P.2 Understanding the different types of AI</h2>
+        <p>Artificial intelligence (AI) is a broad term for computer systems designed to perform tasks that would normally require human intelligence. These tasks include recognising patterns, interpreting information, making predictions, solving problems and generating new content. AI is not a single technology but an umbrella term covering several different approaches. Machine learning, deep learning and generative AI are some of the most commonly used forms. Although these terms are often used interchangeably, they describe different technologies and capabilities.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th style="width:20%">Technology</th><th>Description</th><th style="width:32%">Example in physiotherapy and sports science</th></tr>
+            <tr><td><strong>Artificial intelligence (AI)</strong></td><td>The overall field of developing computer systems that can perform tasks normally associated with human intelligence, such as interpreting information, recognising patterns and making decisions.</td><td>A system that analyses a rugby player's performance data to identify potential areas of concern.</td></tr>
+            <tr><td><strong>Machine learning (ML)</strong></td><td>A branch of AI in which computers learn patterns and relationships from data rather than relying entirely on rules programmed by a human. The system is trained on examples and uses what it has learned to make predictions or classifications when it is given new information.</td><td>An injury-risk prediction model trained on rugby players' training loads, match exposure, sleep patterns, recovery data and previous injury history.</td></tr>
+            <tr><td><strong>Deep learning</strong></td><td>A specialised form of machine learning that uses artificial neural networks with many layers to identify complex patterns in large amounts of data. It is particularly useful for analysing images, video and movement patterns.</td><td>Analysing video footage of a rugby player to identify joint positions, running mechanics, tackling technique or movement patterns.</td></tr>
+            <tr><td><strong>Generative AI</strong></td><td>AI designed to generate new content rather than simply analyse or classify existing information. It can produce text, images, audio, video and other content in response to instructions or prompts.</td><td>Generating a rehabilitation programme, drafting a clinical report or creating an educational illustration explaining an injury.</td></tr>
+            <tr><td><strong>Large language models (LLMs)</strong></td><td>A type of generative AI designed specifically to understand and generate human language. They are trained on large amounts of text and learn relationships between words, concepts and sentences, which allows them to answer questions and write content.</td><td>A chatbot helping a physiotherapist with patient education, summarising research papers or drafting a return-to-play report for a rugby player.</td></tr>
+          </table>
+        </div>
+
+        <h3>How these technologies relate to one another</h3>
+        <p>Artificial intelligence is the overarching field, and machine learning is one of its main branches. Deep learning is a more advanced form of machine learning that uses multi-layered neural networks to process complex information. Generative AI is a category of AI focused on creating new content, and many modern generative AI systems are built using deep learning. Large language models, such as ChatGPT, are one example of generative AI, designed specifically to work with language.</p>
+        <figure class="dg">
+          <p class="dg-title">How the terms fit together</p>
+          <div style="border:2px solid var(--navy);border-radius:12px;padding:12px 14px 14px;">
+            <strong style="color:var(--navy);font-size:.9rem;">Artificial intelligence</strong>
+            <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">The whole field</span>
+            <div style="border:2px solid var(--teal);border-radius:10px;padding:10px 12px 12px;background:#fbfaf7;">
+              <strong style="color:var(--teal-dk);font-size:.88rem;">Machine learning</strong>
+              <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Learns patterns from data</span>
+              <div style="border:2px solid var(--teal-dk);border-radius:10px;padding:10px 12px 12px;background:#fff;">
+                <strong style="color:var(--teal-dk);font-size:.86rem;">Deep learning</strong>
+                <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Multi-layered neural networks; images, video, movement</span>
+                <div style="border:2px solid var(--terracotta);border-radius:10px;padding:10px 12px 12px;background:#fdf6f2;">
+                  <strong style="color:var(--terracotta-dk);font-size:.86rem;">Generative AI</strong>
+                  <span style="display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:10px;">Creates new content</span>
+                  <div style="border:2px dashed var(--terracotta-dk);border-radius:10px;padding:8px 12px;background:#fff;">
+                    <strong style="color:var(--terracotta-dk);font-size:.84rem;">Large language models</strong>
+                    <span style="display:block;font-size:.8rem;color:var(--ink-soft);">Work with language, e.g. chatbots</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <p class="dg-caption">A simplified picture. Generative AI is a category of AI in its own right; it is drawn inside deep learning here because most modern generative AI systems are built with deep learning.</p>
+
+        <h3>Working together in one application</h3>
+        <p>These technologies can also work together within a single application. For example, a video analysis system could use deep learning to identify a rugby player's joint positions and movement patterns. Machine learning could then help identify patterns associated with particular movement characteristics or injury risk. Generative AI could then help produce a written summary of the findings. While these systems can provide valuable information and support clinical decision making, their outputs still need to be interpreted and verified by a suitably qualified professional.</p>
+        <p>The WHO's 2024 guidance on large multi-modal models notes that these systems are sometimes called "general-purpose foundation models", but that it has not yet been shown they can reliably do the full range of tasks they are marketed for. Keep that caution in mind whenever a tool is sold as able to "do everything".</p>
+        <p class="callout-ref">Source: World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024.</p>
+        <div class="callout">
+          <span class="callout-label">Two families, two kinds of risk</span>
+          <p><strong>Predictive AI</strong> (most ML in sport) outputs a number or a category, such as a risk score or a classification. Its main risks are poor calibration, poor generalisation to your athletes, and scores read as more certain than they are.</p>
+          <p><strong>Generative AI</strong> outputs fluent language or images. Its main risks are confident errors ("hallucinations"), invented references, agreeing with whatever the user seems to believe, and privacy leaks when patient details are typed in.</p>
+        </div>
+
+        <h2 id="p-3">P.3 Decision support, not decision-maker</h2>
+        <p>One of the most important principles when introducing AI into sports medicine is that it should support clinical decision making rather than replace it. In a 2026 review of AI in sports medicine, Palermi and colleagues describe AI as <strong>a decision-support layer rather than an autonomous decision-maker</strong>. AI can help clinicians by processing information, identifying patterns, highlighting potential problems and suggesting possible courses of action. The responsibility for interpreting that information and making the final clinical decision stays with the qualified healthcare professional.</p>
+        <p>This is often called keeping the <strong>human in the loop</strong>. The clinician weighs the AI-generated information alongside their own clinical assessment, experience, knowledge of the athlete and understanding of the demands of the sport. AI may pick up something that would otherwise have been missed, but it rarely has the full clinical picture. The athlete's individual circumstances, preferences, symptoms, sporting goals and response to previous treatment all still need to be considered.</p>
+
+        <h3>Where a tool sits on the decision-making spectrum</h3>
+        <p>AI tools play different roles in decision making. Some simply provide information, some make recommendations, and in more advanced applications some take action without direct human involvement. It helps to distinguish three levels.</p>
+        <figure class="dg">
+          <p class="dg-title">Three levels of AI involvement</p>
+          <div class="flow" style="grid-template-columns:1fr;">
+            <div class="flow-step">
+              <strong>1. Informs: provides information for the clinician to interpret</strong>
+              The AI analyses information and presents findings that help the clinician understand a situation. It doesn't recommend what to do. The clinician stays fully responsible for interpreting the results and deciding the next step.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> a system turns a rugby player's training data into a workload chart that highlights a sudden spike in load, or an imaging tool highlights an area on an MRI scan that needs a closer look.</span>
+            </div>
+            <div class="flow-step key">
+              <strong>2. Recommends: suggests a possible course of action</strong>
+              The AI goes beyond presenting information and suggests what might be appropriate, usually based on patterns in the data or a model's predictions. The clinician decides whether the recommendation fits this athlete, and accepts, modifies or rejects it.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> a system flags a rugby player as being at elevated injury risk and recommends reducing training load. The physiotherapist weighs this against the player's clinical presentation, recent training history and upcoming fixtures before deciding what to do.</span>
+            </div>
+            <div class="flow-step" style="border-color:var(--terracotta);">
+              <strong>3. Decides: takes action without direct human approval</strong>
+              The system makes or carries out a decision without a clinician reviewing or approving it first. That may be more efficient, but it carries more risk, especially when the decision affects an athlete's health, treatment or ability to play.
+              <span style="display:block;margin-top:8px;"><em>Example:</em> an automated system clears a player to return to competition from performance and rehabilitation data, with no final assessment or sign-off from the treating clinician.</span>
+            </div>
+          </div>
+        </figure>
+        <p class="dg-caption">The further down this list a tool sits, the more validation, monitoring and safeguards it needs.</p>
+        <p>As a tool moves from providing information towards making decisions on its own, the consequences of a wrong output also grow. In sports medicine, decisions about diagnosis, treatment, training modification and return to play can have serious implications for an athlete's health and career. They should not be handed to an AI system without appropriate professional oversight.</p>
+
+        <h3>AI and clinical uncertainty</h3>
+        <p>Palermi and colleagues make a second important point: AI does not eliminate clinical uncertainty, it <strong>redistributes</strong> it.</p>
+        <p>Uncertainty is an unavoidable part of sports medicine. A physiotherapist or sports physician rarely has all the information needed for an immediate, definitive diagnosis, or to predict exactly how an injury will progress. Clinical findings, imaging, injury history, training demands and the athlete's response to treatment all feed into the decision. AI can help by analysing large amounts of information and producing patterns and predictions that may not be obvious.</p>
+        <p>But AI predictions are <strong>probabilistic, not definitive</strong>. They estimate how likely something is; they don't confirm that it will happen.</p>
+        <div class="callout case">
+          <span class="callout-label">Example</span>
+          <p>An AI system analyses a rugby player's training data, injury history and recovery measures and flags him as being at elevated risk of hamstring injury. That doesn't mean he will be injured. Equally, a low-risk prediction doesn't guarantee he will stay injury-free.</p>
+          <p>How far you can trust the prediction also depends on the data the model was built on. A model developed with professional rugby players may be much less reliable for adolescent players, amateurs or players in a different environment, and factors the model never included may still affect the outcome.</p>
+        </div>
+        <p>So the clinician has to consider not only what the AI is predicting, but also <strong>how reliable that prediction is for this particular athlete</strong>. The question shifts from "what is going on with this athlete?" to "how much confidence can I place in what the AI is telling me about this athlete?"</p>
+        <div class="callout">
+          <span class="callout-label">Key principle</span>
+          <p>AI is one more source of information to support clinical reasoning. It doesn't replace professional judgement, critical thinking or an understanding of the individual athlete. The final decision should always rest on the broader clinical picture, never on an AI-generated score or recommendation alone.</p>
+        </div>
+        <p class="callout-ref">Source: Palermi S, Pucciatti R, Regnard N-E, et al. Artificial intelligence in sports medicine: a decision-centered framework for the future sports physician. Diagnostics. 2026;16(10):1448.</p>
+
+        <h2 id="p-4">P.4 The core principles</h2>
+        <p>Many ethical frameworks for AI now exist. Two are especially relevant to sports medicine, and they overlap a great deal. The WHO principles address healthcare in general; the IOC framework adds the particular challenges of sport, such as performance pressure, fairness and the integrity of competition.</p>
+
+        <h3>WHO: six guiding principles (2021)</h3>
+        <p>The World Health Organization's first global report on AI in health set out six principles for the ethical development and use of AI in healthcare, keeping the interests of patients and the public central.</p>
+        <ol>
+          <li><strong>Protect human autonomy.</strong> Patients and athletes should stay involved in decisions about their own health rather than having them made by an automated system. AI should support informed consent and shared decision making, not bypass them.</li>
+          <li><strong>Promote human well-being, human safety and the public interest.</strong> AI should improve health outcomes, and its benefits must outweigh risks such as wrong predictions and over-reliance. An injury-risk model should serve athlete health, not just squad availability.</li>
+          <li><strong>Ensure transparency, explainability and intelligibility.</strong> Clinicians and patients should know when AI is being used and, as far as possible, how it reached its output. That matters most when it influences diagnosis, treatment or return to play.</li>
+          <li><strong>Foster responsibility and accountability.</strong> It must be clear who reviews AI outputs and who manages the consequences when they are wrong. Clinicians stay accountable for their decisions; responsibility doesn't pass to the technology.</li>
+          <li><strong>Ensure inclusiveness and equity.</strong> AI should work for people regardless of age, sex, ethnicity, disability or income. A model built mainly on adult male athletes may be less accurate for female or younger athletes.</li>
+          <li><strong>Promote AI that is responsive and sustainable.</strong> AI should be monitored over time and updated as evidence and needs change. Its environmental, financial and resource costs should be justified by its long-term benefits.</li>
+        </ol>
+        <p class="callout-ref">Source: World Health Organization. Ethics and governance of artificial intelligence for health: WHO guidance. Geneva: WHO; 2021.</p>
+
+        <h3>IOC: seven Trustworthy AI Principles (2026)</h3>
+        <p>In September 2026 the IOC launched its first Trustworthy AI Framework for the Olympic Movement, with seven principles and a practical checklist for how AI should be developed, used and governed across sport.</p>
+        <ol>
+          <li><strong>Prioritise safe and secure AI for sport.</strong> Systems should be properly tested and safeguarded so they don't harm athletes or other users. A training-recommendation tool, for example, shouldn't push workloads that put athletes at unnecessary risk.</li>
+          <li><strong>Protect personal data with respect and care.</strong> Medical, injury, load and performance data must be collected and stored responsibly, with consent and protection from unauthorised access. Athletes should know what is collected, why and who can see it.</li>
+          <li><strong>Deliver robust and reliable AI.</strong> Tools should be validated and monitored in the conditions where they are actually used. An injury-prediction model should prove itself in your population and sport, not just in its development data.</li>
+          <li><strong>Make the use of AI clear and transparent.</strong> Everyone involved should know when AI is part of a process and what role it plays. Being open about a tool's limits helps stop people trusting its outputs more than they deserve.</li>
+          <li><strong>Govern AI with accountability and responsibility.</strong> Organisations need clear policies, oversight and ways to review decisions and fix errors. AI doesn't remove anyone's duty to act in athletes' best interests.</li>
+          <li><strong>Ensure AI is fair and equitable for all.</strong> AI shouldn't create unfair advantages or discrimination in sport. Systems should be checked for bias across age, sex, level and physical characteristics.</li>
+          <li><strong>Support sustainable AI for the future of sport.</strong> Environmental and financial costs should be weighed, and benefits should be widely accessible. AI should be adopted where it adds real value, not simply because it is available.</li>
+        </ol>
+        <p class="callout-ref">Source: International Olympic Committee. Trustworthy AI Framework for the Olympic Movement. Lausanne: IOC; 28 September 2026.</p>
+
+        <h3>Where the two frameworks meet</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Shared idea</th><th>WHO (2021)</th><th>IOC (2026)</th><th>Main course</th></tr>
+            <tr><td><strong>Safety and benefit</strong></td><td>Well-being, safety, public interest</td><td>Safe and secure; robust and reliable</td><td>Course 1</td></tr>
+            <tr><td><strong>Privacy and fairness</strong></td><td>Inclusiveness and equity</td><td>Protect personal data; fair and equitable</td><td>Course 2</td></tr>
+            <tr><td><strong>Autonomy and the human role</strong></td><td>Protect human autonomy</td><td>(Safeguarding within safe and secure)</td><td>Course 3</td></tr>
+            <tr><td><strong>Transparency and accountability</strong></td><td>Transparency; responsibility and accountability</td><td>Clear and transparent; accountability and responsibility</td><td>Course 4</td></tr>
+            <tr><td><strong>Sustainability</strong></td><td>Responsive and sustainable</td><td>Sustainable AI</td><td>Course 2</td></tr>
+          </table>
+        </div>
+        <p>Both frameworks treat athletes' health information as something that needs extra protection. Data protection law does the same almost everywhere, although each law uses its own name for it.</p>
+        <div class="callout region-box">
+          <span class="callout-label">Your data law <span class="region-tag" data-region-name></span></span>
+          <div data-r="za"><p>The <strong>Protection of Personal Information Act (POPIA)</strong> treats health information as <strong>special personal information</strong>, with stricter conditions for processing it. It is enforced by the <strong>Information Regulator</strong>. Course 2 covers it in detail.</p></div>
+          <div data-r="uk"><p>The <strong>UK GDPR</strong> and the <strong>Data Protection Act 2018</strong> treat health data as <strong>special category data</strong>, which needs both a lawful basis and an extra condition for processing. They are enforced by the <strong>Information Commissioner's Office (ICO)</strong>.</p></div>
+          <div data-r="au"><p>The <strong>Privacy Act 1988</strong> and its Australian Privacy Principles treat health information as <strong>sensitive information</strong>, with tighter rules on collection and use. They are overseen by the <strong>Office of the Australian Information Commissioner (OAIC)</strong>.</p></div>
+          <div data-r="eu"><p>The <strong>GDPR</strong> treats health data as a <strong>special category of personal data</strong> (Article 9), which may only be processed under specific conditions. Each member state has its own data protection authority.</p></div>
+          <div data-r="intl"><p>Most modern data protection laws follow the GDPR model and give health data extra protection under a name such as "sensitive" or "special category" data. Find out what your law calls it and who enforces it; the activity at the end of this primer walks you through it.</p></div>
+        </div>
+
+
+        <h2 id="p-5">P.5 Four ideas that run through every course</h2>
+        <p>The principles above translate into four practical ideas you will meet again in every course.</p>
+        <ol>
+          <li><strong>Outputs are probabilities, not facts.</strong> A risk score, a classification or a chatbot answer is an estimate shaped by the data and design behind it.</li>
+          <li><strong>Data shapes everything.</strong> Who was in the training data, what was measured and what the model was asked to predict determine who it works for and who it fails.</li>
+          <li><strong>Humans remain accountable.</strong> AI tools have no moral or legal responsibility. <span data-r="za">Under HPCSA guidance, the practitioner who uses the tool remains responsible for the care given.</span><span data-r="uk">Under the HCPC standards, the practitioner who uses the tool remains responsible for the care given.</span><span data-r="au">Ahpra's guidance says it directly: the practitioner who uses the tool remains responsible for the care given.</span><span data-r="eu">Under your national professional rules, the practitioner who uses the tool remains responsible for the care given.</span><span data-r="intl">Under almost every professional code, the practitioner who uses the tool remains responsible for the care given.</span></li>
+          <li><strong>Context matters.</strong> Most tools are built and tested in well-resourced, high-income settings. <span data-r="za">South African</span><span data-r="uk">Your</span><span data-r="au">Your</span><span data-r="eu">Your</span><span data-r="intl">Your</span> athletes, clinics, languages and budgets may look very different<span data-r="za">.</span><span data-r="uk">, from NHS services to community clubs.</span><span data-r="au">, especially in rural and remote settings.</span><span data-r="eu">, and tools may not be tested in your language.</span><span data-r="intl">.</span></li>
+        </ol>
+
+        <h2 id="p-6">P.6 How to use this series</h2>
+        <ul>
+          <li><strong>Each course stands alone.</strong> You don't need any other course first. Where a topic belongs mainly to another course, you'll see a short summary and a pointer, not a gap.</li>
+          <li><strong>Each course follows one case.</strong> A realistic sports medicine scenario runs through the guide, and the interactive activity asks you to work on it.</li>
+          <li><strong>Each course ends with a case-based quiz and a short evaluation.</strong> The quiz may draw on this primer as well as the guide.</li>
+          <li><strong>Evidence strength is flagged.</strong> We separate randomised trials from observational studies, consensus statements and opinion pieces, because a lot of what is written about AI is opinion.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-label">A note on pace</span>
+          <p>AI guidance changes quickly. Each guide records the sources it relied on and when. If a framework or law has been updated since, the newer version takes priority.</p>
+        </div>
+
+        <h3>Activity: Find your rules</h3>
+        <p>Take ten minutes to find the rules that apply where you practise. You'll use your answers in every course. Your notes are saved in this browser only, and you can print them.</p>
+        <div class="callout rules-form">
+          <span class="callout-label">Find your rules</span>
+          <label for="fr1">1. Who regulates your profession?<span class="hint">For example the HPCSA, HCPC or Ahpra. Note your registration body and any professional association.</span></label>
+          <input id="fr1" data-save>
+          <label for="fr2">2. Has your regulator or professional body published guidance on AI?<span class="hint">Search their website for "artificial intelligence". Note the title, date and two or three key expectations.</span></label>
+          <textarea id="fr2" data-save></textarea>
+          <label for="fr3">3. Which data protection law applies to you, and what does it call health data?<span class="hint">For example "special personal information" (POPIA) or "special category data" (GDPR). Note who enforces it.</span></label>
+          <textarea id="fr3" data-save></textarea>
+          <label for="fr4">4. Are any of the AI tools you use regulated as medical devices?<span class="hint">Check your medical device regulator, for example SAHPRA, MHRA, TGA or your EU notified body, or the vendor's documentation.</span></label>
+          <textarea id="fr4" data-save></textarea>
+          <label for="fr5">5. What does your regulator say about consent and record-keeping when AI is used?<span class="hint">For example, do you need to tell patients when an AI scribe is running?</span></label>
+          <textarea id="fr5" data-save></textarea>
+          <div class="rules-actions">
+            <button type="button" id="frPrint">Print my answers</button>
+            <button type="button" class="secondary" id="frClear">Clear</button>
+            <span class="saved-note" id="frNote"></span>
+          </div>
+        </div>
+
+        <h2>Summary</h2>
+        <p>AI in sports medicine covers both predictive tools that output scores and generative tools that output language. In every case it is best treated as a decision-support layer, with the clinician as the accountable human in the loop. The WHO and IOC principles give a shared checklist: safety, privacy, fairness, autonomy, transparency, accountability and sustainability. Each course in this series takes one part of that checklist and makes it practical.</p>
+
+        <div class="next-module">
+          <div>
+            <div class="next-module-label">Primer complete</div>
+            <div class="next-module-title">Head back to your course and open the written guide</div>
+          </div>
+          <div class="next-actions">
+            <a href="../dashboard.html" class="next-btn">My courses
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var NAMES = {za:'South Africa', uk:'United Kingdom', au:'Australia', eu:'European Union', intl:'International'};
+    function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+    function setRegion(r){
+      document.body.setAttribute('data-region', r);
+      document.querySelectorAll('[data-set-region]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set-region') === r ? 'true' : 'false'); });
+      document.querySelectorAll('[data-region-name]').forEach(function(e){ e.textContent = NAMES[r]; });
+      store('ai-ethics-region', r);
+    }
+    document.querySelectorAll('[data-set-region]').forEach(function(b){ b.addEventListener('click', function(){ setRegion(b.getAttribute('data-set-region')); }); });
+    setRegion(store('ai-ethics-region') || 'za');
+
+    // Find your rules: save in this browser
+    var fields = document.querySelectorAll('[data-save]'), note = document.getElementById('frNote');
+    fields.forEach(function(f){
+      var v = store('ai-ethics-rules-' + f.id); if(v) f.value = v;
+      f.addEventListener('input', function(){ store('ai-ethics-rules-' + f.id, f.value); note.textContent = 'Saved in this browser'; });
+    });
+    document.getElementById('frPrint').addEventListener('click', function(){ window.print(); });
+    document.getElementById('frClear').addEventListener('click', function(){ fields.forEach(function(f){ f.value = ''; store('ai-ethics-rules-' + f.id, ''); }); note.textContent = 'Cleared'; });
+
+    // progress bar and contents highlighting
+    var fill = document.getElementById('progressFill');
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+    window.addEventListener('scroll', function(){
+      var h = document.documentElement; fill.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+      var cur = null;
+      links.forEach(function(a){ var t = document.querySelector(a.getAttribute('href')); if(t && t.getBoundingClientRect().top < 120) cur = a; });
+      links.forEach(function(a){ a.classList.toggle('active', a === cur); });
+    }, {passive:true});
+  })();
+  </script>
+</body>
+</html>
