@@ -37,6 +37,10 @@ if (rcRun){
       `${f(fn)} players who will re-injure are shown as low risk. Of the players cleared, ${Math.round(npv * 100)}% will stay injury-free.`;
   };
   rcRun.addEventListener('click', run);
+  const rcReset = $('#rcReset');
+  if (rcReset) rcReset.addEventListener('click', () => {
+    $('#rcBase').value = 15; $('#rcSens').value = 70; $('#rcSpec').value = 80; run();
+  });
   ['#rcBase', '#rcSens', '#rcSpec'].forEach(id => $(id).addEventListener('change', run));
 }
 

@@ -284,14 +284,14 @@
             <div class="feedback"></div>
           </div>
 
-          <p class="q">Step 3. Explore the base-rate problem. Adjust the numbers for a squad of 100 returning players.</p>
+          <p class="q">Step 3. Explore the base-rate problem for a squad of 100 returning players. The calculator starts with these numbers: <strong>15 players who will re-injure, sensitivity 70% and specificity 80%</strong>. Press Calculate to see what a red flag means with them, then try changing the numbers.</p>
           <div class="field-row">
             <div class="field"><label for="rcBase">Players who will re-injure (out of 100)</label><input type="number" id="rcBase" min="1" max="99" value="15"></div>
             <div class="field"><label for="rcSens">Sensitivity (% of re-injuries the model flags)</label><input type="number" id="rcSens" min="1" max="100" value="70"></div>
           </div>
           <div class="field-row">
             <div class="field"><label for="rcSpec">Specificity (% of non-re-injuries correctly cleared)</label><input type="number" id="rcSpec" min="1" max="100" value="80"></div>
-            <div class="field" style="display:flex;align-items:flex-end;"><button class="btn" type="button" id="rcRun">Calculate</button></div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:10px;"><button class="btn" type="button" id="rcRun">Calculate</button><button class="btn ghost" type="button" id="rcReset">Reset to starting numbers</button></div>
           </div>
           <div class="result-box" id="rcResult" aria-live="polite">
             <div class="big" id="rcPPV">–</div>
@@ -300,7 +300,7 @@
           <p style="font-size:.88rem;color:var(--ink-soft);">Try lowering the number who will re-injure to 5, or raising specificity to 95%. Notice how much the meaning of a red flag depends on things the dashboard never shows you.</p>
 
           <div class="mcq">
-            <p class="q">Step 4. With the default numbers, about how many of the players flagged "high risk" will actually re-injure?</p>
+            <p class="q">Step 4. Using the starting numbers (15 out of 100 will re-injure, sensitivity 70%, specificity 80%), about what share of the players flagged "high risk" will actually re-injure? If you have changed the numbers, press Reset first.</p>
             <div class="opt-list">
               <button class="opt" data-correct="false" data-feedback="That's the sensitivity, which is a different thing: the share of re-injuries the model catches, not the share of flags that are correct.">About 70%</button>
               <button class="opt" data-correct="true" data-feedback="Correct. Roughly 10.5 true positives out of about 27.5 flags is around 38%. Most red flags are false alarms when the outcome is uncommon.">About 38%</button>
